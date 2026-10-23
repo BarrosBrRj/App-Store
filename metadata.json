@@ -1,0 +1,6 @@
+{
+  "name": "App Store Premium",
+  "description": "Marketplace PWA mobile-first de apps, jogos e ferramentas digitais exclusivas com divisão justa 80/20 para criadores.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

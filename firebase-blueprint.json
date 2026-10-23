@@ -1,0 +1,149 @@
+{
+  "entities": {
+    "UserProfile": {
+      "collection": "users",
+      "fields": {
+        "id": { "type": "string", "description": "Firebase Auth UID" },
+        "name": { "type": "string", "description": "User display name" },
+        "email": { "type": "string", "description": "User email address" },
+        "avatarUrl": { "type": "string", "description": "User profile avatar photo URL" },
+        "role": { "type": "string", "description": "User role: user, developer, or admin" },
+        "bio": { "type": "string", "description": "Personal bio or summary" },
+        "country": { "type": "string", "description": "Country of origin" },
+        "createdAt": { "type": "string", "description": "ISO timestamp of account creation" },
+        "updatedAt": { "type": "string", "description": "ISO timestamp of last profile update" }
+      }
+    },
+    "Favorite": {
+      "collection": "favorites",
+      "fields": {
+        "id": { "type": "string", "description": "Composite or generated favorite ID" },
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner" },
+        "appId": { "type": "string", "description": "ID of favorited app" },
+        "createdAt": { "type": "string", "description": "ISO timestamp of creation" }
+      }
+    },
+    "LibraryItem": {
+      "collection": "library",
+      "fields": {
+        "id": { "type": "string", "description": "Library item ID" },
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner" },
+        "appId": { "type": "string", "description": "ID of installed or owned app" },
+        "installedAt": { "type": "string", "description": "ISO timestamp of installation" },
+        "version": { "type": "string", "description": "Version acquired" }
+      }
+    },
+    "Review": {
+      "collection": "reviews",
+      "fields": {
+        "id": { "type": "string", "description": "Review ID" },
+        "appId": { "type": "string", "description": "Target App ID" },
+        "userId": { "type": "string", "description": "Author UID" },
+        "userName": { "type": "string", "description": "Author display name" },
+        "userAvatar": { "type": "string", "description": "Author avatar URL" },
+        "rating": { "type": "number", "description": "Rating from 1 to 5" },
+        "title": { "type": "string", "description": "Review title" },
+        "comment": { "type": "string", "description": "Review body" },
+        "createdAt": { "type": "string", "description": "ISO timestamp of creation" }
+      }
+    },
+    "App": {
+      "collection": "apps",
+      "fields": {
+        "id": { "type": "string", "description": "App identifier" },
+        "developerId": { "type": "string", "description": "Owner developer user ID" },
+        "title": { "type": "string", "description": "Application title" },
+        "status": { "type": "string", "description": "Status: published, draft, pending_review" }
+      }
+    },
+    "PlatformConfig": {
+      "collection": "platform_config",
+      "fields": {
+        "defaultCommissionRatePlatform": { "type": "number", "description": "Platform cut rate" },
+        "defaultCommissionRateCreator": { "type": "number", "description": "Creator revenue rate" }
+      }
+    },
+    "Subscription": {
+      "collection": "subscriptions",
+      "fields": {
+        "id": { "type": "string", "description": "Subscription ID" },
+        "userId": { "type": "string", "description": "Subscriber User ID" },
+        "appId": { "type": "string", "description": "Subscribed App ID" },
+        "developerId": { "type": "string", "description": "App Developer ID" },
+        "planName": { "type": "string", "description": "Name of plan (Mensal, Trimestral, Anual)" },
+        "price": { "type": "number", "description": "Recurring price in BRL" },
+        "billingPeriod": { "type": "string", "description": "Period: monthly, quarterly, yearly" },
+        "status": { "type": "string", "description": "Status: active, pending, cancelled, expired, failed, trialing" },
+        "startDate": { "type": "string", "description": "Start ISO timestamp" },
+        "nextBillingDate": { "type": "string", "description": "Next billing ISO timestamp" }
+      }
+    },
+    "Wallet": {
+      "collection": "wallets",
+      "fields": {
+        "id": { "type": "string", "description": "Wallet ID" },
+        "ownerId": { "type": "string", "description": "Developer or Platform ID" },
+        "availableBalance": { "type": "number", "description": "Available funds for withdrawal" },
+        "pendingBalance": { "type": "number", "description": "Pending or under analysis funds" },
+        "totalGrossSales": { "type": "number", "description": "Total gross sales" },
+        "totalWithdrawn": { "type": "number", "description": "Total completed payouts" }
+      }
+    },
+    "WithdrawalRequest": {
+      "collection": "withdrawals",
+      "fields": {
+        "id": { "type": "string", "description": "Withdrawal request ID" },
+        "developerId": { "type": "string", "description": "Developer ID requesting payout" },
+        "amount": { "type": "number", "description": "Requested withdrawal amount" },
+        "pixKey": { "type": "string", "description": "Pix key for payment" },
+        "status": { "type": "string", "description": "Status: requested, in_analysis, approved, processing, paid, rejected" },
+        "requestedAt": { "type": "string", "description": "ISO timestamp of request" }
+      }
+    },
+    "RefundRequest": {
+      "collection": "refunds",
+      "fields": {
+        "id": { "type": "string", "description": "Refund request identifier" },
+        "orderId": { "type": "string", "description": "Associated order ID" },
+        "transactionId": { "type": "string", "description": "Associated transaction ID / Mercado Pago external reference" },
+        "appId": { "type": "string", "description": "App identifier" },
+        "appName": { "type": "string", "description": "App title" },
+        "userId": { "type": "string", "description": "Buyer user UID" },
+        "userName": { "type": "string", "description": "Buyer user name" },
+        "userEmail": { "type": "string", "description": "Buyer email address" },
+        "amount": { "type": "number", "description": "Refund amount in BRL" },
+        "reason": { "type": "string", "description": "Reason provided by user" },
+        "status": { "type": "string", "description": "Status: solicitado, em_analise, aprovado, rejeitado, processando, concluido" },
+        "requestedAt": { "type": "string", "description": "ISO timestamp of request" },
+        "rejectionReason": { "type": "string", "description": "Reason for rejection if rejected" }
+      }
+    },
+    "PaymentTransaction": {
+      "collection": "payment_transactions",
+      "fields": {
+        "id": { "type": "string", "description": "Transaction ID or Mercado Pago Payment ID" },
+        "externalReference": { "type": "string", "description": "Unique order reference" },
+        "appId": { "type": "string", "description": "Purchased application ID" },
+        "appName": { "type": "string", "description": "Purchased application title" },
+        "appIcon": { "type": "string", "description": "Icon URL of application" },
+        "developerId": { "type": "string", "description": "Developer user/entity ID" },
+        "developerName": { "type": "string", "description": "Developer display name" },
+        "buyerId": { "type": "string", "description": "Buyer user ID or guest ID" },
+        "buyerEmail": { "type": "string", "description": "Buyer email address" },
+        "buyerName": { "type": "string", "description": "Buyer display name" },
+        "amount": { "type": "number", "description": "Gross amount in BRL" },
+        "platformFeeAmount": { "type": "number", "description": "Platform share (min 20%)" },
+        "creatorNetAmount": { "type": "number", "description": "Creator share (up to 80%)" },
+        "platformFeePercentage": { "type": "number", "description": "Platform fee percentage" },
+        "paymentMethod": { "type": "string", "description": "Method: pix or credit_card" },
+        "status": { "type": "string", "description": "Status: pending, approved, rejected, refunded" },
+        "gatewayPaymentId": { "type": "string", "description": "Mercado Pago internal payment ID" },
+        "qrCode": { "type": "string", "description": "Pix QR code string for copy-paste" },
+        "qrCodeBase64": { "type": "string", "description": "Pix QR code base64 image" },
+        "createdAt": { "type": "string", "description": "ISO timestamp of creation" },
+        "updatedAt": { "type": "string", "description": "ISO timestamp of last status change" },
+        "paidAt": { "type": "string", "description": "ISO timestamp when approved" }
+      }
+    }
+  }
+}
