@@ -8,7 +8,6 @@ import {
   AlertTriangle,
   RefreshCw,
   Sparkles,
-  Zap,
   ShieldCheck,
   AlertCircle,
   ArrowRight,
@@ -39,7 +38,6 @@ export const SubscriptionsManagerView: React.FC<SubscriptionsManagerViewProps> =
   const [isCancelling, setIsCancelling] = useState<boolean>(false);
   const [actionSuccess, setActionSuccess] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
-  const [simulatingRenewalId, setSimulatingRenewalId] = useState<string | null>(null);
 
   const loadSubscriptions = () => {
     let list: Subscription[] = [];
@@ -92,46 +90,6 @@ export const SubscriptionsManagerView: React.FC<SubscriptionsManagerViewProps> =
       setActionError(err.message || 'Erro ao cancelar assinatura no Mercado Pago.');
     } finally {
       setIsCancelling(false);
-    }
-  };
-
-  /**
-   * REGRA MANDATÓRIA:
-   * "Nunca confirme renovação sem confirmação via webhook do Mercado Pago."
-   */
-  const handleSimulateWebhookRenewal = async (sub: Subscription) => {
-    setSimulatingRenewalId(sub.id);
-    setActionError(null);
-    setActionSuccess(null);
-
-    try {
-      // Chama a rota de simulação oficial do webhook
-      await paymentApiClient.simulateRenewalWebhook({
-        preapprovalIdOrId: sub.preapprovalId || sub.id,
-        approvedAmount: sub.price,
-      });
-
-      // Confirmação com validação estrita no repositório (atualiza próxima data e credita 80/20 na carteira)
-      const res = subscriptionRepository.confirmRenewalViaWebhook(sub.id, {
-        approvedAmount: sub.price,
-        gatewayPaymentId: `PAY-${Date.now()}`,
-      });
-
-      if (!res.success) {
-        throw new Error(res.error || 'Falha ao confirmar renovação.');
-      }
-
-      setActionSuccess(
-        `✅ Webhook do Mercado Pago recebido e confirmado! Renovação aplicada: próxima cobrança em ${new Date(
-          res.subscription!.nextBillingDate
-        ).toLocaleDateString('pt-BR')} e repasse creditado na Carteira do Criador.`
-      );
-      loadSubscriptions();
-      setTimeout(() => setActionSuccess(null), 5000);
-    } catch (err: any) {
-      setActionError(err.message || 'Falha ao processar renovação.');
-    } finally {
-      setSimulatingRenewalId(null);
     }
   };
 
@@ -322,21 +280,6 @@ export const SubscriptionsManagerView: React.FC<SubscriptionsManagerViewProps> =
                   </div>
 
                   <div className="flex items-center gap-2 shrink-0">
-                    {/* Botão de auditoria para testar confirmação via Webhook */}
-                    {isAlive && (
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() => handleSimulateWebhookRenewal(sub)}
-                        isLoading={simulatingRenewalId === sub.id}
-                        leftIcon={<Zap className="w-3 h-3 text-amber-500" />}
-                        className="text-xs"
-                        title="Simula o recebimento do Webhook oficial do Mercado Pago para avançar o ciclo de cobrança e creditar o desenvolvedor"
-                      >
-                        Simular Webhook Renovação
-                      </Button>
-                    )}
-
                     {/* Botão de cancelamento pelo usuário */}
                     {isAlive && (
                       <Button

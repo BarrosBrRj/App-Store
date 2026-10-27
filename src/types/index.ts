@@ -81,6 +81,7 @@ export interface AppItem {
   updatedDate: string;
   pwaUrl: string; // launch URL
   appUrl?: string; // Direct link or hosted PWA access URL
+  downloadUrl?: string; // Direct download link (APK, installer, zip, Google Drive, Mega, etc.)
   tags: string[];
   status: AppStatus;
   featured?: boolean;

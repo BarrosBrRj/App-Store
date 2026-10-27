@@ -17,6 +17,8 @@ import {
   Link as LinkIcon,
   Loader2,
   Sparkles,
+  Download,
+  Globe,
 } from 'lucide-react';
 import { useDatabase } from '../../context/DatabaseContext';
 import { useAuth } from '../../context/AuthContext';
@@ -39,6 +41,7 @@ interface SubmitDraftState {
   title: string;
   tagline: string;
   description: string;
+  downloadUrl: string;
   appUrl: string;
   categoryId: string;
   type: AppType;
@@ -72,6 +75,7 @@ const SubmitAppModalBase: React.FC<SubmitAppModalProps> = ({
   const [title, setTitle] = useState('');
   const [tagline, setTagline] = useState('');
   const [description, setDescription] = useState('');
+  const [downloadUrl, setDownloadUrl] = useState('');
   const [appUrl, setAppUrl] = useState('');
   const [categoryId, setCategoryId] = useState(categories[0]?.id || 'cat-prod');
   const [type, setType] = useState<AppType>('app');
@@ -107,6 +111,7 @@ const SubmitAppModalBase: React.FC<SubmitAppModalProps> = ({
         if (typeof parsed.title === 'string') setTitle(parsed.title);
         if (typeof parsed.tagline === 'string') setTagline(parsed.tagline);
         if (typeof parsed.description === 'string') setDescription(parsed.description);
+        if (typeof parsed.downloadUrl === 'string') setDownloadUrl(parsed.downloadUrl);
         if (typeof parsed.appUrl === 'string') setAppUrl(parsed.appUrl);
         if (typeof parsed.categoryId === 'string' && parsed.categoryId) setCategoryId(parsed.categoryId);
         if (parsed.type === 'app' || parsed.type === 'game') setType(parsed.type);
@@ -140,6 +145,7 @@ const SubmitAppModalBase: React.FC<SubmitAppModalProps> = ({
       title,
       tagline,
       description,
+      downloadUrl,
       appUrl,
       categoryId,
       type,
@@ -160,6 +166,7 @@ const SubmitAppModalBase: React.FC<SubmitAppModalProps> = ({
     title,
     tagline,
     description,
+    downloadUrl,
     appUrl,
     categoryId,
     type,
@@ -175,6 +182,7 @@ const SubmitAppModalBase: React.FC<SubmitAppModalProps> = ({
     setTitle('');
     setTagline('');
     setDescription('');
+    setDownloadUrl('');
     setAppUrl('');
     setCategoryId(categories[0]?.id || 'cat-prod');
     setType('app');
@@ -329,22 +337,41 @@ const SubmitAppModalBase: React.FC<SubmitAppModalProps> = ({
       return;
     }
 
-    if (!appUrl.trim()) {
-      setError('Informe a URL do Aplicativo (PWA/Link de acesso).');
+    if (!downloadUrl.trim() && !appUrl.trim()) {
+      setError(
+        type === 'game'
+          ? 'Informe o Link de Download do jogo (ou o link para jogar online).'
+          : 'Informe o Link de Download do aplicativo (ou o link de acesso web).'
+      );
       return;
     }
 
+    let normalizedDownloadUrl = downloadUrl.trim();
+    if (normalizedDownloadUrl && !/^https?:\/\//i.test(normalizedDownloadUrl) && !normalizedDownloadUrl.startsWith('#')) {
+      normalizedDownloadUrl = `https://${normalizedDownloadUrl}`;
+    }
+
     let normalizedAppUrl = appUrl.trim();
-    if (!/^https?:\/\//i.test(normalizedAppUrl) && !normalizedAppUrl.startsWith('#')) {
+    if (normalizedAppUrl && !/^https?:\/\//i.test(normalizedAppUrl) && !normalizedAppUrl.startsWith('#')) {
       normalizedAppUrl = `https://${normalizedAppUrl}`;
     }
 
+    if (!normalizedAppUrl && normalizedDownloadUrl) {
+      normalizedAppUrl = normalizedDownloadUrl;
+    }
+    if (!normalizedDownloadUrl && normalizedAppUrl) {
+      normalizedDownloadUrl = normalizedAppUrl;
+    }
+
     try {
-      if (!normalizedAppUrl.startsWith('#')) {
+      if (normalizedDownloadUrl && !normalizedDownloadUrl.startsWith('#')) {
+        new URL(normalizedDownloadUrl);
+      }
+      if (normalizedAppUrl && !normalizedAppUrl.startsWith('#')) {
         new URL(normalizedAppUrl);
       }
     } catch {
-      setError('Informe uma URL válida para o aplicativo (ex: https://meuapp.com ou https://meuapp.netlify.app).');
+      setError('Informe uma URL de download ou acesso válida (ex: https://meuapp.com/download ou link do Drive/Mega).');
       return;
     }
 
@@ -399,6 +426,7 @@ const SubmitAppModalBase: React.FC<SubmitAppModalProps> = ({
         bannerUrl,
         pwaUrl: normalizedAppUrl,
         appUrl: normalizedAppUrl,
+        downloadUrl: normalizedDownloadUrl,
         screenshots:
           validScreenshots.length > 0
             ? validScreenshots
@@ -619,19 +647,51 @@ const SubmitAppModalBase: React.FC<SubmitAppModalProps> = ({
             />
           </div>
 
-          {/* URL do Aplicativo (PWA/Link de acesso) */}
-          <div className="space-y-1">
-            <Input
-              label="URL do Aplicativo (PWA/Link de acesso) *"
-              value={appUrl}
-              onChange={(e) => setAppUrl(e.target.value)}
-              placeholder="https://meuapp.com ou https://meuapp.netlify.app"
-              required
-              leftIcon={<LinkIcon className="w-4 h-4 text-indigo-500" />}
-            />
-            <p className="text-[11px] text-slate-500 dark:text-slate-400">
-              Cole o link direto onde seu aplicativo ou jogo está hospedado para os usuários acessarem.
-            </p>
+          {/* ========================================================================= */}
+          {/* LINKS DE DOWNLOAD E ACESSO DO APLICATIVO OU JOGO */}
+          {/* ========================================================================= */}
+          <div className="p-4 rounded-2xl bg-gradient-to-br from-indigo-50/70 via-slate-50 to-emerald-50/50 dark:from-indigo-950/40 dark:via-slate-900/60 dark:to-emerald-950/30 border border-indigo-200/80 dark:border-indigo-800/60 space-y-3.5 shadow-xs">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <div className="w-7 h-7 rounded-lg bg-indigo-600/10 dark:bg-indigo-400/10 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+                  <Download className="w-4 h-4" />
+                </div>
+                <h4 className="text-xs font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wider">
+                  Link de Download & Acesso do {type === 'game' ? 'Jogo' : 'Aplicativo'}
+                </h4>
+              </div>
+              <span className="text-[10px] font-semibold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 px-2 py-0.5 rounded-full border border-indigo-200/80 dark:border-indigo-800">
+                Obrigatório ao menos 1
+              </span>
+            </div>
+
+            {/* Link Direto de Download (APK / Instalador / Arquivo) */}
+            <div className="space-y-1">
+              <Input
+                label={`Link de Download do ${type === 'game' ? 'Jogo' : 'App'} (Para as pessoas baixarem) *`}
+                value={downloadUrl}
+                onChange={(e) => setDownloadUrl(e.target.value)}
+                placeholder="https://... (Link direto do APK, Google Drive, Mega, Mediafire, etc.)"
+                leftIcon={<Download className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />}
+              />
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                Link onde as pessoas vão clicar no botão <strong>"Baixar"</strong> para fazer o download do arquivo, APK ou instalador no celular ou computador.
+              </p>
+            </div>
+
+            {/* Link de Acesso Web / Jogo Online (PWA / Navegador) */}
+            <div className="space-y-1">
+              <Input
+                label={`Link de Acesso Web / ${type === 'game' ? 'Jogar' : 'Acessar'} Online (Opcional)`}
+                value={appUrl}
+                onChange={(e) => setAppUrl(e.target.value)}
+                placeholder="https://meuapp.com ou https://meujogo.com"
+                leftIcon={<Globe className="w-4 h-4 text-indigo-500" />}
+              />
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                Se tiver versão para rodar diretamente pelo navegador web (PWA/HTML5/WebGL), informe aqui para as pessoas poderem abrir ou jogar sem precisar baixar.
+              </p>
+            </div>
           </div>
 
           {/* ========================================================================= */}

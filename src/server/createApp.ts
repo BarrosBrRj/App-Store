@@ -363,6 +363,24 @@ export function createApp(): Express {
     }
   });
 
+  // Confirmação de recebimento do Pix na chave oficial staelbarros48@gmail.com
+  app.post('/api/payments/confirm-pix', async (req, res) => {
+    try {
+      const { idOrRef } = req.body;
+      if (!idOrRef) {
+        return res.status(400).json({ error: 'idOrRef é obrigatório' });
+      }
+      const updated = await paymentService.confirmPixTransfer(idOrRef);
+      res.json({
+        success: true,
+        transaction: updated,
+        message: 'Pix confirmado com sucesso! Aplicativo liberado.',
+      });
+    } catch (error: any) {
+      res.status(400).json({ error: error.message });
+    }
+  });
+
   // Processar estorno / reembolso de transação conforme o CDC
   app.post('/api/payments/refund', async (req, res) => {
     try {

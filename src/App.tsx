@@ -169,12 +169,19 @@ const MainContent: React.FC = () => {
     const handleOpenSubmit = () => {
       handleOpenSubmitApp();
     };
+    const handleOpenAppDetail = (e: any) => {
+      if (e.detail) {
+        setSelectedApp(e.detail);
+      }
+    };
 
     window.addEventListener('open_quiz_game', handleOpenQuiz);
     window.addEventListener('open_submit_app', handleOpenSubmit);
+    window.addEventListener('open_app_detail', handleOpenAppDetail);
     return () => {
       window.removeEventListener('open_quiz_game', handleOpenQuiz);
       window.removeEventListener('open_submit_app', handleOpenSubmit);
+      window.removeEventListener('open_app_detail', handleOpenAppDetail);
     };
   }, [handleOpenSubmitApp]);
 
@@ -281,12 +288,14 @@ const MainContent: React.FC = () => {
         )}
 
       {/* App Detail Modal */}
-      <AppDetailModal
-        app={selectedApp}
-        isOpen={!!selectedApp}
-        onClose={handleCloseAppDetail}
-        onPlayQuiz={handlePlayQuiz}
-      />
+      {selectedApp && (
+        <AppDetailModal
+          app={selectedApp}
+          isOpen={!!selectedApp}
+          onClose={handleCloseAppDetail}
+          onPlayQuiz={handlePlayQuiz}
+        />
+      )}
 
       {/* Interactive In-Platform Quiz Game Modal */}
       <QuizGameModal

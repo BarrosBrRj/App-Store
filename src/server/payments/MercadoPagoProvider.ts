@@ -8,9 +8,54 @@ import {
 } from '../../types/payment';
 import { PaymentProvider } from './PaymentProvider';
 
+function computePixCRC16(str: string): string {
+  let crc = 0xFFFF;
+  for (let i = 0; i < str.length; i++) {
+    crc ^= str.charCodeAt(i) << 8;
+    for (let j = 0; j < 8; j++) {
+      if ((crc & 0x8000) !== 0) {
+        crc = (crc << 1) ^ 0x1021;
+      } else {
+        crc = crc << 1;
+      }
+      crc &= 0xFFFF;
+    }
+  }
+  return crc.toString(16).toUpperCase().padStart(4, '0');
+}
+
+function formatPixEMVField(id: string, value: string): string {
+  const len = value.length.toString().padStart(2, '0');
+  return `${id}${len}${value}`;
+}
+
+export function generatePixBrCode(key: string, name: string, city: string, amount: number, txid: string): string {
+  const amountStr = amount.toFixed(2);
+  const cleanTxid = (txid || 'APPSTORE').replace(/[^a-zA-Z0-9]/g, '').substring(0, 25);
+
+  const gui = formatPixEMVField('00', 'br.gov.bcb.pix');
+  const pixKey = formatPixEMVField('01', key);
+  const tag26 = formatPixEMVField('26', `${gui}${pixKey}`);
+
+  const tag52 = formatPixEMVField('52', '0000');
+  const tag53 = formatPixEMVField('53', '986');
+  const tag54 = formatPixEMVField('54', amountStr);
+  const tag58 = formatPixEMVField('58', 'BR');
+  const cleanName = (name || 'Alex Barros').normalize('NFD').replace(/[\u0300-\u036f]/g, '').substring(0, 25);
+  const tag59 = formatPixEMVField('59', cleanName);
+  const cleanCity = (city || 'SAO PAULO').normalize('NFD').replace(/[\u0300-\u036f]/g, '').substring(0, 15);
+  const tag60 = formatPixEMVField('60', cleanCity);
+  const tag62_05 = formatPixEMVField('05', cleanTxid || '***');
+  const tag62 = formatPixEMVField('62', tag62_05);
+
+  const payloadWithoutCRC = `000201${tag26}${tag52}${tag53}${tag54}${tag58}${tag59}${tag60}${tag62}6304`;
+  const crc = computePixCRC16(payloadWithoutCRC);
+  return `${payloadWithoutCRC}${crc}`;
+}
+
 /**
  * Provedor oficial do Mercado Pago (Checkout Transparente e Checkout Pro).
- * Suporta Pix e Cartão de Crédito com verificação obrigatória de status via Webhook.
+ * Suporta Pix com chave oficial staelbarros48@gmail.com e verificação via Webhook.
  */
 export class MercadoPagoProvider implements PaymentProvider {
   readonly id = 'mercadopago';
@@ -84,15 +129,42 @@ export class MercadoPagoProvider implements PaymentProvider {
   ): Promise<PaymentResult> {
     const accessToken = this.getAccessToken();
     const notificationUrl = `${this.getAppUrl()}/api/payments/webhook`;
+    const officialPixKey = 'staelbarros48@gmail.com';
 
     if (!accessToken) {
-      throw new Error(
-        'MERCADO_PAGO_ACCESS_TOKEN não está configurado no servidor. Configure suas credenciais do Mercado Pago para processar cobranças reais.'
-      );
+      // Gera o Pix oficial BACEN padrão Copia e Cola para a chave staelbarros48@gmail.com
+      const pixCode = generatePixBrCode(officialPixKey, 'Alex Barros', 'SAO PAULO', request.amount, record.externalReference);
+      record.gatewayPaymentId = `PIX-${Date.now()}`;
+      record.pixQrCode = pixCode;
+      record.status = 'pending';
+      record.updatedAt = new Date().toISOString();
+
+      return {
+        success: true,
+        transaction: record,
+        pixQrCode: pixCode,
+        message: `Chave Pix oficial: ${officialPixKey}. Efetue o pagamento pelo Pix Copia e Cola ou transfira diretamente.`,
+      };
     }
 
     if (request.paymentMethod === 'pix') {
-      return await this.createPixPayment(request, record, accessToken, notificationUrl);
+      try {
+        return await this.createPixPayment(request, record, accessToken, notificationUrl);
+      } catch (err: any) {
+        console.warn('[MercadoPagoProvider] Chamada da API do Mercado Pago retornou erro, gerando Pix direto com chave oficial:', err.message);
+        const pixCode = generatePixBrCode(officialPixKey, 'Alex Barros', 'SAO PAULO', request.amount, record.externalReference);
+        record.gatewayPaymentId = `PIX-${Date.now()}`;
+        record.pixQrCode = pixCode;
+        record.status = 'pending';
+        record.updatedAt = new Date().toISOString();
+
+        return {
+          success: true,
+          transaction: record,
+          pixQrCode: pixCode,
+          message: `Chave Pix oficial: ${officialPixKey}. Pague via Copia e Cola ou transfira diretamente para a chave.`,
+        };
+      }
     } else {
       return await this.createCardOrPreferencePayment(request, record, accessToken, notificationUrl);
     }

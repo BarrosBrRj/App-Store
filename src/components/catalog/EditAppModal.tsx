@@ -20,6 +20,7 @@ import {
   ExternalLink,
   Eye,
   RefreshCw,
+  Download,
 } from 'lucide-react';
 import { AppItem, AppType, PricingType, AppStatus } from '../../types';
 import { useDatabase } from '../../context/DatabaseContext';
@@ -64,6 +65,7 @@ const EditAppModalBase: React.FC<EditAppModalProps> = ({
   const [version, setVersion] = useState('1.0.0');
   const [sizeMb, setSizeMb] = useState<number>(10.0);
   const [pwaUrl, setPwaUrl] = useState('');
+  const [downloadUrl, setDownloadUrl] = useState('');
   const [tagsInput, setTagsInput] = useState('');
 
   // Monetization & Pricing
@@ -120,6 +122,7 @@ const EditAppModalBase: React.FC<EditAppModalProps> = ({
       setVersion(app.version || '1.0.0');
       setSizeMb(typeof app.sizeMb === 'number' ? app.sizeMb : 12.0);
       setPwaUrl(app.appUrl || app.pwaUrl || '');
+      setDownloadUrl(app.downloadUrl || '');
       setTagsInput(app.tags ? app.tags.join(', ') : '');
 
       // Monetization
@@ -262,6 +265,7 @@ const EditAppModalBase: React.FC<EditAppModalProps> = ({
       tags,
       pwaUrl: pwaUrl.trim() || app.pwaUrl,
       appUrl: pwaUrl.trim() || app.appUrl || app.pwaUrl,
+      downloadUrl: downloadUrl.trim() || app.downloadUrl,
       // Monetization
       pricingType,
       price: pricingType === 'free' ? 0 : price,
@@ -673,14 +677,29 @@ const EditAppModalBase: React.FC<EditAppModalProps> = ({
               <div className="space-y-1">
                 <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1">
                   <ExternalLink className="w-3.5 h-3.5 text-indigo-500" />
-                  URL do Aplicativo (PWA/Link de acesso) *
+                  URL Web / Acesso Online
                 </label>
                 <Input
                   value={pwaUrl}
                   onChange={(e) => setPwaUrl(e.target.value)}
-                  placeholder="https://... ou #play-quiz"
+                  placeholder="https://meuapp.com ou #play-quiz"
                 />
               </div>
+            </div>
+
+            <div className="space-y-1">
+              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1">
+                <Download className="w-3.5 h-3.5 text-emerald-500" />
+                Link de Download do Aplicativo / Jogo (Para as pessoas baixarem)
+              </label>
+              <Input
+                value={downloadUrl}
+                onChange={(e) => setDownloadUrl(e.target.value)}
+                placeholder="https://... (Link direto do APK, instalador, Google Drive, Mega, etc.)"
+              />
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                Link onde os usuários clicarão no botão "Baixar" para fazer o download do arquivo ou APK.
+              </p>
             </div>
 
             <div className="space-y-1">

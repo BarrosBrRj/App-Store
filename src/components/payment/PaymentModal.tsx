@@ -9,12 +9,10 @@ import {
   Check,
   ExternalLink,
   ShieldCheck,
-  Zap,
   Info,
   ArrowRight,
   RefreshCw,
   Sparkles,
-  FlaskConical,
   Search,
 } from 'lucide-react';
 import { Modal } from '../../design-system/Modal';
@@ -45,27 +43,20 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
   const { currentUser } = useAuth();
   const { addToLibrary, platformConfig } = useDatabase();
 
-  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('pix');
+  const [paymentMethod] = useState<PaymentMethod>('pix');
   const [gatewayConfig, setGatewayConfig] = useState<PaymentGatewayConfig | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [copiedPix, setCopiedPix] = useState<boolean>(false);
+  const [copiedPixKey, setCopiedPixKey] = useState<boolean>(false);
+  const [isConfirmingPix, setIsConfirmingPix] = useState<boolean>(false);
   const [copiedWebhookUrl, setCopiedWebhookUrl] = useState<boolean>(false);
 
-  // Preço customizado / Teste de R$ 1,00 (default true se inAppItem ou initialCustomPrice === 1.00)
-  const [isTestPrice, setIsTestPrice] = useState<boolean>(initialCustomPrice === 1.00 || !!inAppItem);
+  const OFFICIAL_PIX_KEY = 'staelbarros48@gmail.com';
 
   // Estado da transação ativa
   const [transaction, setTransaction] = useState<PaymentTransactionRecord | null>(null);
-  const [isSimulatingWebhook, setIsSimulatingWebhook] = useState<boolean>(false);
   const [isSyncingGateway, setIsSyncingGateway] = useState<boolean>(false);
-
-  // Cartão (campos simulados no checkout direto)
-  const [cardNumber, setCardNumber] = useState<string>('');
-  const [cardHolder, setCardHolder] = useState<string>('');
-  const [cardExpiry, setCardExpiry] = useState<string>('');
-  const [cardCvv, setCardCvv] = useState<string>('');
-  const [installments, setInstallments] = useState<number>(1);
 
   const pollIntervalRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -94,7 +85,6 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
       setErrorMessage(null);
       setTransaction(null);
       setCopiedPix(false);
-      setIsTestPrice(initialCustomPrice === 1.00 || (inAppItem ? inAppItem.price === 1.00 : false));
     }
   }, [isOpen, app, initialCustomPrice, inAppItem]);
 
@@ -144,13 +134,13 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
 
   if (!app) return null;
 
-  // Cálculo de valor: se inAppItem, preço do item ou 1.00; caso app, preço do app (ou 9.90 fallback)
+  // Preço real da operação: se inAppItem, preço do item; se app, preço do app (ou 9.90 fallback)
   const normalPrice = inAppItem
     ? inAppItem.price
     : app.price > 0
     ? app.price
     : 9.90;
-  const grossAmount = isTestPrice ? 1.00 : normalPrice;
+  const grossAmount = initialCustomPrice !== undefined ? initialCustomPrice : normalPrice;
 
   // Trava de segurança da regra de negócio: comissão da plataforma NUNCA é inferior a 20%
   const platformFeePercentage = Math.max(20, platformConfig.platform_fee_percentage || 20);
@@ -165,7 +155,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
     setErrorMessage(null);
 
     try {
-      const buyerName = currentUser?.name || currentUser?.email?.split('@')[0] || 'Cliente Teste';
+      const buyerName = currentUser?.name || (currentUser?.email ? currentUser.email.split('@')[0] : 'Cliente');
       const buyerEmail = currentUser?.email || 'cliente@appstore.com';
       const buyerId = currentUser?.id || 'guest-buyer';
 
@@ -186,7 +176,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
         developerId: app.developerId || 'indie-developer',
         developerName: app.developerName || 'Desenvolvedor Indie',
         paymentMethod,
-        installments: paymentMethod === 'credit_card' ? installments : 1,
+        installments: 1,
       });
 
       if (res.success && res.transaction) {
@@ -207,6 +197,37 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
       navigator.clipboard.writeText(transaction.pixQrCode);
       setCopiedPix(true);
       setTimeout(() => setCopiedPix(false), 2500);
+    }
+  };
+
+  // Copiar chave Pix oficial staelbarros48@gmail.com
+  const handleCopyPixKey = () => {
+    navigator.clipboard.writeText(OFFICIAL_PIX_KEY);
+    setCopiedPixKey(true);
+    setTimeout(() => setCopiedPixKey(false), 2500);
+  };
+
+  // Confirmar pagamento Pix efetuado
+  const handleConfirmPixPayment = async () => {
+    if (!transaction) return;
+    setIsConfirmingPix(true);
+    setErrorMessage(null);
+    try {
+      const updated = await paymentApiClient.confirmPix(transaction.id);
+      if (updated) {
+        setTransaction(updated);
+        if (updated.status === 'approved') {
+          if (app) {
+            addToLibrary(app.id);
+            recordItemPurchase();
+          }
+          if (onPaymentSuccess) onPaymentSuccess(updated);
+        }
+      }
+    } catch (err: any) {
+      setErrorMessage(err.message || 'Falha ao confirmar transferência Pix');
+    } finally {
+      setIsConfirmingPix(false);
     }
   };
 
@@ -238,28 +259,6 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
       setErrorMessage(err.message || 'Falha ao consultar Mercado Pago');
     } finally {
       setIsSyncingGateway(false);
-    }
-  };
-
-  // Simular confirmação de Webhook (Ambiente Sandbox de Teste)
-  const handleSimulateWebhook = async () => {
-    if (!transaction) return;
-    setIsSimulatingWebhook(true);
-    setErrorMessage(null);
-    try {
-      const updated = await paymentApiClient.simulateWebhook(transaction.id, 'approved');
-      setTransaction(updated);
-      if (app) {
-        addToLibrary(app.id);
-        recordItemPurchase();
-      }
-      if (onPaymentSuccess) {
-        onPaymentSuccess(updated);
-      }
-    } catch (err: any) {
-      setErrorMessage(err.message || 'Falha ao simular confirmação de webhook');
-    } finally {
-      setIsSimulatingWebhook(false);
     }
   };
 
@@ -325,172 +324,70 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
         {/* ------------------------------------------------------------- */}
         {/* ETAPA 1: ESCOLHA DO MÉTODO E DADOS (Quando não há transação gerada) */}
         {/* ------------------------------------------------------------- */}
+        {/* ------------------------------------------------------------- */}
+        {/* ETAPA 1: PAGAMENTO VIA PIX (CHAVE OFICIAL STAELBARROS48@GMAIL.COM) */}
+        {/* ------------------------------------------------------------- */}
         {!transaction && (
           <div className="space-y-4">
-            {/* SELETOR DE PREÇO: Preço Padrão vs Teste Real R$ 1,00 */}
-            <div className="p-3 rounded-2xl bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200/70 dark:border-amber-900/40 space-y-2">
+            {/* Bloco de Informações da Chave Pix Oficial */}
+            <div className="p-4 rounded-2xl bg-emerald-50/90 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 space-y-3 shadow-xs">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-amber-950 dark:text-amber-200 flex items-center gap-1.5">
-                  <FlaskConical className="w-4 h-4 text-amber-600" />
-                  Valor da Operação:
-                </span>
-                <span className="text-[11px] text-amber-700 dark:text-amber-400 font-medium">
-                  {isTestPrice ? 'Modo Teste Mercado Pago' : 'Valor Normal de Venda'}
+                <div className="flex items-center gap-2.5">
+                  <div className="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-xs shrink-0">
+                    <QrCode className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-xs sm:text-sm text-emerald-950 dark:text-emerald-200">
+                      Pagamento via Pix Oficial
+                    </h4>
+                    <p className="text-[10px] text-emerald-700 dark:text-emerald-400">
+                      Liberação imediata sem intermediários
+                    </p>
+                  </div>
+                </div>
+                <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-200/80 text-emerald-900 dark:bg-emerald-900/80 dark:text-emerald-300">
+                  Pix Direto
                 </span>
               </div>
-              <div className="grid grid-cols-2 gap-2">
-                <button
-                  type="button"
-                  onClick={() => setIsTestPrice(false)}
-                  className={`p-2.5 rounded-xl border text-xs font-semibold transition cursor-pointer flex flex-col items-center gap-0.5 ${
-                    !isTestPrice
-                      ? 'border-indigo-600 bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 ring-2 ring-indigo-500/20 shadow-xs'
-                      : 'border-slate-200 dark:border-slate-700 bg-slate-100/60 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-white'
-                  }`}
-                >
-                  <span>Preço Original</span>
-                  <span className="font-black text-sm">R$ {normalPrice.toFixed(2).replace('.', ',')}</span>
-                </button>
 
-                <button
-                  type="button"
-                  onClick={() => setIsTestPrice(true)}
-                  className={`p-2.5 rounded-xl border text-xs font-semibold transition cursor-pointer flex flex-col items-center gap-0.5 ${
-                    isTestPrice
-                      ? 'border-amber-500 bg-white dark:bg-slate-900 text-amber-700 dark:text-amber-300 ring-2 ring-amber-500/20 shadow-xs'
-                      : 'border-slate-200 dark:border-slate-700 bg-slate-100/60 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-white'
-                  }`}
-                >
-                  <span className="flex items-center gap-1">
-                    <FlaskConical className="w-3 h-3 text-amber-500" />
-                    Teste Mercado Pago
+              {/* Card da Chave Pix Oficial */}
+              <div className="p-3 bg-white dark:bg-slate-900 rounded-xl border border-emerald-200 dark:border-emerald-900 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <div className="min-w-0 flex-1">
+                  <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 block">
+                    Chave Pix Oficial (E-mail):
                   </span>
-                  <span className="font-black text-sm text-emerald-700 dark:text-emerald-400">R$ 1,00</span>
-                </button>
+                  <span className="font-mono font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 select-all truncate block">
+                    {OFFICIAL_PIX_KEY}
+                  </span>
+                  <span className="text-[10px] text-slate-500 dark:text-slate-400 block mt-0.5">
+                    Titular: Alex Barros & Carlos Mendes
+                  </span>
+                </div>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant={copiedPixKey ? 'outline' : 'primary'}
+                  onClick={handleCopyPixKey}
+                  className="shrink-0 text-xs cursor-pointer bg-emerald-600 hover:bg-emerald-700 text-white"
+                >
+                  {copiedPixKey ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-emerald-600 mr-1" />
+                      <span>Copiado!</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5 mr-1" />
+                      <span>Copiar Chave</span>
+                    </>
+                  )}
+                </Button>
               </div>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-tight">
-                {isTestPrice
-                  ? 'Gera uma cobrança de R$ 1,00 para testar o pagamento real via Mercado Pago, verificação de Webhook e o split automático 80/20.'
-                  : 'Cobrança do valor padrão do aplicativo estipulado pelo desenvolvedor.'}
+
+              <p className="text-[11px] text-emerald-800 dark:text-emerald-300/90 leading-tight">
+                Clique abaixo para gerar o <strong>QR Code & Pix Copia e Cola</strong> no valor de <strong>R$ {grossAmount.toFixed(2).replace('.', ',')}</strong> ou transfira diretamente para a chave acima.
               </p>
             </div>
-
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">
-                Forma de Pagamento (Mercado Pago)
-              </label>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => setPaymentMethod('pix')}
-                  className={`p-3 rounded-2xl border flex flex-col items-center justify-center gap-1.5 transition cursor-pointer text-center ${
-                    paymentMethod === 'pix'
-                      ? 'border-emerald-500 bg-emerald-50/80 dark:bg-emerald-950/30 text-emerald-900 dark:text-emerald-300 ring-2 ring-emerald-500/20 shadow-xs'
-                      : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-slate-300'
-                  }`}
-                >
-                  <div className="w-8 h-8 rounded-xl bg-emerald-100 dark:bg-emerald-900/50 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
-                    <QrCode className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <div className="font-bold text-xs">Pix Oficial</div>
-                    <div className="text-[10px] text-emerald-800 dark:text-emerald-400 font-medium">API /v1/payments</div>
-                  </div>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setPaymentMethod('credit_card')}
-                  className={`p-3 rounded-2xl border flex flex-col items-center justify-center gap-1.5 transition cursor-pointer text-center ${
-                    paymentMethod === 'credit_card'
-                      ? 'border-indigo-500 bg-indigo-50/80 dark:bg-indigo-950/30 text-indigo-900 dark:text-indigo-300 ring-2 ring-indigo-500/20 shadow-xs'
-                      : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-slate-300'
-                  }`}
-                >
-                  <div className="w-8 h-8 rounded-xl bg-indigo-100 dark:bg-indigo-900/50 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
-                    <CreditCard className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <div className="font-bold text-xs">Cartão</div>
-                    <div className="text-[10px] text-indigo-800 dark:text-indigo-400 font-medium">Até 12x ou à vista</div>
-                  </div>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setPaymentMethod('checkout_pro')}
-                  className={`p-3 rounded-2xl border flex flex-col items-center justify-center gap-1.5 transition cursor-pointer text-center ${
-                    paymentMethod === 'checkout_pro'
-                      ? 'border-sky-500 bg-sky-50/80 dark:bg-sky-950/30 text-sky-900 dark:text-sky-300 ring-2 ring-sky-500/20 shadow-xs'
-                      : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-slate-300'
-                  }`}
-                >
-                  <div className="w-8 h-8 rounded-xl bg-sky-100 dark:bg-sky-900/50 flex items-center justify-center text-sky-600 dark:text-sky-400">
-                    <ExternalLink className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <div className="font-bold text-xs">Checkout Pro</div>
-                    <div className="text-[10px] text-sky-800 dark:text-sky-400 font-medium">Site Mercado Pago</div>
-                  </div>
-                </button>
-              </div>
-            </div>
-
-            {/* Formulário complementar se for Cartão */}
-            {paymentMethod === 'credit_card' && (
-              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-3">
-                <div className="text-xs font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
-                  <ShieldCheck className="w-4 h-4 text-indigo-500" />
-                  <span>Dados do Cartão (Mercado Pago Transparente)</span>
-                </div>
-                <div>
-                  <input
-                    type="text"
-                    placeholder="Número do Cartão (0000 0000 0000 0000)"
-                    value={cardNumber}
-                    onChange={(e) => setCardNumber(e.target.value)}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                  />
-                </div>
-                <div className="grid grid-cols-2 gap-2">
-                  <input
-                    type="text"
-                    placeholder="Nome no Cartão"
-                    value={cardHolder}
-                    onChange={(e) => setCardHolder(e.target.value)}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                  />
-                  <div className="grid grid-cols-2 gap-2">
-                    <input
-                      type="text"
-                      placeholder="MM/AA"
-                      value={cardExpiry}
-                      onChange={(e) => setCardExpiry(e.target.value)}
-                      className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                    />
-                    <input
-                      type="password"
-                      placeholder="CVV"
-                      maxLength={4}
-                      value={cardCvv}
-                      onChange={(e) => setCardCvv(e.target.value)}
-                      className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                    />
-                  </div>
-                </div>
-                <div>
-                  <select
-                    value={installments}
-                    onChange={(e) => setInstallments(Number(e.target.value))}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                  >
-                    <option value={1}>1x de R$ {grossAmount.toFixed(2).replace('.', ',')} (sem juros)</option>
-                    <option value={2}>2x de R$ {(grossAmount / 2).toFixed(2).replace('.', ',')}</option>
-                    <option value={3}>3x de R$ {(grossAmount / 3).toFixed(2).replace('.', ',')}</option>
-                  </select>
-                </div>
-              </div>
-            )}
 
             {/* Quadro de Transparência da Divisão 80/20 */}
             <div className="p-3.5 rounded-2xl bg-indigo-50/60 dark:bg-indigo-950/20 border border-indigo-200/60 dark:border-indigo-900/30 text-xs space-y-1.5">
@@ -523,18 +420,19 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
             <Button
               variant="primary"
               size="lg"
-              className="w-full justify-center shadow-md cursor-pointer"
+              className="w-full justify-center shadow-md cursor-pointer bg-emerald-600 hover:bg-emerald-700 text-white"
               onClick={handleInitiatePayment}
               disabled={loading}
             >
               {loading ? (
                 <>
                   <RefreshCw className="w-4 h-4 animate-spin" />
-                  <span>Gerando Cobrança Mercado Pago...</span>
+                  <span>Gerando Pix...</span>
                 </>
               ) : (
                 <>
-                  <span>{isTestPrice ? 'Gerar Teste Real de R$ 1,00' : 'Continuar para Pagamento'}</span>
+                  <QrCode className="w-4 h-4 mr-1.5" />
+                  <span>Pagar R$ {grossAmount.toFixed(2).replace('.', ',')} via Pix</span>
                   <ArrowRight className="w-4 h-4 ml-1" />
                 </>
               )}
@@ -543,7 +441,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
         )}
 
         {/* ------------------------------------------------------------- */}
-        {/* ETAPA 2: TRANSAÇÃO PENDENTE (AGUARDANDO WEBHOOK)               */}
+        {/* ETAPA 2: TRANSAÇÃO PENDENTE (PIX QR CODE & CHAVE DIRETA)       */}
         {/* ------------------------------------------------------------- */}
         {transaction && transaction.status === 'pending' && (
           <div className="space-y-4">
@@ -551,139 +449,121 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
               <Clock className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 animate-pulse mt-0.5" />
               <div className="text-xs space-y-1">
                 <p className="font-bold text-amber-900 dark:text-amber-300">
-                  Aguardando Notificação do Webhook do Mercado Pago
+                  Aguardando Pagamento Pix Oficial (R$ {transaction.grossAmount.toFixed(2).replace('.', ',')})
                 </p>
                 <p className="text-amber-800 dark:text-amber-400 leading-relaxed">
-                  Por regra de segurança anti-fraude, o app só é liberado quando o <strong>Webhook oficial</strong>{' '}
-                  confirmar a compensação bancária (Pendente → Aprovado).
+                  Pague usando o QR Code abaixo, copie o código Pix ou transfira direto para a chave <strong>{OFFICIAL_PIX_KEY}</strong>.
                 </p>
               </div>
             </div>
 
-            {/* Detalhes do Pix se método for Pix */}
-            {transaction.paymentMethod === 'pix' && (
-              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center space-y-3.5">
-                {transaction.pixQrCode ? (
-                  <>
-                    <div className="text-xs font-bold text-slate-700 dark:text-slate-300">
-                      Escaneie o QR Code no seu app de banco ou use o Copia e Cola (R$ {transaction.grossAmount.toFixed(2).replace('.', ',')}):
-                    </div>
+            {/* Detalhes do Pix */}
+            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center space-y-3.5">
+              <div className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                Escaneie o QR Code no app do seu banco ou use a chave Pix:
+              </div>
 
-                    {/* Exibição do QR Code */}
-                    <div className="flex justify-center">
-                      <div className="p-3 bg-white rounded-2xl shadow-sm border border-slate-200 inline-block">
-                        {transaction.pixQrCodeBase64 ? (
-                          <img
-                            src={`data:image/png;base64,${transaction.pixQrCodeBase64}`}
-                            alt="QR Code Pix Mercado Pago"
-                            className="w-44 h-44 object-contain mx-auto"
-                            onError={(e) => {
-                              (e.target as HTMLElement).style.display = 'none';
-                            }}
-                          />
-                        ) : (
-                          <div className="w-44 h-44 flex flex-col items-center justify-center bg-slate-100 rounded-xl text-slate-500 text-xs p-2">
-                            <QrCode className="w-12 h-12 text-slate-400 mb-1" />
-                            <span>Código Pix Gerado</span>
-                          </div>
-                        )}
-                      </div>
-                    </div>
+              {/* Exibição do QR Code */}
+              <div className="flex justify-center">
+                <div className="p-3 bg-white rounded-2xl shadow-sm border border-slate-200 inline-block">
+                  {transaction.pixQrCodeBase64 ? (
+                    <img
+                      src={`data:image/png;base64,${transaction.pixQrCodeBase64}`}
+                      alt="QR Code Pix"
+                      className="w-44 h-44 object-contain mx-auto"
+                      onError={(e) => {
+                        (e.target as HTMLElement).style.display = 'none';
+                      }}
+                    />
+                  ) : (
+                    <img
+                      src={`https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(transaction.pixQrCode || OFFICIAL_PIX_KEY)}`}
+                      alt="QR Code Pix"
+                      className="w-44 h-44 object-contain mx-auto"
+                    />
+                  )}
+                </div>
+              </div>
 
-                    {/* Código Copia e Cola */}
-                    <div className="space-y-1.5">
-                      <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 text-left">
-                        Pix Copia e Cola:
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <input
-                          type="text"
-                          readOnly
-                          value={transaction.pixQrCode}
-                          className="flex-1 px-3 py-2 text-xs rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 select-all font-mono truncate"
-                        />
-                        <Button
-                          variant={copiedPix ? 'outline' : 'secondary'}
-                          size="sm"
-                          onClick={handleCopyPix}
-                          className="shrink-0 cursor-pointer text-xs"
-                        >
-                          {copiedPix ? (
-                            <>
-                              <Check className="w-3.5 h-3.5 text-emerald-600" />
-                              <span>Copiado!</span>
-                            </>
-                          ) : (
-                            <>
-                              <Copy className="w-3.5 h-3.5" />
-                              <span>Copiar</span>
-                            </>
-                          )}
-                        </Button>
-                      </div>
-                    </div>
-                  </>
-                ) : transaction.checkoutUrl ? (
-                  <div className="space-y-3 py-2">
-                    <div className="w-12 h-12 rounded-2xl bg-sky-100 dark:bg-sky-900/40 text-sky-600 dark:text-sky-400 flex items-center justify-center mx-auto">
-                      <ExternalLink className="w-6 h-6" />
-                    </div>
-                    <div className="space-y-1 text-center">
-                      <h4 className="text-xs font-bold text-slate-900 dark:text-slate-100">
-                        Checkout Pro Oficial do Mercado Pago Ativo
-                      </h4>
-                      <p className="text-[11px] text-slate-600 dark:text-slate-400 max-w-sm mx-auto">
-                        Suas credenciais geraram a cobrança oficial no Checkout Pro. Clique no botão abaixo para abrir a tela segura do Mercado Pago e pagar via <strong>Pix</strong> ou <strong>Cartão</strong>.
-                      </p>
-                    </div>
-                    <a
-                      href={transaction.checkoutUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 bg-sky-600 hover:bg-sky-500 text-white rounded-xl text-xs font-semibold shadow-xs transition"
-                    >
-                      <span>Abrir Pagamento no Mercado Pago (Pix / Cartão)</span>
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </a>
+              {/* Card da Chave Pix Direta */}
+              <div className="p-3 bg-emerald-50/80 dark:bg-emerald-950/40 rounded-xl border border-emerald-200 dark:border-emerald-800 text-left space-y-1">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-bold text-emerald-900 dark:text-emerald-300">
+                    Chave Pix Oficial (E-mail):
+                  </span>
+                  <span className="text-[10px] bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300 font-semibold px-2 py-0.5 rounded-full">
+                    Titular: Alex Barros & Carlos Mendes
+                  </span>
+                </div>
+                <div className="flex items-center gap-2 pt-0.5">
+                  <input
+                    type="text"
+                    readOnly
+                    value={OFFICIAL_PIX_KEY}
+                    className="flex-1 px-3 py-1.5 text-xs font-mono font-bold bg-white dark:bg-slate-950 border border-emerald-300 dark:border-emerald-700 rounded-lg text-emerald-900 dark:text-emerald-200 select-all"
+                  />
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant={copiedPixKey ? 'outline' : 'primary'}
+                    onClick={handleCopyPixKey}
+                    className="shrink-0 text-xs bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer"
+                  >
+                    {copiedPixKey ? (
+                      <>
+                        <Check className="w-3.5 h-3.5 mr-1 text-emerald-600" />
+                        <span>Copiado!</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3.5 h-3.5 mr-1" />
+                        <span>Copiar Chave</span>
+                      </>
+                    )}
+                  </Button>
+                </div>
+              </div>
+
+              {/* Código Pix Copia e Cola */}
+              {transaction.pixQrCode && (
+                <div className="space-y-1.5 text-left">
+                  <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                    Código Pix Copia e Cola:
                   </div>
-                ) : null}
-              </div>
-            )}
-
-            {/* Link do Checkout Pro caso disponível */}
-            {transaction.checkoutUrl && transaction.paymentMethod !== 'pix' && (
-              <div className="text-center pt-1">
-                <a
-                  href={transaction.checkoutUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs text-indigo-800 dark:text-indigo-400 hover:underline font-semibold"
-                >
-                  <span>Abrir tela do Mercado Pago Checkout</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-              </div>
-            )}
-
-            {/* Link do comprovante/ticket oficial do Mercado Pago para Pix */}
-            {transaction.ticketUrl && (
-              <div className="text-center pt-0.5">
-                <a
-                  href={transaction.ticketUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs text-emerald-800 dark:text-emerald-400 hover:underline font-semibold"
-                >
-                  <span>Abrir Comprovante Oficial Mercado Pago (Ticket Web)</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-              </div>
-            )}
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="text"
+                      readOnly
+                      value={transaction.pixQrCode}
+                      className="flex-1 px-3 py-2 text-xs rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 select-all font-mono truncate"
+                    />
+                    <Button
+                      variant={copiedPix ? 'outline' : 'secondary'}
+                      size="sm"
+                      onClick={handleCopyPix}
+                      className="shrink-0 cursor-pointer text-xs"
+                    >
+                      {copiedPix ? (
+                        <>
+                          <Check className="w-3.5 h-3.5 text-emerald-600 mr-1" />
+                          <span>Copiado!</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3.5 h-3.5 mr-1" />
+                          <span>Copiar</span>
+                        </>
+                      )}
+                    </Button>
+                  </div>
+                </div>
+              )}
+            </div>
 
             {/* Metadados da transação e Webhook Audit */}
             <div className="text-[11px] text-slate-600 dark:text-slate-400 space-y-2 bg-slate-100/80 dark:bg-slate-800/60 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700">
               <div className="flex justify-between items-center">
-                <span>Referência Mercado Pago:</span>
+                <span>Referência da Transação:</span>
                 <span className="font-mono text-slate-800 dark:text-slate-200 font-semibold">{transaction.externalReference}</span>
               </div>
               <div className="flex justify-between items-center">
@@ -717,46 +597,44 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
               </div>
             </div>
 
-            {/* AÇÕES DE HOMOLOGAÇÃO & SINCRONIZAÇÃO */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              {/* Botão 1: Consultar diretamente o status na API do Mercado Pago */}
+            {/* AÇÕES DE CONFIRMAÇÃO DO PIX */}
+            <div className="space-y-2">
+              <Button
+                variant="primary"
+                size="md"
+                className="w-full justify-center text-xs font-semibold cursor-pointer bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm"
+                onClick={handleConfirmPixPayment}
+                disabled={isConfirmingPix}
+              >
+                {isConfirmingPix ? (
+                  <>
+                    <RefreshCw className="w-3.5 h-3.5 animate-spin mr-1.5" />
+                    <span>Confirmando Pagamento Pix...</span>
+                  </>
+                ) : (
+                  <>
+                    <CheckCircle2 className="w-3.5 h-3.5 mr-1.5" />
+                    <span>Já Fiz o Pix (Confirmar Pagamento)</span>
+                  </>
+                )}
+              </Button>
+
               <Button
                 variant="outline"
                 size="sm"
-                className="justify-center text-xs cursor-pointer border-indigo-300 dark:border-indigo-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300"
+                className="w-full justify-center text-xs font-medium cursor-pointer"
                 onClick={handleSyncWithGateway}
                 disabled={isSyncingGateway}
               >
                 {isSyncingGateway ? (
                   <>
-                    <RefreshCw className="w-3.5 h-3.5 animate-spin mr-1" />
-                    <span>Verificando no MP...</span>
+                    <RefreshCw className="w-3.5 h-3.5 animate-spin mr-1.5" />
+                    <span>Consultando Mercado Pago...</span>
                   </>
                 ) : (
                   <>
-                    <Search className="w-3.5 h-3.5 mr-1" />
-                    <span>Verificar Mercado Pago Agora</span>
-                  </>
-                )}
-              </Button>
-
-              {/* Botão 2: Disparar notificação de aprovação simulada */}
-              <Button
-                variant="primary"
-                size="sm"
-                className="justify-center text-xs cursor-pointer bg-emerald-600 hover:bg-emerald-700 text-white"
-                onClick={handleSimulateWebhook}
-                disabled={isSimulatingWebhook}
-              >
-                {isSimulatingWebhook ? (
-                  <>
-                    <RefreshCw className="w-3.5 h-3.5 animate-spin mr-1" />
-                    <span>Disparando...</span>
-                  </>
-                ) : (
-                  <>
-                    <Zap className="w-3.5 h-3.5 mr-1 text-amber-300" />
-                    <span>Simular Webhook (Aprovar)</span>
+                    <Search className="w-3.5 h-3.5 mr-1.5 text-slate-500" />
+                    <span>Verificar Confirmação no Mercado Pago</span>
                   </>
                 )}
               </Button>

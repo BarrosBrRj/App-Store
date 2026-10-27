@@ -113,6 +113,26 @@ export const paymentApiClient = {
   },
 
   /**
+   * Confirmação de recebimento do Pix na chave oficial staelbarros48@gmail.com
+   */
+  async confirmPix(idOrRef: string): Promise<PaymentTransactionRecord> {
+    const res = await fetch('/api/payments/confirm-pix', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ idOrRef }),
+    });
+
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error(data.error || 'Falha ao confirmar transferência Pix');
+    }
+
+    return data.transaction;
+  },
+
+  /**
    * Lista histórico de transações completas
    */
   async listTransactions(params?: {

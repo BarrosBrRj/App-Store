@@ -20,7 +20,6 @@ import {
   AlertCircle,
   Play,
   Gamepad2,
-  FlaskConical,
   PackageCheck,
   ArrowRight,
   X,
@@ -50,8 +49,18 @@ interface AppDetailModalProps {
 }
 
 const AppDetailModalBase: React.FC<AppDetailModalProps> = ({ app, isOpen, onClose, onPlayQuiz }) => {
-  const { isFavorite, toggleFavorite, addReview, getAppReviews, calculateSplit, recordInstall, apps, isInLibrary } =
-    useDatabase();
+  const {
+    isFavorite,
+    toggleFavorite,
+    addReview,
+    getAppReviews,
+    calculateSplit,
+    recordInstall,
+    apps,
+    isInLibrary,
+    addToLibrary,
+    removeFromLibrary,
+  } = useDatabase();
   const { currentUser, isAdmin } = useAuth();
 
   // Review form state
@@ -61,9 +70,10 @@ const AppDetailModalBase: React.FC<AppDetailModalProps> = ({ app, isOpen, onClos
   const [reviewComment, setReviewComment] = useState('');
   const [installedSuccess, setInstalledSuccess] = useState(false);
   const [installSuccessToast, setInstallSuccessToast] = useState(false);
+  const [installState, setInstallState] = useState<'idle' | 'downloading' | 'installing' | 'installed'>('idle');
+  const [installProgress, setInstallProgress] = useState(0);
   const [launchNotice, setLaunchNotice] = useState<string | null>(null);
   const [copiedLink, setCopiedLink] = useState(false);
-  const [copiedAppUrl, setCopiedAppUrl] = useState(false);
   const [showEditModal, setShowEditModal] = useState(false);
   const [showPaymentModal, setShowPaymentModal] = useState(false);
   const [showSubscriptionModal, setShowSubscriptionModal] = useState(false);
@@ -105,7 +115,7 @@ const AppDetailModalBase: React.FC<AppDetailModalProps> = ({ app, isOpen, onClos
           id: 'meu-bebe-iap-reports',
           name: 'Relatórios Pediátricos Avançados',
           description: 'Curvas de crescimento padrão OMS, gráficos de percentil de peso/altura, histórico de vacinas e exportação em PDF para o médico.',
-          price: 1.00,
+          price: 19.90,
           originalPrice: 19.90,
           badge: 'Mais Pedido',
           isPopular: true,
@@ -114,7 +124,7 @@ const AppDetailModalBase: React.FC<AppDetailModalProps> = ({ app, isOpen, onClos
           id: 'meu-bebe-iap-sounds',
           name: 'Sons Relaxantes & Ruído Branco',
           description: 'Mais de 30 faixas contínuas de ruído branco, batimentos cardíacos, chuva suave e canções de ninar com temporizador inteligente.',
-          price: 1.00,
+          price: 14.90,
           originalPrice: 14.90,
           badge: 'Destaque',
         },
@@ -122,7 +132,7 @@ const AppDetailModalBase: React.FC<AppDetailModalProps> = ({ app, isOpen, onClos
           id: 'meu-bebe-iap-pro',
           name: 'Pacote Família Meu Bebê Pro',
           description: 'Acesso vitalício completo: todos os relatórios pediátricos, sons ilimitados e sincronização em tempo real entre celulares da família.',
-          price: 1.00,
+          price: 29.90,
           originalPrice: 29.90,
           badge: 'Completo',
         },
@@ -136,7 +146,7 @@ const AppDetailModalBase: React.FC<AppDetailModalProps> = ({ app, isOpen, onClos
           id: `${activeApp.id}-iap-item-1`,
           name: clean.split(/e\s|,\s/)[0] || 'Pacote de Recursos Premium',
           description: `Acesso e desbloqueio imediato para ${activeApp.title}.`,
-          price: 1.00,
+          price: 14.90,
           originalPrice: 14.90,
           badge: 'Popular',
           isPopular: true,
@@ -145,7 +155,7 @@ const AppDetailModalBase: React.FC<AppDetailModalProps> = ({ app, isOpen, onClos
           id: `${activeApp.id}-iap-item-2`,
           name: clean.split(/e\s|,\s/)[1] || 'Acesso Vitalício Completo',
           description: 'Desbloqueia todos os itens adicionais sem cobranças recorrentes.',
-          price: 1.00,
+          price: 24.90,
           originalPrice: 24.90,
           badge: 'Vitalício',
         },
@@ -163,39 +173,75 @@ const AppDetailModalBase: React.FC<AppDetailModalProps> = ({ app, isOpen, onClos
 
   const handleBuyInAppItem = (item: InAppPurchaseItem) => {
     setSelectedInAppItem(item);
-    setPaymentCustomPrice(item.price || 1.00);
+    setPaymentCustomPrice(item.price);
     setShowPaymentModal(true);
   };
 
-  const handleInstall = () => {
-    recordInstall(app.id);
-    setInstalledSuccess(true);
-    setInstallSuccessToast(true);
-    setTimeout(() => {
-      setInstalledSuccess(false);
-    }, 3000);
-    setTimeout(() => {
-      setInstallSuccessToast(false);
-    }, 5000);
-  };
-
-  const isInstalled = isInLibrary(app.id);
+  const isInstalledInLibrary = isInLibrary(currentApp.id);
+  const isInstalled = isInstalledInLibrary || installState === 'installed';
   const targetAppUrl = (currentApp.appUrl || currentApp.pwaUrl || '').trim();
+  const directDownloadUrl = (currentApp.downloadUrl || '').trim();
 
-  const handleCopyAppUrl = (urlToCopy: string) => {
-    if (!urlToCopy) return;
-    try {
-      navigator.clipboard.writeText(urlToCopy);
-      setCopiedAppUrl(true);
-      setTimeout(() => setCopiedAppUrl(false), 2500);
-    } catch {
-      // fallback
+  // Play Store Silent Download & Installation Handler
+  const handlePlayStoreInstall = () => {
+    if (currentApp.price > 0 && !isInstalledInLibrary) {
+      setPaymentCustomPrice(undefined);
+      setShowPaymentModal(true);
+      return;
     }
+
+    setInstallState('downloading');
+    setInstallProgress(18);
+
+    // Trigger browser download silently in background without exposing URL on screen
+    const downloadTarget = directDownloadUrl || targetAppUrl;
+    if (downloadTarget && downloadTarget.startsWith('http')) {
+      try {
+        const link = document.createElement('a');
+        link.href = downloadTarget;
+        link.target = '_blank';
+        link.rel = 'noopener,noreferrer';
+        link.download = `${currentApp.title.replace(/[^a-zA-Z0-9_-]/g, '_')}.apk`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      } catch {
+        // silent fallback
+      }
+    }
+
+    setTimeout(() => {
+      setInstallProgress(65);
+    }, 450);
+
+    setTimeout(() => {
+      setInstallProgress(100);
+      setInstallState('installing');
+    }, 900);
+
+    setTimeout(() => {
+      recordInstall(currentApp.id);
+      addToLibrary(currentApp.id);
+      setInstallState('installed');
+      setInstalledSuccess(true);
+      setInstallSuccessToast(true);
+      setTimeout(() => setInstalledSuccess(false), 3000);
+      setTimeout(() => setInstallSuccessToast(false), 4500);
+    }, 1500);
   };
 
-  const handleActionClick = () => {
-    // If it's a playable in-app game or quiz
-    if (app.isPlayable || targetAppUrl === '#play-quiz' || app.id === 'app-real-mente-agil-quiz') {
+  // Play Store Uninstall Handler
+  const handlePlayStoreUninstall = () => {
+    removeFromLibrary(currentApp.id);
+    setInstallState('idle');
+    setInstallProgress(0);
+    setInstalledSuccess(false);
+  };
+
+  // Play Store Open Handler
+  const handlePlayStoreOpen = () => {
+    // If playable quiz game
+    if (currentApp.isPlayable || targetAppUrl === '#play-quiz' || currentApp.id === 'app-real-mente-agil-quiz') {
       if (onPlayQuiz) {
         onPlayQuiz();
       } else {
@@ -204,51 +250,41 @@ const AppDetailModalBase: React.FC<AppDetailModalProps> = ({ app, isOpen, onClos
       return;
     }
 
-    if (isInstalled) {
-      // If it has an external link, redirect/open it
-      if (targetAppUrl && targetAppUrl.startsWith('http')) {
-        try {
-          const win = window.open(targetAppUrl, '_blank', 'noopener,noreferrer');
-          if (!win) {
-            setLaunchNotice(`Iniciando ${app.title}... Se a nova aba foi bloqueada pelo navegador, acesse: ${targetAppUrl}`);
-          } else {
-            setLaunchNotice(`Abrindo ${app.title} em nova aba...`);
-            setTimeout(() => setLaunchNotice(null), 3500);
-          }
-        } catch {
-          setLaunchNotice(`Acesse o aplicativo diretamente em: ${targetAppUrl}`);
+    // Direct Web / PWA launch
+    if (targetAppUrl && targetAppUrl.startsWith('http')) {
+      try {
+        const win = window.open(targetAppUrl, '_blank', 'noopener,noreferrer');
+        if (!win) {
+          setLaunchNotice(`Iniciando ${currentApp.title}...`);
+          setTimeout(() => setLaunchNotice(null), 3000);
         }
-        return;
+      } catch {
+        setLaunchNotice(`Abrindo aplicativo...`);
+        setTimeout(() => setLaunchNotice(null), 3000);
       }
-
-      // Standalone app already in library
-      setLaunchNotice(`O aplicativo ${app.title} já está instalado na sua Biblioteca e pronto para uso!`);
-      setTimeout(() => setLaunchNotice(null), 4000);
-    } else if (app.price > 0) {
-      setPaymentCustomPrice(undefined);
-      setShowPaymentModal(true);
-    } else {
-      // Free app: install and redirect immediately to the target URL
-      handleInstall();
-      if (targetAppUrl && targetAppUrl.startsWith('http')) {
-        try {
-          const win = window.open(targetAppUrl, '_blank', 'noopener,noreferrer');
-          if (!win) {
-            setLaunchNotice(`Instalado! Se a aba não abrir automaticamente, acesse: ${targetAppUrl}`);
-          } else {
-            setLaunchNotice(`Instalado com sucesso! Abrindo ${app.title} em nova aba...`);
-            setTimeout(() => setLaunchNotice(null), 3500);
-          }
-        } catch {
-          setLaunchNotice(`Instalado com sucesso! Acesse em: ${targetAppUrl}`);
-        }
-      }
+      return;
     }
-  };
 
-  const handleTestPurchase = () => {
-    setPaymentCustomPrice(1.00);
-    setShowPaymentModal(true);
+    // Trigger download package if available
+    const downloadTarget = directDownloadUrl || targetAppUrl;
+    if (downloadTarget && downloadTarget.startsWith('http')) {
+      try {
+        const link = document.createElement('a');
+        link.href = downloadTarget;
+        link.target = '_blank';
+        link.rel = 'noopener,noreferrer';
+        link.download = `${currentApp.title.replace(/[^a-zA-Z0-9_-]/g, '_')}.apk`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setLaunchNotice(`Iniciando ${currentApp.title}...`);
+        setTimeout(() => setLaunchNotice(null), 3000);
+      } catch {}
+      return;
+    }
+
+    setLaunchNotice(`O aplicativo ${currentApp.title} está pronto para uso na sua biblioteca!`);
+    setTimeout(() => setLaunchNotice(null), 3500);
   };
 
   const handleAddReview = (e: React.FormEvent) => {
@@ -339,8 +375,8 @@ const AppDetailModalBase: React.FC<AppDetailModalProps> = ({ app, isOpen, onClos
               </div>
             </div>
 
-            {/* Quick Action Buttons */}
-            <div className="flex items-center gap-2 mt-3 flex-wrap">
+            {/* Quick Action Buttons (Google Play Store Style) */}
+            <div className="flex items-center gap-2.5 mt-3.5 flex-wrap">
               {(app.isPlayable || app.id === 'app-real-mente-agil-quiz') && (
                 <Button
                   variant="primary"
@@ -353,56 +389,77 @@ const AppDetailModalBase: React.FC<AppDetailModalProps> = ({ app, isOpen, onClos
                     }
                   }}
                   leftIcon={<Play className="w-4 h-4 fill-current text-white" />}
-                  className="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold shadow-md shadow-indigo-500/25 ring-2 ring-indigo-500/20"
+                  className="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold shadow-md shadow-indigo-500/25 ring-2 ring-indigo-500/20 rounded-full px-5"
                 >
                   Jogar Agora
                 </Button>
               )}
 
-              <Button
-                variant={isInstalled || installedSuccess ? 'secondary' : 'primary'}
-                size="sm"
-                onClick={handleActionClick}
-                leftIcon={
-                  isInstalled || installedSuccess ? (
-                    <CheckCircle className="w-4 h-4 text-emerald-500" />
-                  ) : app.price > 0 ? (
-                    <CreditCard className="w-4 h-4" />
-                  ) : (
-                    <Download className="w-4 h-4" />
-                  )
-                }
-                id={`btn-install-${app.id}`}
-              >
-                {isInstalled
-                  ? 'Abrir'
-                  : installedSuccess
-                  ? 'Instalado!'
-                  : app.price === 0
-                  ? 'Instalar'
-                  : `Instalar • R$ ${app.price.toFixed(2).replace('.', ',')}`}
-              </Button>
+              {/* Play Store Dynamic State: Downloading */}
+              {installState === 'downloading' && (
+                <div className="flex items-center gap-3 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800 rounded-full px-5 py-2 shadow-xs">
+                  <div className="w-4 h-4 border-2 border-emerald-600 dark:border-emerald-400 border-t-transparent rounded-full animate-spin shrink-0" />
+                  <div className="flex flex-col">
+                    <span className="text-xs font-bold text-emerald-800 dark:text-emerald-300">
+                      Baixando... {installProgress}%
+                    </span>
+                    <div className="w-28 bg-emerald-200 dark:bg-emerald-900 h-1 rounded-full overflow-hidden mt-0.5">
+                      <div
+                        className="bg-emerald-600 dark:bg-emerald-400 h-full transition-all duration-300"
+                        style={{ width: `${installProgress}%` }}
+                      />
+                    </div>
+                  </div>
+                </div>
+              )}
 
-              {/* Botão de Teste R$ 1,00 Mercado Pago (visível para apps com preço OU com compras internas/assinatura) */}
-              {(app.price > 0 || currentApp.hasInAppPurchases || currentApp.monetizationModel === 'free_with_iap' || currentApp.monetizationModel === 'free_with_subscription') && (
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => {
-                    if (itemsToRender.length > 0) {
-                      handleBuyInAppItem(itemsToRender[0]);
-                    } else {
-                      setSelectedInAppItem(null);
-                      handleTestPurchase();
-                    }
-                  }}
-                  leftIcon={<FlaskConical className="w-4 h-4 text-amber-500" />}
-                  className="border-amber-400/80 dark:border-amber-700/80 text-amber-700 dark:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-950/40 font-semibold cursor-pointer shadow-xs"
-                  id={`btn-test-purchase-${app.id}`}
-                  title="Testar compra com R$ 1,00 via Mercado Pago e auditar Webhook e Split 80/20"
+              {/* Play Store Dynamic State: Installing */}
+              {installState === 'installing' && (
+                <div className="flex items-center gap-2.5 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800 rounded-full px-5 py-2.5 shadow-xs">
+                  <div className="w-4 h-4 border-2 border-emerald-600 dark:border-emerald-400 border-t-transparent rounded-full animate-spin shrink-0" />
+                  <span className="text-xs font-bold text-emerald-800 dark:text-emerald-300">
+                    Instalando...
+                  </span>
+                </div>
+              )}
+
+              {/* Play Store Dynamic State: Installed (Shows "Desinstalar" and "Abrir") */}
+              {installState !== 'downloading' && installState !== 'installing' && isInstalled && (
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handlePlayStoreUninstall}
+                    className="px-5 py-2 text-xs sm:text-sm font-semibold rounded-full border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
+                    id={`btn-uninstall-${app.id}`}
+                  >
+                    Desinstalar
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handlePlayStoreOpen}
+                    className="px-7 py-2 text-xs sm:text-sm font-bold rounded-full bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white shadow-md shadow-emerald-600/20 transition cursor-pointer flex items-center gap-1.5"
+                    id={`btn-open-${app.id}`}
+                  >
+                    Abrir
+                  </button>
+                </div>
+              )}
+
+              {/* Play Store Dynamic State: Not Installed (Single Play Store "Instalar" Button) */}
+              {installState !== 'downloading' && installState !== 'installing' && !isInstalled && (
+                <button
+                  type="button"
+                  onClick={handlePlayStoreInstall}
+                  className="px-8 py-2.5 text-xs sm:text-sm font-bold rounded-full bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white shadow-md shadow-emerald-600/20 transition cursor-pointer flex items-center gap-2"
+                  id={`btn-install-${app.id}`}
                 >
-                  Teste R$ 1,00 (Mercado Pago)
-                </Button>
+                  <Download className="w-4 h-4" />
+                  <span>
+                    {app.price === 0
+                      ? 'Instalar'
+                      : `Instalar • R$ ${app.price.toFixed(2).replace('.', ',')}`}
+                  </span>
+                </button>
               )}
 
               {/* Botão de Assinatura Recorrente Oficial (Mercado Pago Preapproval) */}
@@ -543,52 +600,6 @@ const AppDetailModalBase: React.FC<AppDetailModalProps> = ({ app, isOpen, onClos
           </div>
         </div>
 
-        {/* URL do Aplicativo (PWA/Link de acesso) */}
-        {targetAppUrl && targetAppUrl.startsWith('http') && (
-          <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 space-y-2.5">
-            <div className="flex items-center justify-between gap-2 flex-wrap">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-indigo-600/10 dark:bg-indigo-400/10 flex items-center justify-center text-indigo-600 dark:text-indigo-400 shrink-0">
-                  <Globe className="w-4 h-4" />
-                </div>
-                <div>
-                  <span className="text-xs font-bold text-slate-900 dark:text-slate-100 block">
-                    URL do Aplicativo (PWA/Link de acesso)
-                  </span>
-                  <span className="text-[11px] text-slate-500 dark:text-slate-400">
-                    Hospedagem oficial e execução web direta
-                  </span>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => handleCopyAppUrl(targetAppUrl)}
-                  leftIcon={copiedAppUrl ? <CheckCircle className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
-                  className="text-xs h-8 px-2.5"
-                >
-                  {copiedAppUrl ? 'Copiado!' : 'Copiar Link'}
-                </Button>
-                <a
-                  href={targetAppUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs transition"
-                >
-                  <ExternalLink className="w-3.5 h-3.5" />
-                  Acessar
-                </a>
-              </div>
-            </div>
-
-            <div className="bg-white dark:bg-slate-950 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-mono text-indigo-600 dark:text-indigo-400 break-all select-all flex items-center justify-between gap-2">
-              <span className="truncate">{targetAppUrl}</span>
-            </div>
-          </div>
-        )}
-
         {/* Monetization Model & Status Card */}
         <div className="p-4 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200/80 dark:border-indigo-800/60 space-y-2.5">
           <div className="flex items-center justify-between gap-2 flex-wrap">
@@ -698,11 +709,6 @@ const AppDetailModalBase: React.FC<AppDetailModalProps> = ({ app, isOpen, onClos
                               <span className="text-xs sm:text-sm font-black text-emerald-700 dark:text-emerald-400">
                                 R$ {item.price.toFixed(2).replace('.', ',')}
                               </span>
-                              {item.price === 1.0 && (
-                                <span className="text-[9px] font-medium text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/50 px-1 py-0.2 rounded border border-amber-200 dark:border-amber-800">
-                                  Teste
-                                </span>
-                              )}
                             </div>
                           </div>
 
@@ -744,9 +750,9 @@ const AppDetailModalBase: React.FC<AppDetailModalProps> = ({ app, isOpen, onClos
                 <span className="font-semibold text-indigo-700 dark:text-indigo-400 text-xs sm:text-sm block">
                   Opção de Assinatura para Anunciantes:
                 </span>
-                <span className="text-[11px] font-semibold text-amber-700 dark:text-amber-300 bg-amber-100 dark:bg-amber-950/80 px-2 py-0.5 rounded-md border border-amber-300 dark:border-amber-800 flex items-center gap-1">
-                  <FlaskConical className="w-3 h-3 text-amber-600" />
-                  Teste R$ 1,00 Mercado Pago
+                <span className="text-[11px] font-semibold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/80 px-2.5 py-0.5 rounded-full border border-indigo-200 dark:border-indigo-800 flex items-center gap-1">
+                  <Sparkles className="w-3 h-3 text-indigo-500" />
+                  Mercado Pago Oficial
                 </span>
               </div>
               {itemsToRender.length > 0 ? (
@@ -781,9 +787,6 @@ const AppDetailModalBase: React.FC<AppDetailModalProps> = ({ app, isOpen, onClos
                           <div className="flex items-center gap-1">
                             <span className="text-xs sm:text-sm font-black text-emerald-700 dark:text-emerald-400">
                               R$ {item.price.toFixed(2).replace('.', ',')}
-                            </span>
-                            <span className="text-[9px] font-medium text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/50 px-1 py-0.2 rounded border border-amber-200 dark:border-amber-800">
-                              Teste
                             </span>
                           </div>
                           {isPurchased ? (
@@ -855,41 +858,6 @@ const AppDetailModalBase: React.FC<AppDetailModalProps> = ({ app, isOpen, onClos
             </div>
           )}
         </div>
-
-        {/* Banner de Homologação / Teste de Compra Mercado Pago */}
-        {(app.price > 0 || currentApp.hasInAppPurchases || currentApp.monetizationModel === 'free_with_iap' || currentApp.monetizationModel === 'free_with_subscription') && (
-          <div className="p-4 rounded-2xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/60 flex items-center justify-between gap-3 text-xs flex-wrap">
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-900/50 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
-                <FlaskConical className="w-5 h-5" />
-              </div>
-              <div>
-                <span className="font-bold text-slate-900 dark:text-slate-100 text-xs sm:text-sm block">
-                  Homologação Mercado Pago (Pagamento Real R$ 1,00)
-                </span>
-                <span className="text-slate-600 dark:text-slate-400 text-[11px] block mt-0.5">
-                  Gere um pagamento real simulando R$ 1,00 para auditar o Webhook oficial e a divisão de comissão (R$ 0,80 criador / R$ 0,20 plataforma).
-                </span>
-              </div>
-            </div>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => {
-                if (itemsToRender.length > 0) {
-                  handleBuyInAppItem(itemsToRender[0]);
-                } else {
-                  setSelectedInAppItem(null);
-                  handleTestPurchase();
-                }
-              }}
-              className="text-xs font-bold shrink-0 cursor-pointer border-amber-300 dark:border-amber-700 text-amber-800 dark:text-amber-200 hover:bg-amber-100 dark:hover:bg-amber-900/50"
-              id="btn-test-purchase-banner"
-            >
-              Testar Compra R$ 1,00
-            </Button>
-          </div>
-        )}
 
         {/* Screenshots Carousel & Interactive Gallery */}
         {currentApp.screenshots && currentApp.screenshots.length > 0 && (
@@ -1100,4 +1068,7 @@ const AppDetailModalBase: React.FC<AppDetailModalProps> = ({ app, isOpen, onClos
 );
 };
 
-export const AppDetailModal = React.memo(AppDetailModalBase);
+export const AppDetailModal: React.FC<AppDetailModalProps> = React.memo((props) => {
+  if (!props.isOpen || !props.app) return null;
+  return <AppDetailModalBase {...props} />;
+});

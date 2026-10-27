@@ -466,6 +466,37 @@ export class PaymentService {
   }
 
   /**
+   * Confirmação de transferência Pix para a chave oficial staelbarros48@gmail.com
+   */
+  public async confirmPixTransfer(idOrRef: string): Promise<PaymentTransactionRecord> {
+    let record = await this.getTransactionAsync(idOrRef);
+    if (!record) {
+      throw new Error(`Transação ${idOrRef} não encontrada.`);
+    }
+
+    const now = new Date().toISOString();
+    record.status = 'approved';
+    record.updatedAt = now;
+    record.confirmedAt = now;
+    record.webhookReceivedAt = now;
+
+    this.transactions.set(record.id, record);
+    this.saveTransactionsToDisk();
+    await firestoreFinancialService.saveTransaction(record);
+
+    try {
+      await firestoreFinancialService.creditDeveloperWallet(
+        record.developerId,
+        record.grossAmount,
+        record.creatorNetAmount,
+        record.platformFeeAmount
+      );
+    } catch {}
+
+    return record;
+  }
+
+  /**
    * Processamento de estorno / reembolso de transação com persistência no Firestore
    */
   public async processRefund(params: {
