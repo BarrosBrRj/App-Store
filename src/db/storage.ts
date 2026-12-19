@@ -333,6 +333,8 @@ export const dbStorage = {
           whatsNew: realApp.whatsNew,
           permissions: realApp.permissions,
           dataSafety: realApp.dataSafety,
+          trailerUrl: realApp.trailerUrl,
+          musicNote: realApp.musicNote,
           featured: existingApp.featured !== undefined ? existingApp.featured : realApp.featured,
           editorialHighlight: existingApp.editorialHighlight || realApp.editorialHighlight,
           rating: realApp.rating,

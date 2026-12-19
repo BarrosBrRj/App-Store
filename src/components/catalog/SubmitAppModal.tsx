@@ -78,6 +78,8 @@ const SubmitAppModalBase: React.FC<SubmitAppModalProps> = ({
   const [downloadUrl, setDownloadUrl] = useState('');
   const [appUrl, setAppUrl] = useState('');
   const [categoryId, setCategoryId] = useState(categories.find((c) => c.id !== 'cat-all')?.id || 'cat-games');
+  const [trailerUrl, setTrailerUrl] = useState('');
+  const [musicNote, setMusicNote] = useState('');
   const [pricingType, setPricingType] = useState<'free' | 'paid' | 'subscription'>('free');
   const [price, setPrice] = useState(0);
   const [type, setType] = useState<AppType>('app');
@@ -437,6 +439,8 @@ const SubmitAppModalBase: React.FC<SubmitAppModalProps> = ({
         version: version.trim() || '1.0.0',
         sizeMb: sizeMb || 4.2,
         featured: false,
+        trailerUrl: trailerUrl.trim() || undefined,
+        musicNote: musicNote.trim() || undefined,
       });
 
       // Clear draft on successful submission
@@ -667,6 +671,16 @@ const SubmitAppModalBase: React.FC<SubmitAppModalProps> = ({
                 />
               </div>
             )}
+          </div>
+
+          {/* Vídeo e música: chamam muita atenção na ficha */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <Input label="Vídeo de prévia / trailer (YouTube ou MP4)"
+              value={trailerUrl} onChange={(e) => setTrailerUrl(e.target.value)}
+              placeholder="https://youtube.com/watch?v=..." />
+            <Input label="Música / trilha do jogo (se tiver)"
+              value={musicNote} onChange={(e) => setMusicNote(e.target.value)}
+              placeholder="Ex: Jukebox com 5 faixas dentro do jogo" />
           </div>
 
           {/* Description */}

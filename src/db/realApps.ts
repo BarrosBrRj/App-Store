@@ -669,6 +669,7 @@ export const REAL_REGISTERED_APPS: AppItem[] = [
     whatsNew: 'Estreia na loja: 8 modalidades de sinuca direto no navegador.',
     permissions: ['Nenhuma permissão especial — roda no navegador'],
     dataSafety: 'O jogo roda no seu navegador. Nenhum dado pessoal é coletado por esta loja.',
+    musicNote: 'Jukebox dentro do jogo com 5 faixas para ouvir enquanto joga sinuca.',
   },
   {
     id: 'app-real-avataris-3d',

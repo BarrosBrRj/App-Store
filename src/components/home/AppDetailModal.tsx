@@ -25,6 +25,8 @@ import {
   X,
   Globe,
   Copy,
+  Music,
+  Clapperboard,
 } from 'lucide-react';
 import { AppItem, Review, InAppPurchaseItem } from '../../types';
 import { useDatabase } from '../../context/DatabaseContext';
@@ -316,6 +318,9 @@ const AppDetailModalBase: React.FC<AppDetailModalProps> = ({ app, isOpen, onClos
               )}
               {app.sponsoredUntil && new Date(app.sponsoredUntil) > new Date() && (
                 <Badge variant="purple" size="sm">Patrocinado</Badge>
+              )}
+              {app.musicNote && (
+                <Badge variant="purple" size="sm"><Music className="w-3 h-3" /> Com música</Badge>
               )}
             </div>
 
@@ -849,6 +854,42 @@ const AppDetailModalBase: React.FC<AppDetailModalProps> = ({ app, isOpen, onClos
             </div>
           )}
         </div>
+
+        {/* Trailer / vídeo de gameplay (estilo prévia da Play Store) */}
+        {currentApp.trailerUrl && (
+          <div className="space-y-2">
+            <h3 className="text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
+              <Clapperboard className="w-4 h-4 text-indigo-600" /> Vídeo de prévia
+            </h3>
+            {/youtube\.com|youtu\.be/.test(currentApp.trailerUrl) ? (
+              <div className="aspect-video rounded-2xl overflow-hidden bg-black">
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/${(currentApp.trailerUrl.match(/(?:v=|youtu\.be\/|shorts\/)([\w-]{6,})/) || [])[1] || ''}`}
+                  title={`Trailer de ${currentApp.title}`}
+                  className="w-full h-full"
+                  allow="accelerometer; autoplay; encrypted-media; picture-in-picture"
+                  allowFullScreen
+                />
+              </div>
+            ) : (
+              <video src={currentApp.trailerUrl} controls playsInline preload="metadata"
+                poster={currentApp.bannerUrl} className="w-full aspect-video rounded-2xl bg-black object-cover" />
+            )}
+          </div>
+        )}
+
+        {/* Música / trilha sonora */}
+        {currentApp.musicNote && (
+          <div className="bg-gradient-to-r from-fuchsia-50 to-indigo-50 dark:from-fuchsia-950/30 dark:to-indigo-950/30 p-4 rounded-2xl border border-fuchsia-200 dark:border-fuchsia-800/50 flex items-start gap-3">
+            <div className="w-10 h-10 rounded-xl bg-fuchsia-600/10 flex items-center justify-center shrink-0">
+              <Music className="w-5 h-5 text-fuchsia-600 dark:text-fuchsia-400" />
+            </div>
+            <div>
+              <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">Com música 🎵</h3>
+              <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">{currentApp.musicNote}</p>
+            </div>
+          </div>
+        )}
 
         {/* Screenshots Carousel & Interactive Gallery */}
         {currentApp.screenshots && currentApp.screenshots.length > 0 && (

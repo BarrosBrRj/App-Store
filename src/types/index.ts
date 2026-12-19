@@ -109,6 +109,8 @@ export interface AppItem {
   permissions?: string[]; // Permissões declaradas
   dataSafety?: string; // Resumo de segurança de dados
   sponsoredUntil?: string; // Impulsionamento pago ativo até esta data (ISO)
+  trailerUrl?: string; // Vídeo de prévia/gameplay (MP4 ou YouTube)
+  musicNote?: string; // Trilha/música do jogo, só quando realmente existe
 }
 
 export type DeveloperRequestStatus = 'pending' | 'approved' | 'rejected';
