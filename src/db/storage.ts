@@ -89,7 +89,36 @@ function getItem<T>(key: string, fallback: T): T {
       localStorage.setItem(key, JSON.stringify(fallback));
       return fallback;
     }
-    return JSON.parse(item) as T;
+    const parsed = JSON.parse(item) as unknown;
+    // Dados locais de versões antigas podem vir em formato incompatível
+    // (ex.: null dentro de coleções, objeto onde se espera lista).
+    // Em vez de quebrar a tela, descarta/migra com segurança.
+    if (Array.isArray(fallback)) {
+      if (!Array.isArray(parsed)) {
+        localStorage.setItem(key, JSON.stringify(fallback));
+        return fallback;
+      }
+      const clean = parsed.filter(
+        (entry): entry is Record<string, unknown> =>
+          !!entry && typeof entry === 'object' && !Array.isArray(entry)
+      );
+      if (clean.length !== parsed.length) {
+        localStorage.setItem(key, JSON.stringify(clean));
+      }
+      return clean as T;
+    }
+    if (fallback && typeof fallback === 'object') {
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        localStorage.setItem(key, JSON.stringify(fallback));
+        return fallback;
+      }
+      return { ...fallback, ...(parsed as Record<string, unknown>) } as T;
+    }
+    if (typeof parsed !== typeof fallback) {
+      localStorage.setItem(key, JSON.stringify(fallback));
+      return fallback;
+    }
+    return parsed as T;
   } catch (err) {
     console.error(`Error reading ${key} from storage:`, err);
     return fallback;
@@ -147,7 +176,7 @@ export const dbStorage = {
         u.id === 'user-001' ||
         u.id === 'user-admin-001' ||
         u.id === 'user-dev-001' ||
-        u.email.toLowerCase() === 'alexstaelbarros@gmail.com';
+        u.email?.toLowerCase() === 'alexstaelbarros@gmail.com';
       if (isOfficial && u.role !== 'admin') {
         changed = true;
         return { ...u, role: 'admin' as const };
@@ -166,8 +195,8 @@ export const dbStorage = {
 
   // Current User ID
   getCurrentUserId(): string {
-    const id = getItem<string>(STORAGE_KEYS.CURRENT_USER_ID, '');
-    return id || 'user-001';
+    // Visitante sem login é convidado: nunca cair na conta demo/admin.
+    return getItem<string>(STORAGE_KEYS.CURRENT_USER_ID, '');
   },
   setCurrentUserId(id: string): void {
     setItem(STORAGE_KEYS.CURRENT_USER_ID, id);
@@ -219,7 +248,7 @@ export const dbStorage = {
           cleanedDev.payoutInfo?.pixKey === 'asb178@gmail.com' ||
           cleanedDev.payoutInfo?.pixKey === 'alexstaelbarros@gmail.com' ||
           cleanedDev.email?.toLowerCase() === 'alexstaelbarros@gmail.com' ||
-          cleanedDev.id.includes('alex')
+          cleanedDev.id?.includes('alex')
         ) {
           cleanedDev.payoutInfo = {
             ...cleanedDev.payoutInfo,
@@ -262,6 +291,7 @@ export const dbStorage = {
 
     // Filter out dummy demo apps from prior sessions (e.g. app-001 through app-013)
     const validApps = rawApps.filter((app) => {
+      if (!app || typeof app.id !== 'string' || !app.id) return false;
       if (dummyIdRegex.test(app.id)) return false;
       return realIds.has(app.id) || app.id.startsWith('app-custom-') || app.id.startsWith('app-');
     });
@@ -606,7 +636,7 @@ export const dbStorage = {
         w.developerId === 'dev-001' ||
         w.developerId === 'dev-user-001' ||
         w.developerId === 'dev-user-admin-001' ||
-        w.developerId.includes('alex') ||
+        w.developerId?.includes('alex') ||
         w.developerEmail === 'alexstaelbarros@gmail.com' ||
         w.pixKey === 'asb178@gmail.com' ||
         w.pixKey === 'alexstaelbarros@gmail.com' ||
@@ -617,7 +647,7 @@ export const dbStorage = {
         isOfficial ||
         w.pixKey === 'asb178@gmail.com' ||
         w.pixKey === 'alexstaelbarros@gmail.com' ||
-        w.pixKey.includes('asb');
+        w.pixKey?.includes('asb');
 
       const updated: WithdrawalRequest = {
         ...w,

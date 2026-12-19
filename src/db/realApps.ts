@@ -585,7 +585,6 @@ export const REAL_REGISTERED_APPS: AppItem[] = [
     ],
     isRealContent: true,
   },
-,
   {
     id: 'app-real-pregos-3d',
     developerId: 'dev-001',
