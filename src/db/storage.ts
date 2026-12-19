@@ -324,11 +324,20 @@ export const dbStorage = {
               ? existingApp.subscriptionDetails
               : realApp.subscriptionDetails,
           status: existingApp.status || realApp.status,
+          pwaUrl: realApp.pwaUrl,
+          appUrl: realApp.appUrl,
+          downloadUrl: realApp.downloadUrl,
+          iconUrl: realApp.iconUrl,
+          screenshots: realApp.screenshots,
+          ageRating: realApp.ageRating,
+          whatsNew: realApp.whatsNew,
+          permissions: realApp.permissions,
+          dataSafety: realApp.dataSafety,
           featured: existingApp.featured !== undefined ? existingApp.featured : realApp.featured,
           editorialHighlight: existingApp.editorialHighlight || realApp.editorialHighlight,
-          rating: existingApp.rating || realApp.rating,
-          reviewsCount: existingApp.reviewsCount || realApp.reviewsCount,
-          downloadsCount: existingApp.downloadsCount || realApp.downloadsCount,
+          rating: realApp.rating,
+          reviewsCount: realApp.reviewsCount,
+          downloadsCount: realApp.downloadsCount,
         };
 
         if (isDegradedOrDraft) {

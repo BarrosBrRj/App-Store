@@ -65,6 +65,7 @@ const MainContent: React.FC = () => {
   const [isCommissionOpen, setIsCommissionOpen] = useState<boolean>(false);
   const [isQuizOpen, setIsQuizOpen] = useState<boolean>(false);
   const { isAdmin } = useAuth();
+  const { apps } = useDatabase();
 
   // Submit Modal open state with durable persistence across page focus/blur, visibility changes, and tab switches
   const [isSubmitAppOpen, setIsSubmitAppOpen] = useState<boolean>(() => {
@@ -75,14 +76,20 @@ const MainContent: React.FC = () => {
     }
   });
 
-  const handleSelectApp = useCallback((app: AppItem) => setSelectedApp(app), []);
+  const handleSelectApp = useCallback((app: AppItem) => {
+    setSelectedApp(app);
+    try { window.history.pushState(null, '', `/app/${app.slug}`); } catch {}
+  }, []);
   const handleOpenCommission = useCallback(() => {
     if (isAdmin) {
       setIsCommissionOpen(true);
     }
   }, [isAdmin]);
   const handleOpenAuth = useCallback(() => setIsAuthOpen(true), []);
-  const handleCloseAppDetail = useCallback(() => setSelectedApp(null), []);
+  const handleCloseAppDetail = useCallback(() => {
+    setSelectedApp(null);
+    try { if (window.location.pathname.startsWith('/app/')) window.history.pushState(null, '', '/'); } catch {}
+  }, []);
   const handlePlayQuiz = useCallback(() => setIsQuizOpen(true), []);
   const handleCloseQuiz = useCallback(() => setIsQuizOpen(false), []);
   const handleCloseAuth = useCallback(() => setIsAuthOpen(false), []);
@@ -160,6 +167,23 @@ const MainContent: React.FC = () => {
       window.removeEventListener('storage', handleRecheckModalState);
     };
   }, [isSubmitAppOpen]);
+
+  // Link próprio por app: /app/<slug> abre a ficha direto (compartilhável)
+  useEffect(() => {
+    const openFromUrl = () => {
+      const match = window.location.pathname.match(/^\/app\/([a-z0-9-]+)/i);
+      if (match) {
+        const found = apps.find((a) => a.slug === match[1]);
+        if (found) setSelectedApp(found);
+      } else {
+        setSelectedApp(null);
+      }
+    };
+    openFromUrl();
+    window.addEventListener('popstate', openFromUrl);
+    return () => window.removeEventListener('popstate', openFromUrl);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [apps.length]);
 
   // Global listeners for modals
   useEffect(() => {

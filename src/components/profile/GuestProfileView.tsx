@@ -175,34 +175,6 @@ export const GuestProfileView: React.FC<GuestProfileViewProps> = ({
         </div>
       </div>
 
-      {/* Quick Demo Access Bar for Fast Review */}
-      <div className="bg-slate-100/80 dark:bg-slate-900/80 rounded-2xl p-4 border border-slate-200/90 dark:border-slate-800 space-y-2.5">
-        <div className="flex items-center justify-between">
-          <span className="text-[11px] font-bold text-slate-600 dark:text-slate-400 flex items-center gap-1.5">
-            <Zap className="w-3.5 h-3.5 text-amber-500" />
-            Acesso Rápido para Testes e Demonstração:
-          </span>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          {devTestUser && (
-            <button
-              onClick={() => loginAsTestUser(devTestUser.id)}
-              className="text-xs px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold transition cursor-pointer shadow-xs"
-            >
-              Entrar como Criador / Desenvolvedor (Repasse 80%)
-            </button>
-          )}
-          {adminTestUser && (
-            <button
-              onClick={() => loginAsTestUser(adminTestUser.id)}
-              className="text-xs px-3 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-semibold transition cursor-pointer shadow-xs"
-            >
-              Entrar como Administrador
-            </button>
-          )}
-        </div>
-      </div>
-
       {/* Commission Transparency Callout (Informativo) & Legal Links */}
       <div className="text-center pt-2 space-y-2">
         <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">

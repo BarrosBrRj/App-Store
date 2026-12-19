@@ -81,8 +81,8 @@ export const INITIAL_DEVELOPERS: Developer[] = [
       pixKey: 'staelbarros48@gmail.com',
       bankName: 'Nubank',
     },
-    totalEarnings: 28450.0,
-    appsCount: 9,
+    totalEarnings: 0,
+    appsCount: 12,
     joinedDate: '2025-08-01',
   },
 ];
@@ -180,88 +180,7 @@ export const INITIAL_CATEGORIES: Category[] = [
 
 export const INITIAL_APPS: AppItem[] = [...REAL_REGISTERED_APPS];
 
-export const INITIAL_REVIEWS: Review[] = [
-  {
-    id: "rev-quiz-001",
-    appId: "app-real-mente-agil-quiz",
-    userId: "user-001",
-    userName: "Alex Barros",
-    userAvatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
-    rating: 5,
-    title: "Quiz viciante e perguntas excelentes!",
-    comment: "Jogabilidade direto no app sem carregar nada pesado. O cronômetro de 15s deixa tudo muito dinâmico e o ranking é muito disputado. Parabéns!",
-    helpfulCount: 65,
-    createdAt: "2026-09-14T15:30:00Z",
-    developerResponse: {
-      comment: "Muito obrigado pelo apoio, Alex! Estamos adicionando novas perguntas e modos temáticos periodicamente. Bom jogo!",
-      respondedAt: "2026-09-14T16:00:00Z",
-    },
-  },
-  {
-    id: "rev-quiz-002",
-    appId: "app-real-mente-agil-quiz",
-    userId: "user-002",
-    userName: "Beatriz Lima",
-    userAvatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&auto=format&fit=crop&q=80",
-    rating: 5,
-    title: "100% gratuito e super educativo",
-    comment: "As explicações após cada pergunta são fantásticas para aprender de verdade enquanto joga. Aprovadíssimo!",
-    helpfulCount: 49,
-    createdAt: "2026-09-14T14:10:00Z",
-  },
-  {
-    id: "rev-001",
-    appId: "app-real-reallitylife",
-    userId: "user-001",
-    userName: "Alex Barros",
-    userAvatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
-    rating: 5,
-    title: "Simulador incrível e envolvente!",
-    comment: "A narrativa e escolhas de carreira são surpreendentes no celular. Muito fluido e com alta rejogabilidade!",
-    helpfulCount: 42,
-    createdAt: "2026-02-18T14:20:00Z",
-    developerResponse: {
-      comment: "Muito obrigado, Alex! A nova atualização trará novas carreiras e eventos de vida!",
-      respondedAt: "2026-02-19T09:00:00Z",
-    },
-  },
-  {
-    id: "rev-002",
-    appId: "app-real-pet-ja",
-    userId: "user-002",
-    userName: "Beatriz Lima",
-    userAvatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&auto=format&fit=crop&q=80",
-    rating: 5,
-    title: "Melhor app pet que já usei",
-    comment: "Agendei o banho do meu cachorro sem complicação e controlo todas as vacinas. O fato de ser 100% gratuito é incrível.",
-    helpfulCount: 38,
-    createdAt: "2026-02-22T19:45:00Z",
-  },
-  {
-    id: "rev-003",
-    appId: "app-real-preco-x",
-    userId: "user-001",
-    userName: "Alex Barros",
-    userAvatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
-    rating: 5,
-    title: "Economizei muito nas compras",
-    comment: "O histórico de preços não mente e o alerta de desconto realmente me ajudou a comprar na hora certa.",
-    helpfulCount: 56,
-    createdAt: "2026-01-25T11:15:00Z",
-  },
-  {
-    id: "rev-004",
-    appId: "app-real-bolao-da-galera",
-    userId: "user-003",
-    userName: "Rodrigo Santoro",
-    userAvatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80",
-    rating: 5,
-    title: "Perfeito para o grupo de amigos",
-    comment: "Facilitou demais o nosso bolão do Brasileirão. Pontuação automática e ranking limpo.",
-    helpfulCount: 29,
-    createdAt: "2026-02-05T16:00:00Z",
-  },
-];
+export const INITIAL_REVIEWS: Review[] = [];
 
 export const INITIAL_FAVORITES: Favorite[] = [
   {

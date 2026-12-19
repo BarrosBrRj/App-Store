@@ -45,7 +45,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
   const { currentUser } = useAuth();
 
   const [selectedPlanId, setSelectedPlanId] = useState<'monthly' | 'quarterly' | 'yearly'>('monthly');
-  const [trialDays, setTrialDays] = useState<number>(7);
+  const [trialDays, setTrialDays] = useState<number>(0); // teste nunca pré-marcado
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [successInfo, setSuccessInfo] = useState<{

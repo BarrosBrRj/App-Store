@@ -275,29 +275,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           console.error('Error fetching user profile:', err);
         }
       } else {
-        // Not authenticated with Firebase: load primary user or stored session
-        const localCurrent = userRepository.getCurrentUser() || userRepository.getById('user-001');
-        if (localCurrent) {
-          if (
-            localCurrent.email?.toLowerCase() === 'alexstaelbarros@gmail.com' ||
-            localCurrent.id === 'user-001' ||
-            localCurrent.id === 'user-admin-001' ||
-            localCurrent.id === 'user-dev-001'
-          ) {
-            localCurrent.role = 'admin';
-          }
-          userRepository.setCurrentUser(localCurrent.id);
-          setCurrentUser(localCurrent);
-          updateDeveloperState(localCurrent);
-        } else {
-          const defaultAdmin = userRepository.getById('user-001');
-          if (defaultAdmin) {
-            defaultAdmin.role = 'admin';
-            userRepository.setCurrentUser(defaultAdmin.id);
-            setCurrentUser(defaultAdmin);
-            updateDeveloperState(defaultAdmin);
-          }
-        }
+        // Visitante sem login: convidado. Nunca cair em conta admin/demo.
+        userRepository.clearCurrentUser();
+        setCurrentUser(null);
+        setCurrentDeveloper(null);
       }
       setIsLoadingAuth(false);
     });
@@ -310,7 +291,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const unsubscribe = subscribeDbChange((detail) => {
       if (detail.entity === 'USERS' || detail.entity === 'CURRENT_USER_ID') {
         const u = userRepository.getCurrentUser();
-        if (u) {
+        if (u && firebaseUser) {
           setCurrentUser(u);
           updateDeveloperState(u);
         }
@@ -464,6 +445,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
    * Switch to a Demo / Test User Profile
    */
   const loginAsTestUser = (userId: string) => {
+    // Troca de conta de teste desativada para visitantes: só admin já autenticado.
+    if (!firebaseUser || currentUser?.email?.toLowerCase() !== 'alexstaelbarros@gmail.com') return;
     const user = userRepository.getById(userId);
     if (user) {
       userRepository.setCurrentUser(userId);
@@ -472,12 +455,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
-  const availableTestUsers = userRepository.getAll();
+  const availableTestUsers = firebaseUser && currentUser?.email?.toLowerCase() === 'alexstaelbarros@gmail.com' ? userRepository.getAll() : [];
   const isOfficialAccount =
-    currentUser?.email?.toLowerCase() === 'alexstaelbarros@gmail.com' ||
+    !!firebaseUser &&
+    (currentUser?.email?.toLowerCase() === 'alexstaelbarros@gmail.com' ||
     currentUser?.id === 'user-001' ||
     currentUser?.id === 'user-admin-001' ||
-    currentUser?.id === 'user-dev-001';
+    currentUser?.id === 'user-dev-001');
 
   const role: UserRole = isOfficialAccount ? 'admin' : currentUser ? currentUser.role : 'user';
 

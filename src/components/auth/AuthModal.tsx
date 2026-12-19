@@ -407,62 +407,6 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               </p>
             </div>
 
-            {/* Quick Demo Switcher */}
-            <div className="space-y-2 pt-1">
-              <div className="flex items-center justify-between">
-                <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-                  Simulação de Papéis (Ambiente de Teste)
-                </span>
-                <span className="text-[10px] text-slate-400">1 clique para alternar</span>
-              </div>
-
-              <div className="space-y-1.5 max-h-48 overflow-y-auto pr-1">
-                {availableTestUsers.map((user) => {
-                  const isSelected = currentUser?.id === user.id;
-                  return (
-                    <button
-                      key={user.id}
-                      type="button"
-                      onClick={() => {
-                        loginAsTestUser(user.id);
-                        onClose();
-                      }}
-                      className={`w-full flex items-center justify-between p-2.5 rounded-xl border transition-all text-left cursor-pointer ${
-                        isSelected
-                          ? 'bg-indigo-50 dark:bg-indigo-950/40 border-indigo-500 ring-1 ring-indigo-500/50'
-                          : 'bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-850 border-slate-200 dark:border-slate-800'
-                      }`}
-                    >
-                      <div className="flex items-center gap-2.5 min-w-0">
-                        <img
-                          src={user.avatarUrl || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&auto=format&fit=crop&q=80'}
-                          alt={user.name}
-                          className="w-8 h-8 rounded-full object-cover border border-slate-200 dark:border-slate-700 shrink-0"
-                        />
-                        <div className="min-w-0">
-                          <div className="flex items-center gap-1.5">
-                            <span className="text-xs font-semibold text-slate-900 dark:text-slate-100 truncate">
-                              {user.name}
-                            </span>
-                            {getRoleBadge(user.role)}
-                          </div>
-                          <span className="text-[11px] text-slate-500 dark:text-slate-400 block truncate">
-                            {user.email}
-                          </span>
-                        </div>
-                      </div>
-                      {isSelected ? (
-                        <Check className="w-4 h-4 text-indigo-600 shrink-0 ml-2" />
-                      ) : (
-                        <span className="text-[11px] text-slate-400 hover:text-slate-700 dark:hover:text-slate-300 shrink-0 ml-2">
-                          Ativar
-                        </span>
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
           </div>
         )}
 

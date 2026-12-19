@@ -77,7 +77,9 @@ const SubmitAppModalBase: React.FC<SubmitAppModalProps> = ({
   const [description, setDescription] = useState('');
   const [downloadUrl, setDownloadUrl] = useState('');
   const [appUrl, setAppUrl] = useState('');
-  const [categoryId, setCategoryId] = useState(categories[0]?.id || 'cat-prod');
+  const [categoryId, setCategoryId] = useState(categories.find((c) => c.id !== 'cat-all')?.id || 'cat-games');
+  const [pricingType, setPricingType] = useState<'free' | 'paid' | 'subscription'>('free');
+  const [price, setPrice] = useState(0);
   const [type, setType] = useState<AppType>('app');
 
   // Icon state & refs
@@ -419,8 +421,8 @@ const SubmitAppModalBase: React.FC<SubmitAppModalProps> = ({
         developerName: currentUser?.name || 'Desenvolvedor da Comunidade',
         developerVerified: false,
         type,
-        pricingType: 'free',
-        price: 0,
+        pricingType,
+        price: pricingType === 'free' ? 0 : Math.max(0, price),
         currency: 'BRL',
         iconUrl: resolvedIconUrl,
         bannerUrl,
@@ -617,7 +619,7 @@ const SubmitAppModalBase: React.FC<SubmitAppModalProps> = ({
                 onChange={(e) => setCategoryId(e.target.value)}
                 className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-indigo-500"
               >
-                {categories.map((c) => (
+                {categories.filter((c) => c.id !== 'cat-all').map((c) => (
                   <option key={c.id} value={c.id}>
                     {c.name}
                   </option>
@@ -633,6 +635,38 @@ const SubmitAppModalBase: React.FC<SubmitAppModalProps> = ({
                 placeholder="1.0.0"
               />
             </div>
+          </div>
+
+          {/* Preço / modelo de cobrança */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1">
+                Modelo de cobrança
+              </label>
+              <select
+                value={pricingType}
+                onChange={(e) => setPricingType(e.target.value as 'free' | 'paid' | 'subscription')}
+                className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-indigo-500"
+              >
+                <option value="free">Grátis</option>
+                <option value="paid">Pago (preço único)</option>
+                <option value="subscription">Assinatura mensal</option>
+              </select>
+              <p className="text-[11px] text-slate-500 mt-1">Você fica com 80% de cada venda; a plataforma retém 20%.</p>
+            </div>
+            {pricingType !== 'free' && (
+              <div>
+                <Input
+                  label={pricingType === 'subscription' ? 'Preço mensal (R$)' : 'Preço (R$)'}
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  value={price}
+                  onChange={(e) => setPrice(parseFloat(e.target.value) || 0)}
+                  placeholder="Ex: 9.90"
+                />
+              </div>
+            )}
           </div>
 
           {/* Description */}

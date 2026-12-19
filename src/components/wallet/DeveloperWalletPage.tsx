@@ -88,52 +88,6 @@ export const DeveloperWalletPage: React.FC<DeveloperWalletPageProps> = ({
           </span>
         </div>
 
-        {/* Demo Account Switcher Pill for reviewers/testers */}
-        <div className="flex items-center gap-2 bg-white dark:bg-slate-900 px-3 py-1.5 rounded-2xl border border-slate-200 dark:border-slate-800 text-xs shadow-xs">
-          <Users className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-          <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
-            Alternar Conta:
-          </span>
-          <div className="flex items-center gap-1">
-            <button
-              onClick={() => {
-                loginAsTestUser('user-dev-001');
-                setSelectedDevId('dev-001');
-              }}
-              className={`px-2 py-0.5 rounded-lg text-[11px] font-bold transition cursor-pointer ${
-                activeDevId === 'dev-001'
-                  ? 'bg-emerald-600 text-white shadow-xs'
-                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200'
-              }`}
-            >
-              Carlos & Alex (Criador)
-            </button>
-            <button
-              onClick={() => {
-                loginAsTestUser('user-admin-001');
-              }}
-              className={`px-2 py-0.5 rounded-lg text-[11px] font-bold transition cursor-pointer ${
-                role === 'admin'
-                  ? 'bg-purple-600 text-white shadow-xs'
-                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200'
-              }`}
-            >
-              Carlos Mendes (Admin)
-            </button>
-            <button
-              onClick={() => {
-                loginAsTestUser('user-001');
-              }}
-              className={`px-2 py-0.5 rounded-lg text-[11px] font-bold transition cursor-pointer ${
-                role === 'user' && activeDevId !== 'dev-001'
-                  ? 'bg-indigo-600 text-white shadow-xs'
-                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200'
-              }`}
-            >
-              Alex Barros
-            </button>
-          </div>
-        </div>
       </div>
 
       {/* Header Banner */}

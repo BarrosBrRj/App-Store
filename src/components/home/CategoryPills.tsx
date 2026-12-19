@@ -36,7 +36,7 @@ export const CategoryPills: React.FC<CategoryPillsProps> = ({
 }) => {
   return (
     <div className="flex items-center gap-2 overflow-x-auto py-1 scrollbar-none snap-x -mx-4 px-4 sm:mx-0 sm:px-0">
-      {categories.map((cat) => {
+      {categories.filter((cat) => cat.id === 'cat-all' || cat.appCount > 0).map((cat) => {
         const isSelected = selectedCategoryId === cat.id;
         const icon = ICON_MAP[cat.icon] || <Layers className="w-3.5 h-3.5" />;
 

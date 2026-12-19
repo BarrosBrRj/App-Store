@@ -70,7 +70,8 @@ const HomePageBase: React.FC<HomePageProps> = ({
 
   // Editorial shelfs - strictly only published apps
   const publishedApps = apps.filter((a) => a.status === 'published');
-  const featuredApps = publishedApps.filter((a) => a.featured);
+  const isBoosted = (a: typeof publishedApps[number]) => !!a.sponsoredUntil && new Date(a.sponsoredUntil) > new Date();
+  const featuredApps = publishedApps.filter((a) => a.featured || isBoosted(a)).sort((a,b)=>Number(isBoosted(b))-Number(isBoosted(a)));
   const topGames = publishedApps.filter((a) => a.categoryId === 'cat-games' || a.type === 'game');
   const educationApps = publishedApps.filter((a) => a.categoryId === 'cat-education');
   const financeApps = publishedApps.filter((a) => a.categoryId === 'cat-finance');

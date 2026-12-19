@@ -104,6 +104,11 @@ export interface AppItem {
   submitterEmail?: string;
   rejectionReason?: string;
   reviewedAt?: string;
+  ageRating?: string; // Classificação etária (ex: 'Livre', '12+')
+  whatsNew?: string; // Novidades da versão
+  permissions?: string[]; // Permissões declaradas
+  dataSafety?: string; // Resumo de segurança de dados
+  sponsoredUntil?: string; // Impulsionamento pago ativo até esta data (ISO)
 }
 
 export type DeveloperRequestStatus = 'pending' | 'approved' | 'rejected';
