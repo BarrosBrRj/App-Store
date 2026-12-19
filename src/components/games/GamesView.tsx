@@ -39,10 +39,10 @@ const GamesViewBase: React.FC<GamesViewProps> = ({ onSelectApp, onOpenCommission
     );
   }, [apps]);
 
-  // Featured game for the hero showcase (e.g. Mente Ágil Quiz or ReallityLife)
+  // Jogo principal da loja em destaque: Pregos 3D.
   const featuredGame = useMemo(() => {
     return (
-      allGames.find((g) => g.id === 'app-real-mente-agil-quiz') ||
+      allGames.find((g) => g.slug === 'pregos-3d') ||
       allGames.find((g) => g.featured) ||
       allGames[0]
     );

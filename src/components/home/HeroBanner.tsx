@@ -10,8 +10,9 @@ interface HeroBannerProps {
 }
 
 export const HeroBanner: React.FC<HeroBannerProps> = ({ apps, onSelectApp }) => {
-  const featuredApps = apps.filter((a) => a.featured);
-  const displayApp = featuredApps.length > 0 ? featuredApps[0] : apps[0];
+  // Jogo principal da loja em destaque: Pregos 3D sempre que estiver na lista.
+  const displayApp =
+    apps.find((a) => a.slug === 'pregos-3d') || apps.find((a) => a.featured) || apps[0];
 
   if (!displayApp) return null;
 

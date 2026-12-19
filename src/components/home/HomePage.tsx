@@ -71,8 +71,14 @@ const HomePageBase: React.FC<HomePageProps> = ({
   // Editorial shelfs - strictly only published apps
   const publishedApps = apps.filter((a) => a.status === 'published');
   const isBoosted = (a: typeof publishedApps[number]) => !!a.sponsoredUntil && new Date(a.sponsoredUntil) > new Date();
-  const featuredApps = publishedApps.filter((a) => a.featured || isBoosted(a)).sort((a,b)=>Number(isBoosted(b))-Number(isBoosted(a)));
-  const topGames = publishedApps.filter((a) => a.categoryId === 'cat-games' || a.type === 'game');
+  // Jogo principal da loja: o Pregos 3D abre o destaque da home ("Hoje").
+  const isMainGame = (a: typeof publishedApps[number]) => a.slug === 'pregos-3d';
+  const featuredApps = publishedApps
+    .filter((a) => a.featured || isBoosted(a) || isMainGame(a))
+    .sort((a, b) => Number(isMainGame(b)) - Number(isMainGame(a)) || Number(isBoosted(b)) - Number(isBoosted(a)));
+  const topGames = publishedApps
+    .filter((a) => a.categoryId === 'cat-games' || a.type === 'game')
+    .sort((a, b) => Number(isMainGame(b)) - Number(isMainGame(a)));
   const educationApps = publishedApps.filter((a) => a.categoryId === 'cat-education');
   const financeApps = publishedApps.filter((a) => a.categoryId === 'cat-finance');
   const topTools = publishedApps.filter((a) => a.categoryId === 'cat-tools' || a.categoryId === 'cat-productivity');
