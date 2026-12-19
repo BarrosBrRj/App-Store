@@ -13,7 +13,7 @@
 # Open Graph por app (link compartilhado mostra título/imagem da ficha)
 [[redirects]]
   from = "/app/*"
-  to = "/.netlify/functions/app-og"
+  to = "/.netlify/functions/og-app"
   status = 200
 
 # Redirecionamento SPA para páginas e rotas do frontend
