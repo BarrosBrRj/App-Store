@@ -1018,7 +1018,9 @@ const AppDetailModalBase: React.FC<AppDetailModalProps> = ({ app, isOpen, onClos
             <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">Impulsionar este app — R$ 9,90 / 7 dias</h3>
             <p className="text-xs text-slate-600 dark:text-slate-300">
               Seu app aparece no topo da página inicial com selo "Patrocinado" por 7 dias.
-              Pagamento via Pix com a administração da loja (ativação manual após confirmação).
+              Para ativar: pague R$ 9,90 via Pix para a administração da loja e envie o comprovante
+              com o nome do app — a ativação é manual, logo após a confirmação do pagamento.
+              Sem mensalidade e sem renovação automática: acabou os 7 dias, só paga de novo se quiser.
               Vendas e assinaturas do seu app: você fica com 80%, a plataforma com 20%.
             </p>
           </div>

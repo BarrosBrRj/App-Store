@@ -29,6 +29,18 @@ export const PlatformCommissionBanner: React.FC<PlatformCommissionBannerProps> =
           <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
             Diferente das lojas convencionais com taxas de 30%, nós valorizamos desenvolvedores indie e estúdios independentes com até {creatorPercent}% de repasse limpo direto no Pix.
           </p>
+          <ol className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed list-decimal list-inside space-y-0.5 pt-1">
+            <li>Crie sua conta grátis e ative o perfil de criador</li>
+            <li>Toque em "Enviar App/Jogo" e preencha a ficha (ícone, capturas, preço)</li>
+            <li>A curadoria aprova e seu app entra na loja — postar é grátis</li>
+            <li>Vendeu? Você fica com {creatorPercent}% e saca via Pix na Carteira (mín. R$ 50)</li>
+          </ol>
+          <button
+            onClick={() => window.dispatchEvent(new CustomEvent('open_submit_app'))}
+            className="mt-2 px-4 py-2 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition cursor-pointer"
+          >
+            Postar meu app grátis
+          </button>
         </div>
 
         <div className="flex items-center gap-2 shrink-0">

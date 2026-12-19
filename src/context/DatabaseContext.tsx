@@ -40,6 +40,7 @@ import { searchService, SearchResult } from '../services/searchService';
 import { useAuth } from './AuthContext';
 import { firebaseAuthService } from '../services/firebaseAuthService';
 import { firestoreFinancialService } from '../services/firestoreFinancialService';
+import { firestoreAppsService } from '../services/firestoreAppsService';
 
 interface DatabaseContextType {
   apps: AppItem[];
@@ -178,6 +179,30 @@ export const DatabaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     setDeveloperApplications(developerApplicationRepository.getAll());
     setUserNotifications(userNotificationRepository.getAll());
     setRefundRequests(refundRepository.getAll());
+  }, []);
+
+  // Apps de criadores na nuvem: envio de qualquer aparelho chega na curadoria
+  // e app aprovado aparece para todos. Nuvem vence no mesmo id; catálogo
+  // oficial/local é preservado.
+  useEffect(() => {
+    const unsub = firestoreAppsService.subscribeApps((cloudApps) => {
+      if (!cloudApps.length) return;
+      const local = appRepository.getAll();
+      const byId = new Map(local.map((a) => [a.id, a]));
+      let changed = false;
+      for (const cloud of cloudApps) {
+        const prev = byId.get(cloud.id);
+        if (!prev || JSON.stringify(prev) !== JSON.stringify({ ...prev, ...cloud })) {
+          byId.set(cloud.id, { ...prev, ...cloud });
+          changed = true;
+        }
+      }
+      if (changed) {
+        dbStorage.saveApps(Array.from(byId.values()));
+        setApps(appRepository.getAll());
+      }
+    });
+    return unsub;
   }, []);
 
   // Sync favorites & library from Firestore whenever currentUser changes
@@ -325,6 +350,7 @@ export const DatabaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const updateApp = useCallback((id: string, partial: Partial<AppItem>) => {
     const updated = appRepository.update(id, partial);
+    if (updated && !id.startsWith('app-real-')) void firestoreAppsService.saveApp(updated);
     reloadAll();
     return updated;
   }, [reloadAll]);
@@ -348,6 +374,7 @@ export const DatabaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
           appId: created.id,
         });
       }
+      void firestoreAppsService.saveApp(created);
       reloadAll();
       return created;
     },
@@ -359,7 +386,7 @@ export const DatabaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     (appId: string) => {
       const app = appRepository.getById(appId);
       if (!app) return;
-      appRepository.update(appId, {
+      const approved = appRepository.update(appId, {
         status: 'published',
         reviewedAt: new Date().toISOString(),
         rejectionReason: undefined,
@@ -374,6 +401,7 @@ export const DatabaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
           appId: app.id,
         });
       }
+      if (approved) void firestoreAppsService.saveApp(approved);
       reloadAll();
     },
     [reloadAll]
@@ -384,7 +412,7 @@ export const DatabaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     (appId: string, reason: string) => {
       const app = appRepository.getById(appId);
       if (!app) return;
-      appRepository.update(appId, {
+      const rejected = appRepository.update(appId, {
         status: 'draft',
         reviewedAt: new Date().toISOString(),
         rejectionReason: reason,
@@ -399,6 +427,7 @@ export const DatabaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
           appId: app.id,
         });
       }
+      if (rejected) void firestoreAppsService.saveApp(rejected);
       reloadAll();
     },
     [reloadAll]

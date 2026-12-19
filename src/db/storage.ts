@@ -358,6 +358,7 @@ export const dbStorage = {
           appUrl: realApp.appUrl,
           downloadUrl: realApp.downloadUrl,
           iconUrl: realApp.iconUrl,
+          bannerUrl: realApp.bannerUrl,
           screenshots: realApp.screenshots,
           ageRating: realApp.ageRating,
           whatsNew: realApp.whatsNew,
