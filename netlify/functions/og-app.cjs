@@ -27,7 +27,9 @@ exports.handler = async (event) => {
   const host = event.headers.host;
   const proto = event.headers['x-forwarded-proto'] || 'https';
   const origin = `${proto}://${host}`;
-  const slug = decodeURIComponent((event.queryStringParameters && event.queryStringParameters.slug) || (event.path || '').split('/').filter(Boolean).pop() || '');
+  const raw = event.rawUrl || event.rawQuery || '';
+  const fromQuery = (raw.match(/[?&]slug=([^&]+)/) || [])[1] || (event.queryStringParameters && event.queryStringParameters.slug) || '';
+  const slug = decodeURIComponent(fromQuery || (event.path || '').split('/').filter(Boolean).pop() || '');
   const app = APPS[slug];
 
   let html;
