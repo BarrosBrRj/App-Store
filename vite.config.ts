@@ -24,6 +24,11 @@ export default defineConfig(({ command }) => {
         VitePWA({
           registerType: 'autoUpdate',
           includeAssets: ['icon.svg', 'logo.jpg'],
+          workbox: {
+            // O jogo Tranca Fechada mora em /tranca-fechada/ com SW próprio;
+            // o SW da loja não pode sequestrar a navegação dele.
+            navigateFallbackDenylist: [/^\/tranca-fechada/],
+          },
           manifest: {
             id: '/',
             name: 'App Store Premium - Marketplace Digital',

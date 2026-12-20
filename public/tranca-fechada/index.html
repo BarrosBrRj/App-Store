@@ -1,0 +1,2265 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="theme-color" content="#6f4525" />
+<meta name="description" content="Tranca Fechada — jogo de cartas em duplas: só sequências do mesmo naipe, lixo fechado e abertura de 75. Jogue grátis no celular." />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Tranca Fechada" />
+<link rel="manifest" href="data:application/json;base64,eyJiYWNrZ3JvdW5kX2NvbG9yIjoiIzZmNDUyNSIsImRlc2NyaXB0aW9uIjoiSm9nbyBkZSBjYXJ0YXMgZW0gZHVwbGFzOiBzw7Mgc2VxdcOqbmNpYXMgZG8gbWVzbW8gbmFpcGUsIGxpeG8gZmVjaGFkbyBlIGFiZXJ0dXJhIGRlIDc1LiBKb2d1ZSBncsOhdGlzIG5vIGNlbHVsYXIuIiwiZGlzcGxheSI6InN0YW5kYWxvbmUiLCJpY29ucyI6W3sicHVycG9zZSI6ImFueSIsInNpemVzIjoiMTkyeDE5MiIsInNyYyI6Imljb24tMTkyLnBuZyIsInR5cGUiOiJpbWFnZS9wbmcifSx7InB1cnBvc2UiOiJhbnkiLCJzaXplcyI6IjUxMng1MTIiLCJzcmMiOiJpY29uLTUxMi5wbmciLCJ0eXBlIjoiaW1hZ2UvcG5nIn0seyJwdXJwb3NlIjoibWFza2FibGUiLCJzaXplcyI6IjUxMng1MTIiLCJzcmMiOiJpY29uLTUxMi5wbmciLCJ0eXBlIjoiaW1hZ2UvcG5nIn1dLCJsYW5nIjoicHQtQlIiLCJuYW1lIjoiVHJhbmNhIEZlY2hhZGEiLCJvcmllbnRhdGlvbiI6InBvcnRyYWl0Iiwic2NvcGUiOiIuLi8iLCJzaG9ydF9uYW1lIjoiVHJhbmNhIEZlY2hhZGEiLCJzdGFydF91cmwiOiIuLi9pbmRleC5odG1sIiwidGhlbWVfY29sb3IiOiIjNmY0NTI1In0=" />
+<link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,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3c9LpT1bfguVHYO6u/PV9U37bCNAN16wsul9ACAUhZauOfndf/yel9a/WmrvXrDqVL3/TWxq2FId2xi2RxTNmLanq6pt6LZp2LqBTc3WjSavykwTJBcVqVCSi4pcUGSlWCyXC7KQxBF28JDVU1JjV+zs3b7+GW1w3wmrVjz0y19veeG5JCHpV9fkzzADBHSAcvfsP7rgwn273+zuLnGcwPK850eDg3o6LcKmZuu6bRpNN/wZwXCcXFDkYlEqlNJJX3t7UeCZ0PeDwNu3T+ue0/vUz/9b3ben2T09wMwS0DBL15wceK6ta7ZhNCXle4YgSLKsKHKxxAm5LS881+zujMNMFFD15LYWBzMzv5ZmhnNMxAz8mmYCM/NrmYkCanEE0RJQi5poCahFTbQE1KImmpba3OLooDUCtaiJloBa1ETTUptbHB20RqAWNdESUIuaaAmoRU20BNSiJloCalETLQG1qImWgFrUREtALWqiJaAWNdESUIuaaAmoRU20BNSiJloCalETLQG1qImWgFrUREtALWqiJaAWNdESUIuaaAmoRU20BNSiJloCalETLQG1qImWgFrURCu1uUVNtEagFjXRElCLmvg/RaNlLmwjx4oAAAAASUVORK5CYII=" />
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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cr6gFApKvqCoar5YLORlSGLXdfG4J6qNhlLTwooqANr1zG/lnuLW39/J8cL9t/3MKo8cdY/j7OikOGpsOOf80kBvSZVpZaFTsbCtIxJJIidLMsNxrhdqZa1imnjcKjhW4z6iI9AMo+QLqXWR1UKPqpZ6S5LIRkGAXex6AUGMnCsqPfnYOaiZWBsuP33P3Z0+6/khDgBYtGoNzTCDK1auX7dmx+4D2DIdw3AsHZumY2boIzoFL0qKqsqqquSLSqEg59WVyxY98+zWQzt3xFF0YPvWTp8gwDwRx/j2RyDICsOynZot7iyKWojC0McOTLggnWVeLFSOXwjktz1Mcv4w/kigdK+6Dp8NAHRqVbYO8+KKdJp5dBHmlTi6zC/andTU5Riiazm61KUrji516UBSU5djha7l6FKXrji61KUrji516YqjS1264uhSl644utSlK44udemKo0tduuLoUpeuOLrUpSuOLnXpiqNLXbri6FKXrji61KUrji516YqjS1264uhSl644utSlK44udemKo0tduuLoUpduUlOXunQtR5e6dMXRpS7dpKYudelaji51+T8Gpmu/l5I5egAAAABJRU5ErkJggg==" />
+<title>Tranca Fechada</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: #4a2c17;
+    color: #fff8ee;
+    min-height: 100dvh;
+    overflow: hidden;
+  }
+  button { font-family: inherit; cursor: pointer; }
+  button:disabled { cursor: default; }
+
+  #app {
+    position: relative;
+    max-width: 560px;
+    margin: 0 auto;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background:
+      radial-gradient(120% 60% at 50% 0%, rgba(255,214,160,.20), rgba(0,0,0,0) 55%),
+      repeating-linear-gradient(0deg, rgba(0,0,0,.14) 0 2px, rgba(0,0,0,0) 2px 118px),
+      repeating-linear-gradient(93deg, rgba(60,32,12,.16) 0 3px, rgba(0,0,0,0) 3px 26px, rgba(255,190,120,.05) 26px 30px, rgba(0,0,0,0) 30px 64px),
+      linear-gradient(180deg, #8a5a33 0%, #7c4f2a 34%, #6f4525 68%, #7a4e2b 100%);
+    box-shadow: 0 0 60px rgba(0,0,0,.55);
+    overflow: hidden;
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+
+  /* ---------- Placar ---------- */
+  #scorebar {
+    flex: 0 0 auto;
+    display: flex; align-items: center; gap: 8px;
+    padding: 6px 10px;
+    background: linear-gradient(180deg, rgba(43,24,10,.92), rgba(43,24,10,.78));
+    border-bottom: 1px solid rgba(255,214,160,.25);
+    z-index: 30;
+  }
+  .score-team { display: flex; flex-direction: column; line-height: 1.05; min-width: 86px; }
+  .score-team .who { font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #ffd9a0; }
+  .score-team .pts { font-size: 20px; font-weight: 800; }
+  .score-team .mesa { font-size: 10.5px; color: #e8c9a3; }
+  .score-team.right { text-align: right; align-items: flex-end; }
+  #score-mid { flex: 1; text-align: center; line-height: 1.15; }
+  #score-mid .meta { font-size: 12px; font-weight: 700; color: #ffe9c9; }
+  #score-mid .sub { font-size: 10.5px; color: #e8c9a3; }
+  #req-badge {
+    display: none; margin-top: 2px;
+    font-size: 10.5px; font-weight: 800; color: #2b180a;
+    background: #ffc93c; border-radius: 999px; padding: 1px 8px;
+  }
+  #req-badge.on { display: inline-block; }
+  .icon-btn {
+    flex: 0 0 auto; width: 38px; height: 38px; border-radius: 10px;
+    border: 1px solid rgba(255,214,160,.4); background: rgba(255,248,238,.10);
+    color: #fff8ee; font-size: 18px; display: grid; place-items: center; padding: 0;
+  }
+  .icon-btn:active { background: rgba(255,248,238,.22); }
+
+  /* ---------- Mesa ---------- */
+  #table {
+    position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden;
+    display: grid;
+    grid-template-rows: 94px minmax(56px, 1fr) 106px minmax(70px, 1.18fr) auto auto;
+  }
+
+  /* Parceira (topo) */
+  #partner-zone { position: relative; display: flex; justify-content: center; align-items: flex-start; }
+  .fan-backs { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); display: flex; }
+  .fan-backs .back { margin-left: -26px; }
+  .fan-backs .back:first-child { margin-left: 0; }
+
+  .avatar-wrap { position: relative; width: 104px; height: 98px; pointer-events: none; z-index: 5; }
+  .avatar-wrap svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 4px 6px rgba(0,0,0,.35)); }
+  .avatar-wrap::after {
+    content: ""; position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+    width: 108px; height: 26px; border-radius: 50%;
+    background: radial-gradient(ellipse at 50% 32%, #d99a5b, #a96a35 62%, #7e4c22);
+    box-shadow: 0 4px 8px rgba(0,0,0,.4), inset 0 2px 3px rgba(255,230,190,.7);
+    z-index: -1;
+  }
+  .name-tag {
+    position: absolute; left: 50%; bottom: -4px; transform: translateX(-50%);
+    background: rgba(43,24,10,.88); color: #ffe9c9; font-size: 11px; font-weight: 700;
+    padding: 2px 9px; border-radius: 999px; white-space: nowrap; z-index: 6;
+    border: 1px solid rgba(255,214,160,.35);
+  }
+  .count-badge {
+    position: absolute; top: 2px; right: -6px; z-index: 6;
+    background: #2b180a; color: #ffd9a0; border: 1.5px solid #ffc93c;
+    font-size: 11px; font-weight: 800; min-width: 24px; height: 24px; border-radius: 999px;
+    display: grid; place-items: center; padding: 0 5px;
+  }
+  .turn-pie {
+    position: absolute; right: -14px; bottom: 8px; width: 34px; height: 34px; border-radius: 50%;
+    border: 2.5px solid #ffc93c; z-index: 7; display: none;
+    background: conic-gradient(#37d67a 0deg, #23402e 0deg);
+    box-shadow: 0 2px 6px rgba(0,0,0,.45);
+  }
+  .playing .turn-pie { display: block; }
+  .playing .avatar-wrap svg { animation: bob 1.1s ease-in-out infinite; }
+  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+
+  /* Adversários laterais */
+  .side-player { position: absolute; top: 34%; z-index: 12; pointer-events: none; }
+  .side-player.left { left: -14px; }
+  .side-player.right { right: -14px; }
+  .side-player .avatar-wrap { width: 92px; height: 88px; }
+  .side-backs { position: absolute; top: -52px; display: flex; flex-direction: column; }
+  .side-player.left .side-backs { left: -6px; }
+  .side-player.right .side-backs { right: -6px; }
+  .side-backs .back { margin-top: -34px; }
+  .side-backs .back:first-child { margin-top: 0; }
+
+  /* Áreas de jogos baixados */
+  .meld-area {
+    position: relative; margin: 2px 58px; border: 1.6px solid rgba(255,240,214,.65);
+    border-radius: 14px; padding: 16px 8px 6px; overflow: hidden;
+    background: rgba(60,34,14,.16);
+    --mw: 36px; --mh: 51px; --ov: -17px; --rgap: 8px; --cgap: 14px;
+  }
+  /* Muitos jogos arriados: cartas encolhem até TODOS caberem visíveis,
+     nenhum jogo escondido atrás de rolagem ou de outra área. */
+  .meld-area.d1 { --mw: 31px; --mh: 44px; --ov: -16px; --rgap: 6px; --cgap: 10px; padding-top: 15px; }
+  .meld-area.d2 { --mw: 27px; --mh: 38px; --ov: -15px; --rgap: 5px; --cgap: 8px; padding-top: 14px; margin-left: 50px; margin-right: 50px; }
+  .meld-area.d3 { --mw: 23px; --mh: 33px; --ov: -13px; --rgap: 4px; --cgap: 6px; padding-top: 13px; margin-left: 44px; margin-right: 44px; }
+  .meld-area.d4 { --mw: 20px; --mh: 29px; --ov: -12px; --rgap: 3px; --cgap: 5px; padding-top: 12px; margin-left: 40px; margin-right: 40px; }
+  .meld-area .card.mini { width: var(--mw); height: var(--mh); }
+  .meld-area.d2 .card.mini .corner .r, .meld-area.d3 .card.mini .corner .r, .meld-area.d4 .card.mini .corner .r { font-size: 10px; }
+  .meld-area.d2 .card.mini .corner .s, .meld-area.d3 .card.mini .corner .s, .meld-area.d4 .card.mini .corner .s { font-size: 8px; }
+  .meld-area.d2 .card.mini .pip, .meld-area.d3 .card.mini .pip, .meld-area.d4 .card.mini .pip { font-size: 13px; padding-top: 9px; }
+  .meld-area.d3 .ribbon, .meld-area.d4 .ribbon { font-size: 8.5px; padding: 1px 5px; }
+  .meld-area.d3 .seq-pts, .meld-area.d4 .seq-pts { font-size: 8px; top: -6px; }
+  #table.many-melds { grid-template-rows: 74px minmax(64px, 1.05fr) 94px minmax(76px, 1.2fr) auto auto; }
+  #table.many-melds #partner-zone .avatar-wrap { width: 80px; height: 74px; }
+  #table.many-melds .fan-backs { top: 2px; }
+  .meld-label {
+    position: absolute; top: 3px; left: 10px; font-size: 10.5px; font-weight: 800;
+    letter-spacing: .06em; text-transform: uppercase; color: rgba(255,233,201,.92);
+    text-shadow: 0 1px 2px rgba(0,0,0,.5);
+  }
+  .meld-label .need { color: #ffc93c; }
+  .meld-label .opened { color: #7be495; }
+  .meld-row { display: flex; flex-wrap: wrap; gap: var(--rgap) var(--cgap); align-items: flex-start; }
+  .meld-empty { color: rgba(255,240,214,.55); font-size: 12px; padding: 6px 2px; }
+
+  .seq { position: relative; display: flex; padding-top: 2px; border-radius: 8px; }
+  .seq.clickable { cursor: pointer; }
+  .seq.staged { outline: 2px dashed #ffc93c; outline-offset: 3px; }
+  .seq .card { margin-left: var(--ov, -17px); }
+  .seq .card:first-child { margin-left: 0; }
+  .seq-pts {
+    position: absolute; top: -8px; right: -7px; z-index: 4;
+    background: #2b180a; color: #ffd9a0; font-size: 9.5px; font-weight: 800;
+    border-radius: 999px; padding: 1px 6px; border: 1px solid rgba(255,201,60,.7);
+  }
+  .ribbon {
+    position: absolute; left: -3px; right: -12px; top: 58%; z-index: 5;
+    font-size: 11px; font-weight: 900; letter-spacing: .08em; color: #fff;
+    padding: 2px 8px; text-shadow: 0 1px 2px rgba(0,0,0,.4);
+    clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 50%, 100% 100%, 0 100%);
+    box-shadow: 0 2px 5px rgba(0,0,0,.35);
+  }
+  .ribbon.limpa { background: linear-gradient(90deg, #1faa59, #37d67a); }
+  .ribbon.suja { background: linear-gradient(90deg, #d97c06, #f5a623); }
+
+  /* Faixa do meio: monte + lixo */
+  #middle-band {
+    position: relative; margin: 2px 58px; border: 1.6px solid rgba(255,240,214,.65);
+    border-radius: 14px; display: flex; align-items: center; gap: 14px; padding: 6px 12px;
+    background: rgba(60,34,14,.16);
+  }
+  .pile { position: relative; background: none; border: none; padding: 0; border-radius: 10px; }
+  .pile .pile-count {
+    position: absolute; bottom: -7px; right: -9px; z-index: 4;
+    background: #2b180a; color: #ffd9a0; border: 1.5px solid #ffc93c;
+    font-size: 11px; font-weight: 800; min-width: 24px; height: 24px; border-radius: 999px;
+    display: grid; place-items: center; padding: 0 5px;
+  }
+  .pile.glow { animation: glowPulse 1.15s ease-in-out infinite; }
+  @keyframes glowPulse {
+    0%,100% { box-shadow: 0 0 0 0 rgba(55,214,122,0); }
+    50% { box-shadow: 0 0 0 5px rgba(55,214,122,.75), 0 0 22px rgba(55,214,122,.8); }
+  }
+  .pile-label { font-size: 10px; font-weight: 800; letter-spacing: .08em; color: rgba(255,233,201,.9); text-align: center; margin-top: 9px; text-transform: uppercase; }
+  #lixo-word {
+    margin-left: auto; align-self: flex-end; padding-bottom: 4px; margin-right: 36px;
+    font-size: 15px; font-weight: 700; letter-spacing: .22em; color: rgba(255,240,214,.55);
+  }
+  #lixo-top-wrap { position: relative; }
+  .lixo-stack { position: absolute; inset: 0; transform: translate(4px, 3px) rotate(3deg); opacity: .85; }
+
+  /* ---------- Cartas ---------- */
+  .card {
+    position: relative; flex: 0 0 auto; background: linear-gradient(160deg, #ffffff, #f3ede2);
+    border-radius: 8px; border: 1px solid #cbbfa8;
+    box-shadow: 0 2px 5px rgba(0,0,0,.35);
+    color: #1c1c22; user-select: none;
+  }
+  .card.red { color: #d81f2a; }
+  .card .corner { position: absolute; top: 3px; left: 5px; line-height: .95; font-weight: 800; text-align: left; }
+  .card .corner .r { display: block; }
+  .card .corner .s { display: block; }
+  .card .pip { position: absolute; inset: 0; display: grid; place-items: center; }
+  .card .wild-star {
+    position: absolute; top: 2px; right: 4px; color: #e8a100; font-size: 12px; line-height: 1;
+    text-shadow: 0 1px 1px rgba(0,0,0,.25);
+  }
+  .card.is-wild-in-seq { outline: 2px solid #f5a623; outline-offset: -2px; }
+  .card.joker { background: linear-gradient(160deg, #fff7e0, #ffe9b8); }
+  .card.joker .joker-face { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
+  .card.joker .joker-face .crown { font-size: 26px; color: #b8860b; line-height: 1; }
+  .card.joker .joker-face .jname { font-size: 8.5px; font-weight: 900; letter-spacing: .12em; color: #8a5a00; }
+
+  .card.mini { width: 36px; height: 51px; border-radius: 6px; }
+  .card.mini .corner { top: 2px; left: 3px; }
+  .card.mini .corner .r { font-size: 13px; }
+  .card.mini .corner .s { font-size: 10px; }
+  .card.mini .pip { font-size: 19px; padding-top: 12px; }
+  .card.mini.joker .joker-face .crown { font-size: 16px; }
+  .card.mini.joker .joker-face .jname { font-size: 6px; }
+  .card.mini .wild-star { font-size: 9px; }
+
+  .card.pile-card { width: 54px; height: 77px; }
+  .card.pile-card .corner .r { font-size: 19px; }
+  .card.pile-card .corner .s { font-size: 14px; }
+  .card.pile-card .pip { font-size: 32px; padding-top: 16px; }
+
+  .back {
+    position: relative; flex: 0 0 auto; width: 54px; height: 77px; border-radius: 8px;
+    background:
+      radial-gradient(circle at 50% 42%, rgba(255,255,255,.16), rgba(0,0,0,0) 55%),
+      linear-gradient(160deg, #b3122e, #7d0a20);
+    border: 3px solid #fdf6ec;
+    box-shadow: 0 2px 5px rgba(0,0,0,.4), inset 0 0 0 2px rgba(255,255,255,.35);
+    display: grid; place-items: center; color: #fff;
+  }
+  .back .crown { font-size: 24px; line-height: 1; text-shadow: 0 2px 3px rgba(0,0,0,.4); transform: rotate(-8deg); }
+  .back .dots { position: absolute; font-size: 9px; letter-spacing: 7px; opacity: .9; }
+  .back.small { width: 46px; height: 66px; }
+  .back.small .crown { font-size: 19px; }
+
+  /* ---------- Barra de ação ---------- */
+  #action-bar { padding: 4px 10px 2px; z-index: 20; }
+  #message {
+    min-height: 34px; display: flex; align-items: center; justify-content: center; text-align: center;
+    font-size: 14.5px; font-weight: 700; color: #fff3df; text-shadow: 0 1px 3px rgba(0,0,0,.55);
+    padding: 2px 6px; line-height: 1.25;
+  }
+  #message.warn { color: #ffd166; }
+  #buttons { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; padding: 3px 0 5px; }
+  .act-btn {
+    min-height: 42px; padding: 8px 15px; border-radius: 999px; border: none;
+    font-size: 14.5px; font-weight: 800; color: #2b180a;
+    background: linear-gradient(180deg, #ffd166, #f5a623);
+    box-shadow: 0 3px 0 #9c6206, 0 5px 10px rgba(0,0,0,.35);
+  }
+  .act-btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #9c6206; }
+  .act-btn:disabled { opacity: .38; box-shadow: none; }
+  .act-btn.green { background: linear-gradient(180deg, #4be38a, #1faa59); color: #fff; box-shadow: 0 3px 0 #0f6b36, 0 5px 10px rgba(0,0,0,.35); }
+  .act-btn.ghost { background: rgba(43,24,10,.75); color: #ffe9c9; border: 1.5px solid rgba(255,214,160,.55); box-shadow: none; }
+  .act-btn.red { background: linear-gradient(180deg, #ff7a6b, #d81f2a); color: #fff; box-shadow: 0 3px 0 #8c1018, 0 5px 10px rgba(0,0,0,.35); }
+
+  /* ---------- Mão do jogador ---------- */
+  #hand-zone { position: relative; padding: 2px 6px 50px; }
+  #hand-head { display: flex; align-items: center; justify-content: center; gap: 8px; height: 24px; }
+  #hand-head .me {
+    font-size: 12px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: #ffe9c9;
+    background: rgba(43,24,10,.8); padding: 3px 12px; border-radius: 999px; border: 1px solid rgba(255,214,160,.35);
+  }
+  #hand-head .me.playing { background: #1faa59; color: #fff; border-color: #7be495; }
+  #sort-btn {
+    min-height: 30px; padding: 3px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    background: rgba(43,24,10,.7); color: #ffe9c9; border: 1px solid rgba(255,214,160,.45);
+  }
+  #hand { display: flex; flex-direction: column; align-items: center; }
+  .hand-row { display: flex; justify-content: center; padding-top: 16px; }
+  .hand-row + .hand-row { margin-top: -34px; }
+  .hand-card {
+    width: clamp(54px, 15.5vw, 76px); aspect-ratio: 0.70; border-radius: 9px;
+    padding: 0; text-align: left; transition: transform .16s ease; font: inherit;
+  }
+  .hand-card .corner { top: 4px; left: 6px; }
+  .hand-card .corner .r { font-size: clamp(19px, 5.6vw, 26px); }
+  .hand-card .corner .s { font-size: clamp(14px, 4.2vw, 19px); }
+  .hand-card .pip { font-size: clamp(34px, 10vw, 48px); padding-top: 22px; }
+  .hand-card.joker .joker-face .crown { font-size: 34px; }
+  .hand-card.selected { transform: translateY(-16px); outline: 3px solid #ffc93c; outline-offset: -1px; z-index: 3; }
+  .hand-card.hinted { outline: 3px solid #37d67a; outline-offset: -1px; }
+  .hand-card.just-drawn { animation: popIn .45s ease; }
+  @keyframes popIn { 0% { transform: translateY(26px) scale(.8); opacity: 0; } 60% { transform: translateY(-8px) scale(1.05); opacity: 1; } 100% { transform: translateY(0) scale(1); } }
+  .seq.just-melded, .pile .just-discarded { animation: meldIn .5s ease; }
+  @keyframes meldIn { 0% { transform: translateY(18px) scale(.85); opacity: 0; } 100% { transform: translateY(0) scale(1); opacity: 1; } }
+
+  #sound-btn {
+    position: absolute; right: 12px; bottom: calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    width: 44px; height: 44px; border-radius: 50%; border: none; z-index: 25;
+    background: rgba(43,24,10,.55); color: #fff; font-size: 21px; display: grid; place-items: center;
+  }
+
+  /* ---------- Telas sobrepostas ---------- */
+  .overlay {
+    position: absolute; inset: 0; z-index: 50; display: none;
+    align-items: center; justify-content: center; padding: 18px;
+    background: rgba(30,16,6,.72); backdrop-filter: blur(2px);
+  }
+  .overlay.open { display: flex; }
+  .panel {
+    width: 100%; max-width: 430px; max-height: 92dvh; overflow-y: auto;
+    background: linear-gradient(180deg, #fffaf0, #f7ead2); color: #33200e;
+    border-radius: 20px; padding: 22px 20px; box-shadow: 0 18px 50px rgba(0,0,0,.55);
+    border: 3px solid #a96a35;
+  }
+  .panel h1 { margin: 0 0 2px; font-size: 30px; letter-spacing: .02em; color: #7d0a20; text-align: center; }
+  .panel h2 { margin: 0 0 12px; font-size: 22px; color: #7d0a20; text-align: center; }
+  .panel .subtitle { text-align: center; color: #7a5a38; font-weight: 600; margin: 0 0 16px; font-size: 14px; }
+  .panel p, .panel li { font-size: 14.5px; line-height: 1.45; }
+  .panel ul { padding-left: 20px; margin: 8px 0; }
+  .panel h3 { margin: 16px 0 4px; font-size: 15.5px; color: #8a4b16; }
+  .diff-row { display: flex; gap: 8px; margin: 6px 0 16px; }
+  .diff-btn {
+    flex: 1; min-height: 48px; border-radius: 12px; font-size: 15px; font-weight: 800;
+    border: 2px solid #c9a06a; background: #fff; color: #6b4423;
+  }
+  .diff-btn.sel { background: #1faa59; border-color: #0f6b36; color: #fff; }
+  .big-btn {
+    display: block; width: 100%; min-height: 54px; border: none; border-radius: 14px;
+    font-size: 18px; font-weight: 900; color: #fff; margin-top: 10px;
+    background: linear-gradient(180deg, #4be38a, #1faa59); box-shadow: 0 4px 0 #0f6b36;
+  }
+  .big-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #0f6b36; }
+  .big-btn.secondary { background: linear-gradient(180deg, #ffd166, #f5a623); color: #2b180a; box-shadow: 0 4px 0 #9c6206; }
+  .score-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 14.5px; }
+  .score-table th, .score-table td { padding: 6px 8px; border-bottom: 1px solid #e3d2b2; text-align: right; }
+  .score-table th:first-child, .score-table td:first-child { text-align: left; }
+  .score-table tr.total td { font-weight: 900; border-top: 2px solid #a96a35; font-size: 16px; }
+  .winner-banner { text-align: center; font-size: 20px; font-weight: 900; color: #1faa59; margin: 4px 0 8px; }
+
+  /* Tela inicial / ofertas / instalação */
+  .hero-logo { display: flex; justify-content: center; margin: 2px 0 6px; }
+  .hero-logo img { width: 92px; height: 92px; border-radius: 22px; box-shadow: 0 8px 22px rgba(60,32,12,.45); }
+  .quick-rules { display: flex; gap: 6px; margin: 0 0 14px; }
+  .quick-rules span {
+    flex: 1; text-align: center; font-size: 11.5px; font-weight: 700; line-height: 1.3;
+    background: rgba(169,106,53,.14); border: 1px solid rgba(169,106,53,.4);
+    border-radius: 10px; padding: 7px 4px; color: #6b4423;
+  }
+  .offers { margin-top: 16px; border-top: 1.5px dashed #c9a06a; padding-top: 12px; }
+  .offers h3 { text-align: center; margin: 0 0 9px; }
+  .offer-card {
+    display: flex; align-items: center; gap: 11px; text-decoration: none; color: #33200e;
+    background: #fff; border: 2px solid #e3d2b2; border-radius: 14px;
+    padding: 11px 13px; margin-bottom: 8px;
+  }
+  .offer-card:active { background: #fdf3df; }
+  .offer-card .ic {
+    flex: 0 0 auto; width: 42px; height: 42px; border-radius: 11px; display: grid; place-items: center;
+    font-size: 21px; background: linear-gradient(160deg, #ffd166, #f5a623);
+  }
+  .offer-card .tx { flex: 1; line-height: 1.3; }
+  .offer-card .tx b { display: block; font-size: 15px; }
+  .offer-card .tx small { color: #7a5a38; font-size: 12.5px; font-weight: 600; }
+  .offer-card .go { font-size: 19px; font-weight: 900; color: #b8860b; }
+  .install-note { text-align: center; font-size: 12.5px; color: #7a5a38; font-weight: 600; margin: 8px 0 0; line-height: 1.45; }
+  .round-offer { margin-top: 12px; }
+  .round-offer .offer-card { margin-bottom: 0; background: linear-gradient(180deg, #fff7e0, #ffeec4); border-color: #f5a623; }
+
+  @media (max-height: 700px) {
+    #table { grid-template-rows: 82px minmax(46px, 1fr) 96px minmax(58px, 1.15fr) auto auto; }
+    .avatar-wrap { width: 88px; height: 84px; }
+    .side-player .avatar-wrap { width: 78px; height: 76px; }
+    .card.pile-card, .back { width: 46px; height: 66px; }
+    #message { min-height: 28px; font-size: 13.5px; }
+    .act-btn { min-height: 38px; padding: 6px 12px; font-size: 13.5px; }
+  }
+  @media (min-width: 900px) {
+    #app { max-width: 600px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+<link rel="manifest" href="manifest.webmanifest" /><meta name="theme-color" content="#5b3a1e" /><link rel="apple-touch-icon" href="/media/tranca-fechada/icon-192.png" /></head>
+<body>
+<div id="app">
+  <header id="scorebar">
+    <div class="score-team">
+      <span class="who">Você + Marina</span>
+      <span class="pts" id="score-us">0</span>
+      <span class="mesa" id="mesa-us">na mesa: 0</span>
+    </div>
+    <div id="score-mid">
+      <div class="meta" id="score-meta">Meta: 3.000</div>
+      <div class="sub" id="score-round">Rodada 1</div>
+      <span id="req-badge">Abertura de 75 valendo</span>
+    </div>
+    <div class="score-team right">
+      <span class="who">Carlos + Júlia</span>
+      <span class="pts" id="score-them">0</span>
+      <span class="mesa" id="mesa-them">na mesa: 0</span>
+    </div>
+    <button class="icon-btn" id="menu-btn" aria-label="Menu do jogo">☰</button>
+  </header>
+
+  <main id="table">
+    <section id="partner-zone" aria-label="Parceira">
+      <div class="fan-backs" id="partner-backs"></div>
+      <div class="avatar-wrap" id="avatar-2"></div>
+    </section>
+
+    <section class="meld-area" id="meld-them" aria-label="Jogos da dupla adversária">
+      <div class="meld-label" id="meld-them-label">Jogos deles</div>
+      <div class="meld-row" id="meld-them-row"></div>
+    </section>
+
+    <section id="middle-band" aria-label="Monte e lixo">
+      <div>
+        <button class="pile" id="stock-pile" aria-label="Comprar do monte"></button>
+        <div class="pile-label">Monte</div>
+      </div>
+      <div>
+        <button class="pile" id="lixo-pile" aria-label="Pegar o lixo"></button>
+        <div class="pile-label">Lixo</div>
+      </div>
+      <div id="lixo-word">LIXO</div>
+    </section>
+
+    <section class="meld-area" id="meld-us" aria-label="Jogos da sua dupla">
+      <div class="meld-label" id="meld-us-label">Nossos jogos</div>
+      <div class="meld-row" id="meld-us-row"></div>
+    </section>
+
+    <section id="action-bar">
+      <div id="message" aria-live="polite"></div>
+      <div id="buttons"></div>
+    </section>
+
+    <section id="hand-zone" aria-label="Sua mão">
+      <div id="hand-head">
+        <span class="me" id="me-tag">Você</span>
+        <button id="sort-btn" type="button">Ordenar cartas</button>
+      </div>
+      <div id="hand"></div>
+    </section>
+
+    <div class="side-player left" id="side-1">
+      <div class="side-backs" id="backs-1"></div>
+      <div class="avatar-wrap" id="avatar-1"></div>
+    </div>
+    <div class="side-player right" id="side-3">
+      <div class="side-backs" id="backs-3"></div>
+      <div class="avatar-wrap" id="avatar-3"></div>
+    </div>
+  </main>
+
+  <button id="sound-btn" aria-label="Ligar ou desligar o som">🔊</button>
+
+  <!-- Menu inicial / pausa -->
+  <div class="overlay open" id="menu-overlay">
+    <div class="panel" role="dialog" aria-label="Menu do jogo">
+      <div class="hero-logo"><img src="data:image/png;base64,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3c9LpT1bfguVHYO6u/PV9U37bCNAN16wsul9ACAUhZauOfndf/yel9a/WmrvXrDqVL3/TWxq2FId2xi2RxTNmLanq6pt6LZp2LqBTc3WjSavykwTJBcVqVCSi4pcUGSlWCyXC7KQxBF28JDVU1JjV+zs3b7+GW1w3wmrVjz0y19veeG5JCHpV9fkzzADBHSAcvfsP7rgwn273+zuLnGcwPK850eDg3o6LcKmZuu6bRpNN/wZwXCcXFDkYlEqlNJJX3t7UeCZ0PeDwNu3T+ue0/vUz/9b3ben2T09wMwS0DBL15wceK6ta7ZhNCXle4YgSLKsKHKxxAm5LS881+zujMNMFFD15LYWBzMzv5ZmhnNMxAz8mmYCM/NrmYkCanEE0RJQi5poCahFTbQE1KImmpba3OLooDUCtaiJloBa1ETTUptbHB20RqAWNdESUIuaaAmoRU20BNSiJloCalETLQG1qImWgFrUREtALWqiJaAWNdESUIuaaAmoRU20BNSiJloCalETLQG1qImWgFrUREtALWqiJaAWNdESUIuaaAmoRU20BNSiJloCalETLQG1qImWgFrURCu1uUVNtEagFjXRElCLmvg/RaNlLmwjx4oAAAAASUVORK5CYII=" alt="Ícone do Tranca Fechada" width="92" height="92" /></div>
+      <h1>TRANCA FECHADA</h1>
+      <p class="subtitle">Você e a Marina contra Carlos e Júlia.<br>Só sequências do mesmo naipe — trinca não vale!</p>
+      <div class="quick-rules">
+        <span>🃏 Sequência do<br>mesmo naipe</span>
+        <span>🔒 Lixo fechado:<br>sem encaixe</span>
+        <span>⭐ Abertura de 75<br>após 1.000 pts</span>
+      </div>
+      <h3 style="text-align:center;margin-top:0">Dificuldade dos adversários</h3>
+      <div class="diff-row" id="diff-row">
+        <button class="diff-btn" data-diff="facil">Fácil</button>
+        <button class="diff-btn sel" data-diff="normal">Normal</button>
+        <button class="diff-btn" data-diff="dificil">Difícil</button>
+      </div>
+      <button class="big-btn" id="play-btn">▶ Jogar agora</button>
+      <button class="big-btn secondary" id="resume-btn" style="display:none">Continuar a partida</button>
+      <button class="big-btn secondary" id="rules-btn">Como jogar</button>
+      <button class="big-btn secondary" id="install-btn">📲 Instalar no celular</button>
+      <p class="install-note" id="install-note">Instale para abrir direto da tela inicial, como um aplicativo.</p>
+      <div class="offers">
+        <h3>🛍️ Ofertas e mais jogos</h3>
+        <a class="offer-card" data-link="garimpae" href="https://garimpa-web.vercel.app" target="_blank" rel="noopener">
+          <span class="ic">🔎</span>
+          <span class="tx"><b>Garimpaê — achadinhos e ofertas</b><small>Produtos em promoção com link direto para comprar</small></span>
+          <span class="go">›</span>
+        </a>
+        <a class="offer-card" data-link="loja" href="https://app-store-xi-ten.vercel.app/" target="_blank" rel="noopener">
+          <span class="ic">🎮</span>
+          <span class="tx"><b>Loja de jogos e apps</b><small>Pregos 3D, sinuca 3D e mais — jogue grátis</small></span>
+          <span class="go">›</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Regras -->
+  <div class="overlay" id="rules-overlay">
+    <div class="panel" role="dialog" aria-label="Regras do jogo">
+      <h2>Como jogar</h2>
+      <h3>A mesa</h3>
+      <ul>
+        <li>4 jogadores em duas duplas: você + Marina (topo) contra Carlos + Júlia (laterais).</li>
+        <li>Dois baralhos completos com curingas (108 cartas). Cada um recebe 11 cartas.</li>
+        <li>Na sua vez: compre do monte <b>ou</b> pegue o lixo, baixe jogos se quiser e descarte 1 carta.</li>
+        <li>Quem bater (ficar sem cartas) encerra a rodada. Para bater, a dupla precisa ter pelo menos uma <b>canastra</b> (sequência de 7+ cartas).</li>
+        <li>Vence a partida quem chegar a <b>3.000 pontos</b> primeiro.</li>
+      </ul>
+      <h3>Os jogos</h3>
+      <ul>
+        <li><b>Trinca é proibida.</b> Só valem <b>sequências de 3+ cartas consecutivas do mesmo naipe</b> (ex.: 8♠ 9♠ 10♠).</li>
+        <li>O Ás vale no começo (A-2-3) e no fim (Q-K-A).</li>
+        <li>Curingas: os <b>2</b> e os <b>coringões</b> (★). No máximo <b>1 curinga por sequência</b>. O 2 do próprio naipe na posição dele (A-2-3) é carta natural.</li>
+        <li>Canastra <b>limpa</b> (7+ sem curinga): +200. Canastra <b>suja</b> (com curinga): +100.</li>
+      </ul>
+      <h3>O lixo fechado</h3>
+      <ul>
+        <li>Para pegar o lixo, você precisa formar uma <b>sequência nova e completa</b> com a carta do topo do lixo e cartas da sua mão, baixando ela separadamente.</li>
+        <li><b>Não pode</b> encaixar a carta do lixo direto num jogo já baixado, e as cartas pegas do lixo não encaixam nos jogos da mesa nessa mesma vez.</li>
+        <li>Essa sequência do lixo é <b>sem curinga</b> — com uma única exceção: <b>A-2-3</b> ou <b>2-3-4</b> podem usar curinga.</li>
+        <li>Pegando o lixo, todas as cartas dele vão para a sua mão.</li>
+      </ul>
+      <h3>Abertura de 75</h3>
+      <ul>
+        <li>Quando uma dupla atingir <b>1.000 pontos</b> acumulados, passa a valer a abertura: <b>as duas duplas</b> só arriam os primeiros jogos da rodada somando pelo menos <b>75 pontos</b> em sequências válidas.</li>
+        <li>Exceção: mesmo sem ter aberto, dá para pegar o lixo se as cartas do lixo + sua mão formarem sequências novas somando 75+ pontos. O jogo confere antes de liberar.</li>
+      </ul>
+      <h3>Pontuação</h3>
+      <ul>
+        <li>Coringão: 20 · Ás: 15 · 2, 8, 9, 10, J, Q, K: 10 · 3 a 7: 5.</li>
+        <li>Cartas baixadas somam para a dupla; canastras dão bônus; bater dá +100.</li>
+        <li>Cartas que sobrarem na mão dos dois parceiros são <b>descontadas</b> no fim da rodada.</li>
+      </ul>
+      <button class="big-btn" id="rules-close">Entendi, vamos jogar</button>
+    </div>
+  </div>
+
+  <!-- Fim de rodada / partida -->
+  <div class="overlay" id="round-overlay">
+    <div class="panel" role="dialog" aria-label="Resultado da rodada">
+      <h2 id="round-title">Fim da rodada</h2>
+      <div class="winner-banner" id="round-banner"></div>
+      <div id="round-table"></div>
+      <button class="big-btn" id="next-round-btn">Próxima rodada</button>
+      <div class="round-offer">
+        <a class="offer-card" data-link="garimpae" href="https://garimpa-web.vercel.app" target="_blank" rel="noopener">
+          <span class="ic">🛍️</span>
+          <span class="tx"><b>Intervalo: veja as ofertas do Garimpaê</b><small>Achadinhos em promoção esperando por você</small></span>
+          <span class="go">›</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+"use strict";
+/* ============================================================
+   TRANCA FECHADA — motor do jogo
+   Regras validadas no mecanismo (não só na tela):
+   - sem trincas; só sequências do mesmo naipe (3+)
+   - lixo: sequência nova com a carta do topo, sem curinga,
+     exceto A-2-3 e 2-3-4; nada de encaixar em jogo baixado
+   - abertura de 75 quando uma dupla chega a 1.000
+   ============================================================ */
+var SUITS = ["♠", "♥", "♦", "♣"];
+var SUIT_NAMES = ["espadas", "copas", "ouros", "paus"];
+var RANK_LABEL = { 1: "A", 11: "J", 12: "Q", 13: "K" };
+var PLAYER_NAMES = ["Você", "Carlos", "Marina", "Júlia"];
+var META = 3000, ABERTURA_PTS = 75, ABERTURA_GATILHO = 1000;
+
+/* ============================================================
+   MONETIZAÇÃO (sem custo para o dono, sem aposta):
+   - Ofertas de afiliado (Garimpaê) e loja de apps do dono,
+     na tela inicial e no intervalo entre rodadas.
+   - Para trocar os destinos, mude só os links abaixo.
+   - Anúncio recompensado: estrutura pronta; ligar quando houver
+     rede aprovada (ex.: AdSense/AdMob) — hoje NÃO exibe anúncio
+     falso nem promete ganho.
+   ============================================================ */
+var CONFIG = {
+  links: {
+    garimpae: "https://garimpa-web.vercel.app",
+    loja: "https://app-store-xi-ten.vercel.app/"
+  },
+  ads: { enabled: false, rewardedUnitId: "" }
+};
+function showRewardedAd(onReward) {
+  if (!CONFIG.ads.enabled || !CONFIG.ads.rewardedUnitId) return false;
+  /* Integrar aqui o SDK da rede aprovada e chamar onReward()
+     somente após o vídeo ser assistido até o fim. */
+  return false;
+}
+
+function rankLabel(r) { return RANK_LABEL[r] || String(r); }
+function cardPoints(c) {
+  if (c.joker) return 20;
+  if (c.rank === 1) return 15;
+  if (c.rank === 2 || c.rank >= 8) return 10;
+  return 5;
+}
+function isWildCard(c) { return c.joker || c.rank === 2; }
+function cardName(c) {
+  if (c.joker) return "coringa";
+  return rankLabel(c.rank) + SUITS[c.suit];
+}
+
+/* ---------- Validação de sequência ----------
+   Posições 1..14 (1 = Ás baixo, 14 = Ás alto).
+   Carta natural: mesmo naipe e valor da posição.
+   Curinga: coringão, ou qualquer 2 fora da posição natural dele.
+   Máximo de 1 curinga por sequência. */
+function validateSequence(cards) {
+  var n = cards.length;
+  if (n < 3) return { ok: false, reason: "curta", msg: "Sequência precisa de pelo menos 3 cartas." };
+  var naturals = cards.filter(function (c) { return !c.joker && c.rank !== 2; });
+  var sameRank = naturals.length === n && cards.every(function (c) { return c.rank === cards[0].rank; });
+  if (sameRank) return { ok: false, reason: "trinca", msg: "Trinca não vale na Tranca Fechada! Só sequência do mesmo naipe." };
+  var suits = {};
+  naturals.forEach(function (c) { suits[c.suit] = true; });
+  if (Object.keys(suits).length > 1)
+    return { ok: false, reason: "naipes", msg: "Sequência é de um naipe só — você misturou naipes." };
+
+  var best = null;
+  for (var suit = 0; suit < 4; suit++) {
+    for (var start = 1; start + n - 1 <= 14; start++) {
+      var assign = {}, used = {}, wild = 0, okAll = true;
+      // primeiro as naturais
+      var pending = [];
+      for (var i = 0; i < n; i++) {
+        var c = cards[i], placed = false;
+        if (!c.joker && c.suit === suit && c.rank !== 2) {
+          var pos = (c.rank === 1) ? null : c.rank;
+          if (c.rank === 1) {
+            if (start === 1 && !used[1]) pos = 1;
+            else if (start + n - 1 === 14 && !used[14]) pos = 14;
+          }
+          if (pos !== null && pos >= start && pos < start + n && !used[pos]) {
+            assign[c.id] = pos; used[pos] = c.id; placed = true;
+          }
+        } else if (!c.joker && c.rank === 2 && c.suit === suit && start <= 2 && 2 < start + n && !used[2]) {
+          assign[c.id] = 2; used[2] = c.id; placed = true; // 2 natural
+        }
+        if (!placed) pending.push(c);
+      }
+      // sobras precisam ser curingas preenchendo os buracos
+      var holes = [];
+      for (var p = start; p < start + n; p++) if (!used[p]) holes.push(p);
+      if (pending.length !== holes.length) continue;
+      for (var j = 0; j < pending.length; j++) {
+        var pc = pending[j];
+        if (!isWildCard(pc)) { okAll = false; break; }
+        assign[pc.id] = holes[j]; used[holes[j]] = pc.id; wild++;
+      }
+      if (!okAll || wild > 1) continue;
+      if (!best || wild < best.wild) {
+        best = { ok: true, suit: suit, start: start, end: start + n - 1, wild: wild, assign: assign };
+        if (wild === 0) return best;
+      }
+    }
+  }
+  if (best) return best;
+  var wildCount = cards.filter(isWildCard).length;
+  if (wildCount > 1) return { ok: false, reason: "curingas", msg: "Só pode 1 curinga por sequência." };
+  return { ok: false, reason: "invalida", msg: "Isso não forma sequência. Precisa ser cartas consecutivas do mesmo naipe (ex.: 8♠ 9♠ 10♠)." };
+}
+function isSpecialLowSeq(v) {
+  return v.ok && (v.end - v.start === 2) && (v.start === 1 || v.start === 2); // A-2-3 ou 2-3-4
+}
+/* Sequência para pegar o lixo: sem curinga, exceto A-2-3 / 2-3-4. */
+function validateLixoSequence(cards) {
+  var v = validateSequence(cards);
+  if (!v.ok) return v;
+  if (v.wild > 0 && !isSpecialLowSeq(v))
+    return { ok: false, reason: "lixo-curinga", msg: "Para pegar o lixo a sequência é sem curinga — curinga só vale em A-2-3 ou 2-3-4." };
+  return v;
+}
+function seqPoints(cards) { return cards.reduce(function (s, c) { return s + cardPoints(c); }, 0); }
+function canastraInfo(seq) {
+  if (seq.cards.length < 7) return null;
+  return seq.wild === 0 ? { tipo: "limpa", bonus: 200 } : { tipo: "suja", bonus: 100 };
+}
+function openingRequired(totals) { return Math.max(totals[0], totals[1]) >= ABERTURA_GATILHO; }
+
+/* Encaixar em jogo já baixado. Cartas vindas do lixo nesta vez NÃO encaixam. */
+function canExtendMeld(meld, cards, lixoTakenIds) {
+  for (var i = 0; i < cards.length; i++) {
+    if (lixoTakenIds && lixoTakenIds.indexOf(cards[i].id) >= 0)
+      return { ok: false, reason: "lixo-encaixe", msg: "Carta do lixo não encaixa em jogo já baixado. Ela só entra em sequência nova." };
+  }
+  var all = meld.cardObjs.concat(cards);
+  var v = validateSequence(all);
+  if (!v.ok) return v;
+  if (v.suit !== meld.suit || v.start > meld.start || v.end < meld.end)
+    return { ok: false, reason: "nao-encaixa", msg: "Essa carta não encaixa nessa sequência." };
+  return { ok: true, v: v };
+}
+
+/* ---------- Geração de sequências possíveis (IA, dicas, abertura) ---------- */
+function generateCandidates(pool, opts) {
+  opts = opts || {};
+  var out = [], seen = {};
+  var byId = {};
+  pool.forEach(function (c) { byId[c.id] = c; });
+  function push(cards, suit, start, wild, assign) {
+    var ids = cards.map(function (c) { return c.id; }).sort(function (a, b) { return a - b; }).join(",");
+    if (seen[ids]) return;
+    seen[ids] = true;
+    var v = { ok: true, suit: suit, start: start, end: start + cards.length - 1, wild: wild, assign: assign };
+    if (opts.lixoIds && cards.some(function (c) { return opts.lixoIds.indexOf(c.id) >= 0; }) && wild > 0 && !isSpecialLowSeq(v)) return;
+    out.push({ cards: cards.slice(), suit: suit, start: start, end: v.end, wild: wild, assign: assign, points: seqPoints(cards) });
+  }
+  for (var suit = 0; suit < 4; suit++) {
+    for (var start = 1; start <= 12; start++) {
+      for (var len = 3; start + len - 1 <= 14; len++) {
+        var chosen = [], usedIds = {}, assign = {}, missing = [];
+        for (var p = start; p < start + len; p++) {
+          var found = null;
+          for (var i = 0; i < pool.length; i++) {
+            var c = pool[i];
+            if (usedIds[c.id] || c.joker || c.suit !== suit) continue;
+            var match = (p === 14 && c.rank === 1) || (p !== 14 && c.rank === p);
+            if (match) { found = c; break; }
+          }
+          if (found) { chosen.push(found); usedIds[found.id] = true; assign[found.id] = p; }
+          else missing.push(p);
+        }
+        if (missing.length === 0) {
+          push(chosen, suit, start, 0, assign);
+        } else if (missing.length === 1 && chosen.length >= 2) {
+          var joker = null, two = null;
+          pool.forEach(function (c) {
+            if (usedIds[c.id]) return;
+            if (c.joker && !joker) joker = c;
+            if (c.rank === 2 && !two) two = c;
+          });
+          [joker, two].forEach(function (w) {
+            if (!w) return;
+            var a2 = {}; for (var k in assign) a2[k] = assign[k];
+            a2[w.id] = missing[0];
+            push(chosen.concat([w]), suit, start, 1, a2);
+          });
+        }
+      }
+    }
+  }
+  if (opts.includeId != null) out = out.filter(function (cd) { return cd.cards.some(function (c) { return c.id === opts.includeId; }); });
+  if (opts.excludeId != null) out = out.filter(function (cd) { return !cd.cards.some(function (c) { return c.id === opts.excludeId; }); });
+  /* Curinga é ouro: sequência limpa e longa vem primeiro. */
+  out.sort(function (a, b) {
+    var sa = a.points + a.cards.length * 6 - (a.wild ? 38 : 0);
+    var sb = b.points + b.cards.length * 6 - (b.wild ? 38 : 0);
+    return sb - sa;
+  });
+  return out;
+}
+
+/* Procura combinação de sequências novas somando >= alvo (abertura de 75).
+   opts: { target, mustTopId, lixoIds, existingCanastra, greedy }
+   Garante sobra para descartar (ou batida com canastra). */
+function findOpeningCombo(pool, opts) {
+  opts = opts || {};
+  var target = opts.target || ABERTURA_PTS;
+  var topCands = [], otherCands = [];
+  if (opts.mustTopId != null) {
+    topCands = generateCandidates(pool, { includeId: opts.mustTopId, lixoIds: opts.lixoIds })
+      .filter(function (cd) { return cd.wild === 0 || isSpecialLowSeq(cd); });
+    otherCands = generateCandidates(pool, { excludeId: opts.mustTopId, lixoIds: opts.lixoIds });
+    if (!topCands.length) return null;
+  } else {
+    otherCands = generateCandidates(pool, { lixoIds: opts.lixoIds });
+  }
+  var cands = topCands.slice(0, 8).concat(otherCands.slice(0, 34));
+  var topIds = {};
+  topCands.forEach(function (cd) { topIds[cd.cards.map(function (c) { return c.id; }).sort().join(",")] = true; });
+  function isTop(cd) { return !!topIds[cd.cards.map(function (c) { return c.id; }).sort().join(",")]; }
+
+  function leftoverOk(usedCount, chosen) {
+    var left = pool.length - usedCount;
+    var hasCan = opts.existingCanastra || chosen.some(function (cd) { return cd.cards.length >= 7; });
+    if (left >= 2) return true;
+    if ((left === 1 || left === 0) && hasCan) return true;
+    return false;
+  }
+
+  if (opts.greedy) {
+    var usedG = {}, chosenG = [], ptsG = 0, usedCountG = 0;
+    var ordered = (opts.mustTopId != null && topCands.length ? [topCands[0]] : []).concat(otherCands);
+    for (var gi = 0; gi < ordered.length && ptsG < target; gi++) {
+      var gcd = ordered[gi];
+      if (gcd.cards.some(function (c) { return usedG[c.id]; })) continue;
+      gcd.cards.forEach(function (c) { usedG[c.id] = true; });
+      chosenG.push(gcd); ptsG += gcd.points; usedCountG += gcd.cards.length;
+    }
+    if (ptsG >= target && leftoverOk(usedCountG, chosenG)) return { seqs: chosenG, points: ptsG };
+    return null;
+  }
+
+  var suffix = new Array(cands.length + 1).fill(0);
+  for (var si = cands.length - 1; si >= 0; si--) suffix[si] = suffix[si + 1] + cands[si].points;
+  var best = null, nodes = 0;
+  function dfs(idx, used, chosen, pts, usedCount, hasTop) {
+    if (++nodes > 60000) return;
+    if (pts >= target && (opts.mustTopId == null || hasTop)) {
+      if (leftoverOk(usedCount, chosen)) {
+        var wildSeqs = chosen.filter(function (cd) { return cd.wild > 0; }).length;
+        var score = pts - chosen.length * 4 - usedCount * 1.5 - wildSeqs * 45;
+        if (!best || score > best.score) best = { seqs: chosen.slice(), points: pts, score: score };
+      }
+      return;
+    }
+    if (idx >= cands.length) return;
+    if (pts + suffix[idx] < target) return;
+    var cd = cands[idx];
+    var conflict = cd.cards.some(function (c) { return used[c.id]; });
+    var topConflict = opts.mustTopId != null && hasTop && isTop(cd);
+    if (!conflict && !topConflict) {
+      cd.cards.forEach(function (c) { used[c.id] = true; });
+      chosen.push(cd);
+      dfs(idx + 1, used, chosen, pts + cd.points, usedCount + cd.cards.length, hasTop || isTop(cd));
+      chosen.pop();
+      cd.cards.forEach(function (c) { delete used[c.id]; });
+    }
+    dfs(idx + 1, used, chosen, pts, usedCount, hasTop);
+  }
+  dfs(0, {}, [], 0, 0, false);
+  return best;
+}
+
+/* ---------- Estado do jogo ---------- */
+var S = null;
+var gameToken = 0;
+var soundOn = true;
+var audioCtx = null;
+
+function buildDeck() {
+  var cards = [], id = 0;
+  for (var d = 0; d < 2; d++) {
+    for (var suit = 0; suit < 4; suit++)
+      for (var rank = 1; rank <= 13; rank++)
+        cards.push({ id: id++, suit: suit, rank: rank, joker: false });
+    cards.push({ id: id++, suit: -1, rank: 0, joker: true });
+    cards.push({ id: id++, suit: -1, rank: 0, joker: true });
+  }
+  return cards;
+}
+function shuffle(a) {
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function teamOf(p) { return p % 2 === 0 ? 0 : 1; }
+function handCards(p) { return S.hands[p].map(function (id) { return S.byId[id]; }); }
+function sortHand(p) {
+  S.hands[p].sort(function (a, b) {
+    var ca = S.byId[a], cb = S.byId[b];
+    if (ca.joker !== cb.joker) return ca.joker ? 1 : -1;
+    if (ca.joker && cb.joker) return 0;
+    if (ca.suit !== cb.suit) return ca.suit - cb.suit;
+    return ca.rank - cb.rank;
+  });
+}
+function teamHasCanastra(team) {
+  return S.melds[team].some(function (m) { return m.cards.length >= 7; }) ||
+    (team === teamOf(S.turn) && S.staging.some(function (m) { return m.cards.length >= 7; }));
+}
+function meldPoints(team) {
+  var pts = 0;
+  S.melds[team].forEach(function (m) {
+    pts += seqPoints(m.cardObjs);
+    var can = canastraInfo(m);
+    if (can) pts += can.bonus;
+  });
+  return pts;
+}
+function makeMeld(cards, v) {
+  return {
+    cards: cards.map(function (c) { return c.id; }),
+    cardObjs: cards.slice(),
+    suit: v.suit, start: v.start, end: v.end, wild: v.wild, assign: v.assign
+  };
+}
+function refreshMeld(meld, extraCards) {
+  var all = meld.cardObjs.concat(extraCards);
+  var v = validateSequence(all);
+  meld.cards = all.map(function (c) { return c.id; });
+  meld.cardObjs = all; meld.suit = v.suit; meld.start = v.start; meld.end = v.end;
+  meld.wild = v.wild; meld.assign = v.assign;
+  return v;
+}
+/* Pode baixar/encaixar deixando `after` cartas na mão? (regra da batida) */
+function leaveOk(player, after, extraSeqLen) {
+  if (after >= 2) return true;
+  var can = teamHasCanastra(teamOf(player)) || (extraSeqLen >= 7);
+  return can && after >= 0;
+}
+function newMatch(difficulty) {
+  gameToken++;
+  S = {
+    difficulty: difficulty || "normal",
+    totals: [0, 0], round: 1, starter: 0,
+    phase: "menu", turn: 0, turnStartedAt: Date.now(),
+    hands: [[], [], [], []], melds: [[], []], staging: [],
+    stock: [], lixo: [], byId: {}, opened: [false, false],
+    selected: {}, hinted: {}, pegadaMode: false,
+    lixoTakenIds: [], pegadaSnapshot: null,
+    message: "", messageWarn: false, highlightSeq: -1, justDrawn: -1, justDiscarded: false,
+    busy: false, roundOver: false, aiRunning: false, interest: [{}, {}, {}, {}]
+  };
+  startRound();
+}
+function startRound() {
+  gameToken++;
+  var deck = shuffle(buildDeck());
+  S.byId = {};
+  deck.forEach(function (c) { S.byId[c.id] = c; });
+  S.hands = [[], [], [], []];
+  for (var i = 0; i < 11; i++)
+    for (var p = 0; p < 4; p++) S.hands[p].push(deck.pop().id);
+  S.stock = deck.map(function (c) { return c.id; });
+  S.lixo = [];
+  S.melds = [[], []];
+  S.staging = [];
+  S.opened = [false, false];
+  S.selected = {}; S.hinted = {};
+  S.pegadaMode = false; S.lixoTakenIds = []; S.pegadaSnapshot = null;
+  S.roundOver = false; S.busy = false; S.aiRunning = false; S.highlightSeq = -1; S.justDrawn = -1;
+  S.interest = [{}, {}, {}, {}];
+  S.turn = S.starter;
+  S.phase = "buy";
+  S.turnStartedAt = Date.now();
+  for (var q = 0; q < 4; q++) sortHand(q);
+  setMessage(S.turn === 0
+    ? "Rodada " + S.round + " — você começa! Compre do monte para jogar."
+    : "Rodada " + S.round + " — " + PLAYER_NAMES[S.turn] + " começa.");
+  render();
+  maybeRunAI();
+}
+function setMessage(msg, warn) { S.message = msg; S.messageWarn = !!warn; }
+function sleep(ms) { return new Promise(function (res) { setTimeout(res, ms); }); }
+function beep(freq, dur, type) {
+  if (!soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = type || "sine"; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.08, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime + dur);
+  } catch (e) { /* sem som */ }
+}
+function sndCard() { beep(520, 0.07, "triangle"); }
+function sndMeld() { beep(660, 0.1, "triangle"); setTimeout(function () { beep(880, 0.12, "triangle"); }, 80); }
+function sndBad() { beep(180, 0.16, "square"); }
+function sndWin() { [523, 659, 784, 1046].forEach(function (f, i) { setTimeout(function () { beep(f, 0.22, "triangle"); }, i * 130); }); }
+
+/* ---------- Ações (humanas e IA passam pelas mesmas validações) ---------- */
+function reqActive() { return openingRequired(S.totals); }
+function needsOpening(player) { return reqActive() && !S.opened[teamOf(player)]; }
+function stagedPoints() {
+  return S.staging.reduce(function (s, m) { return s + seqPoints(m.cardObjs); }, 0);
+}
+
+function drawFromStock(player) {
+  if (!S.stock.length) return null;
+  var id = S.stock.pop();
+  S.hands[player].push(id);
+  if (player === 0) { sortHand(0); S.justDrawn = id; }
+  return id;
+}
+
+/* Pode pegar o lixo? Retorna {ok, candidates, combo, msg} */
+function lixoEligibility(player) {
+  if (!S.lixo.length) return { ok: false, msg: "O lixo está vazio." };
+  var topId = S.lixo[S.lixo.length - 1];
+  var pool = handCards(player).concat(S.lixo.map(function (id) { return S.byId[id]; }));
+  var candidates = generateCandidates(handCards(player).concat([S.byId[topId]]), { includeId: topId })
+    .filter(function (cd) { return cd.wild === 0 || isSpecialLowSeq(cd); })
+    .filter(function (cd) {
+      var after = S.hands[player].length + S.lixo.length - cd.cards.length;
+      return leaveOk(player, after, cd.cards.length);
+    });
+  if (!candidates.length)
+    return { ok: false, topId: topId, msg: "Lixo fechado: para pegar, precisa formar sequência nova com o " + cardName(S.byId[topId]) + " do topo e cartas da mão, sem curinga (só A-2-3 e 2-3-4 aceitam). Não pode encaixar em jogo já baixado." };
+  if (needsOpening(player)) {
+    var combo = findOpeningCombo(pool, {
+      mustTopId: topId, lixoIds: S.lixo.slice(),
+      existingCanastra: teamHasCanastra(teamOf(player)),
+      greedy: player !== 0 && S.difficulty === "facil"
+    });
+    if (!combo)
+      return { ok: false, topId: topId, candidates: candidates, msg: "Abertura de 75 valendo: o lixo + sua mão não formam sequências novas somando 75 pontos, então não pode pegar o lixo ainda." };
+    return { ok: true, topId: topId, candidates: candidates, combo: combo };
+  }
+  return { ok: true, topId: topId, candidates: candidates };
+}
+
+/* Executa a pegada: baixa a sequência do topo separadamente e recolhe o resto. */
+function executePegada(player, seqCards, v) {
+  var team = teamOf(player);
+  if (player === 0) {
+    S.pegadaSnapshot = JSON.stringify({
+      hands: S.hands, lixo: S.lixo, melds: S.melds, staging: S.staging,
+      opened: S.opened, lixoTakenIds: S.lixoTakenIds
+    });
+  }
+  var seqIds = seqCards.map(function (c) { return c.id; });
+  S.hands[player] = S.hands[player].filter(function (id) { return seqIds.indexOf(id) < 0; });
+  var taken = S.lixo.slice();
+  S.lixo = [];
+  taken.forEach(function (id) {
+    if (seqIds.indexOf(id) < 0) S.hands[player].push(id);
+  });
+  S.lixoTakenIds = taken.slice();
+  var meld = makeMeld(seqCards, v);
+  S.interest[player][v.suit] = (S.interest[player][v.suit] || 0) + 2; // memória: pegou lixo desse naipe
+  if (needsOpening(player)) {
+    S.staging.push(meld);
+  } else {
+    S.melds[team].push(meld);
+    S.opened[team] = true;
+    S.highlightSeq = S.melds[team].length - 1;
+  }
+  if (player === 0) sortHand(0);
+  S.phase = "play";
+  sndMeld();
+  return meld;
+}
+function undoPegada() {
+  if (!S.pegadaSnapshot) return;
+  var snap = JSON.parse(S.pegadaSnapshot);
+  S.hands = snap.hands; S.lixo = snap.lixo; S.melds = snap.melds;
+  S.staging = snap.staging; S.opened = snap.opened; S.lixoTakenIds = snap.lixoTakenIds;
+  // cardObjs precisam ser religados aos objetos das cartas
+  [0, 1].forEach(function (t) {
+    S.melds[t].forEach(function (m) { m.cardObjs = m.cards.map(function (id) { return S.byId[id]; }); });
+  });
+  S.staging.forEach(function (m) { m.cardObjs = m.cards.map(function (id) { return S.byId[id]; }); });
+  S.pegadaSnapshot = null;
+  S.phase = "buy"; S.pegadaMode = false; S.selected = {};
+  setMessage("Pegada desfeita. Compre do monte ou tente o lixo de outro jeito.");
+  render();
+}
+
+/* Baixar sequência nova (ou montar a abertura, se a regra dos 75 estiver valendo). */
+function doMeld(player, cards) {
+  var team = teamOf(player);
+  var v = validateSequence(cards);
+  if (!v.ok) return v;
+  var usesLixo = cards.some(function (c) { return S.lixoTakenIds.indexOf(c.id) >= 0; });
+  if (usesLixo && v.wild > 0 && !isSpecialLowSeq(v))
+    return { ok: false, msg: "Sequência com carta do lixo é sem curinga (só A-2-3 e 2-3-4 aceitam)." };
+  var after = S.hands[player].length - cards.length;
+  if (!leaveOk(player, after, cards.length))
+    return { ok: false, msg: "Para bater precisa ter canastra. Guarde cartas para descartar e seguir jogando." };
+  var ids = cards.map(function (c) { return c.id; });
+  S.hands[player] = S.hands[player].filter(function (id) { return ids.indexOf(id) < 0; });
+  var meld = makeMeld(cards, v);
+  if (needsOpening(player)) {
+    S.staging.push(meld);
+  } else {
+    S.melds[team].push(meld);
+    S.opened[team] = true;
+    if (team === 0) S.highlightSeq = S.melds[0].length - 1;
+  }
+  sndMeld();
+  return { ok: true, meld: meld };
+}
+function commitStaging(player) {
+  var team = teamOf(player);
+  if (stagedPoints() < ABERTURA_PTS)
+    return { ok: false, msg: "Abertura precisa de " + ABERTURA_PTS + " pontos — você tem " + stagedPoints() + " montados." };
+  S.staging.forEach(function (m) { S.melds[team].push(m); });
+  S.staging = [];
+  S.opened[team] = true;
+  S.pegadaSnapshot = null;
+  sndMeld();
+  return { ok: true };
+}
+function cancelStaging(player) {
+  player = player || 0;
+  S.staging.forEach(function (m) {
+    m.cards.forEach(function (id) { S.hands[player].push(id); });
+  });
+  S.staging = [];
+  if (player === 0) sortHand(0);
+}
+function doExtend(player, meld, cards) {
+  var chk = canExtendMeld(meld, cards, S.lixoTakenIds);
+  if (!chk.ok) return chk;
+  var resultingLen = meld.cards.length + cards.length;
+  var after = S.hands[player].length - cards.length;
+  if (!leaveOk(player, after, resultingLen))
+    return { ok: false, msg: "Para bater precisa ter canastra. Guarde cartas para descartar e seguir jogando." };
+  var ids = cards.map(function (c) { return c.id; });
+  S.hands[player] = S.hands[player].filter(function (id) { return ids.indexOf(id) < 0; });
+  refreshMeld(meld, cards);
+  sndMeld();
+  return { ok: true };
+}
+function checkDirectBatida(player) {
+  if (S.hands[player].length === 0 && teamHasCanastra(teamOf(player)) && !S.staging.length) {
+    endRound(player);
+    return true;
+  }
+  return false;
+}
+function doDiscard(player, cardId) {
+  if (S.staging.length)
+    return { ok: false, msg: "Complete a abertura de 75 (ou desfaça) antes de descartar." };
+  if (S.hands[player].length === 1 && !teamHasCanastra(teamOf(player)))
+    return { ok: false, msg: "Para bater precisa ter pelo menos uma canastra (sequência de 7+)." };
+  S.hands[player] = S.hands[player].filter(function (id) { return id !== cardId; });
+  S.lixo.push(cardId);
+  S.justDiscarded = true;
+  sndCard();
+  if (S.hands[player].length === 0) { endRound(player); return { ok: true, batida: true }; }
+  nextTurn();
+  return { ok: true };
+}
+function nextTurn() {
+  S.selected = {}; S.hinted = {}; S.pegadaMode = false;
+  S.lixoTakenIds = []; S.pegadaSnapshot = null; S.justDrawn = -1; S.highlightSeq = -1;
+  S.turn = (S.turn + 1) % 4;
+  S.phase = "buy";
+  S.turnStartedAt = Date.now();
+  if (S.turn === 0) {
+    var elig = lixoEligibility(0);
+    setMessage(elig.ok
+      ? "Sua vez! Dá para pegar o lixo — ou compre do monte."
+      : "Sua vez! Compre do monte" + (S.lixo.length ? " (o lixo está fechado para você agora)." : "."));
+  } else {
+    setMessage("Vez de " + PLAYER_NAMES[S.turn] + "…");
+  }
+  render();
+  maybeRunAI();
+}
+
+/* ---------- Fim de rodada / partida ---------- */
+function endRound(baterPlayer) {
+  S.roundOver = true;
+  S.phase = "over";
+  var breakdown = [0, 1].map(function (team) {
+    var mesa = 0, bonus = 0;
+    S.melds[team].forEach(function (m) {
+      mesa += seqPoints(m.cardObjs);
+      var can = canastraInfo(m);
+      if (can) bonus += can.bonus;
+    });
+    var mao = 0;
+    [team, team + 2].forEach(function (p) {
+      mao += handCards(p).reduce(function (s, c) { return s + cardPoints(c); }, 0);
+    });
+    var batida = (baterPlayer != null && teamOf(baterPlayer) === team) ? 100 : 0;
+    return { mesa: mesa, bonus: bonus, batida: batida, mao: mao, total: mesa + bonus + batida - mao };
+  });
+  S.totals[0] += breakdown[0].total;
+  S.totals[1] += breakdown[1].total;
+  S.lastBreakdown = breakdown;
+  S.lastBater = baterPlayer;
+  var matchOver = (S.totals[0] >= META || S.totals[1] >= META) && S.totals[0] !== S.totals[1];
+  S.matchOver = matchOver;
+  if (baterPlayer === 0 || baterPlayer === 2) sndWin();
+  render();
+  showRoundOverlay(breakdown, baterPlayer, matchOver);
+}
+
+/* ---------- IA ----------
+   Estratégia (o curinga é ouro):
+   - Curinga só arriado para fechar canastra, abrir com 75,
+     ou no fim da rodada para não ficar com ele na mão.
+     Sequência pequena com curinga NÃO é baixada à toa.
+   - Sequências limpas têm prioridade; jogo pequeno e barato
+     é segurado no começo para não entregar informação.
+   - Lixo só é pego quando compensa (cartas, pontos, curingas).
+   - Descarte seguro: nunca entrega curinga/Ás à toa nem carta
+     que encaixa/combina com os jogos e interesses adversários,
+     principalmente do próximo a jogar.
+   - Pensa na dupla: completa a canastra que o parceiro começou
+     e baixa tudo quando o parceiro está perto de bater. */
+function oppTeamOf(player) { return 1 - teamOf(player); }
+function isEndgame(player) {
+  var opp = oppTeamOf(player);
+  var oppMinHand = Math.min(S.hands[opp].length, S.hands[opp + 2].length);
+  var oppCanBater = teamHasCanastra(opp) && oppMinHand <= 2;
+  return S.stock.length <= 10 || oppCanBater;
+}
+function partnerOf(player) { return (player + 2) % 4; }
+function handPotential(cards) {
+  var v = 0;
+  for (var i = 0; i < cards.length; i++) for (var j = i + 1; j < cards.length; j++) {
+    var a = cards[i], b = cards[j];
+    if (a.joker || b.joker || a.suit !== b.suit) continue;
+    var d = Math.abs(a.rank - b.rank);
+    if (d === 1) v += 9; else if (d === 2) v += 4;
+    if ((a.rank === 1 && b.rank >= 12) || (b.rank === 1 && a.rank >= 12)) v += 7;
+  }
+  return v;
+}
+function aiKeepValue(player, card) {
+  var hand = handCards(player);
+  var v = cardPoints(card) * 0.6;
+  if (card.joker) v += 150;
+  if (card.rank === 2) v += 85;
+  if (card.rank === 1) v += 16;
+  hand.forEach(function (o) {
+    if (o.id === card.id || o.joker || card.joker) return;
+    if (o.suit === card.suit) {
+      var d = Math.abs(o.rank - card.rank);
+      if (d === 1) v += 17;
+      else if (d === 2) v += 9;
+      if (card.rank === 1 && o.rank >= 12) v += 13;
+      if (o.rank === 1 && card.rank >= 12) v += 13;
+    }
+  });
+  S.melds[teamOf(player)].forEach(function (m) {
+    if (canExtendMeld(m, [card], S.lixoTakenIds).ok) v += 30;
+  });
+  return v;
+}
+/* Perigo de descartar: alimenta o próximo adversário? */
+function discardDanger(player, card) {
+  var danger = 0;
+  var next = (player + 1) % 4;
+  if (isWildCard(card)) danger += 220;
+  if (card.rank === 1) danger += 42;
+  danger += cardPoints(card) * 1.1;
+  var opp = oppTeamOf(player);
+  S.melds[opp].forEach(function (m) {
+    if (canExtendMeld(m, [card], []).ok) danger += 90; // encaixa no jogo deles
+    if (!card.joker && card.suit === m.suit) {
+      var pos = card.rank === 1 ? 14 : card.rank;
+      if (pos >= m.start - 2 && pos <= m.end + 2) danger += 26; // combina com o jogo deles
+    }
+  });
+  if (!card.joker) {
+    danger += (S.interest[next][card.suit] || 0) * 13; // próximo já pegou lixo desse naipe
+    var other = (player + 3) % 4;
+    danger += (S.interest[other][card.suit] || 0) * 6;
+  }
+  return danger;
+}
+function aiChooseDiscard(player) {
+  var hand = handCards(player);
+  var diff = S.difficulty;
+  var pool = hand.slice();
+  // NUNCA descartar curinga se houver qualquer outra carta.
+  var nonWild = pool.filter(function (c) { return !isWildCard(c); });
+  if (nonWild.length) pool = nonWild;
+  var scored = pool.map(function (c) {
+    var keep = aiKeepValue(player, c);
+    var danger = diff === "facil" ? discardDanger(player, c) * 0.35
+      : diff === "normal" ? discardDanger(player, c) * 0.8
+      : discardDanger(player, c);
+    var noise = diff === "facil" ? Math.random() * 26 : diff === "normal" ? Math.random() * 7 : Math.random() * 2;
+    return { card: c, score: keep + danger + noise };
+  });
+  scored.sort(function (a, b) { return a.score - b.score; });
+  return scored[0].card;
+}
+/* Vale arriar esta sequência nova agora? */
+function aiShouldMeld(player, cd, handLen) {
+  var diff = S.difficulty;
+  var team = teamOf(player);
+  var end = isEndgame(player);
+  var partnerNearOut = S.hands[partnerOf(player)].length <= 3;
+  if (cd.cards.length >= 7) return true; // canastra: sempre
+  if (cd.wild > 0) {
+    if (end && cd.cards.length >= 5) return true; // não ficar com o curinga na mão
+    if (S.hands[partnerOf(player)].length <= 2 && teamHasCanastra(team) && cd.cards.length >= 5) return true;
+    if (diff === "facil") return cd.cards.length >= 6 || (cd.cards.length >= 5 && Math.random() < 0.35);
+    if (diff === "normal") return cd.cards.length >= 6 && S.stock.length <= 30;
+    return false; // difícil: curinga guardado para a canastra
+  }
+  // sequência limpa
+  if (diff === "facil") return true;
+  if (end || partnerNearOut || handLen >= 10) return true;
+  if (cd.cards.length >= 4 || cd.points >= 30) return true;
+  if (diff === "normal") return S.stock.length <= 38 || S.melds[team].length > 0;
+  // difícil segura jogo pequeno e barato no começo (não entrega informação)
+  return S.stock.length <= 30 && cd.points >= 20;
+}
+/* Vale encaixar esta carta num jogo já baixado? */
+function aiShouldExtend(player, meld, card) {
+  var diff = S.difficulty;
+  var resulting = meld.cards.length + 1;
+  if (resulting >= 7) return true; // fecha canastra (limpa se sem curinga)
+  var usesWild = card.joker || (card.rank === 2 && !(card.suit === meld.suit && meld.start <= 2 && meld.end >= 2));
+  // na prática: 2 fora da posição natural dele é curinga
+  var chk = canExtendMeld(meld, [card], S.lixoTakenIds);
+  if (chk.ok && chk.v.wild > meld.wild) usesWild = true; else if (chk.ok) usesWild = false;
+  if (usesWild) {
+    if (isEndgame(player) && resulting >= 6) return true;
+    if (S.stock.length <= 6) return true;
+    if (diff === "facil") return resulting >= 6 && Math.random() < 0.5;
+    return false; // não queimar curinga em jogo que ainda não vira canastra
+  }
+  return true; // carta natural rumo à canastra limpa: encaixa
+}
+function aiMeldPhase(player) {
+  var team = teamOf(player);
+  var diff = S.difficulty;
+  var actions = [];
+  if (needsOpening(player)) {
+    var combo = findOpeningCombo(handCards(player), {
+      lixoIds: S.lixoTakenIds, existingCanastra: teamHasCanastra(team),
+      greedy: diff === "facil"
+    });
+    if (combo) {
+      combo.seqs.forEach(function (cd) {
+        var r = doMeld(player, cd.cards);
+        if (r.ok) actions.push(describeSeq(cd.cards, cd));
+      });
+      if (S.staging.length) {
+        var pts = stagedPoints();
+        var c = commitStaging(player);
+        if (c.ok) actions.push("abriu com " + pts + " pontos");
+      }
+    }
+    return actions;
+  }
+  var guard = 0;
+  while (guard++ < 24) {
+    if (S.hands[player].length <= 1) break;
+    var hand = handCards(player);
+    var best = null;
+    // extensões de jogos já baixados (completar canastra é prioridade máxima)
+    S.melds[team].forEach(function (m) {
+      hand.forEach(function (c) {
+        if (S.lixoTakenIds.indexOf(c.id) >= 0) return;
+        var chk = canExtendMeld(m, [c], S.lixoTakenIds);
+        if (!chk.ok) return;
+        if (!aiShouldExtend(player, m, c)) return;
+        var completes = m.cards.length === 6;
+        var keepsClean = chk.v.wild === 0;
+        var score = cardPoints(c) + (completes ? (keepsClean ? 260 : 190) : 0)
+          + m.cards.length * 9 + (keepsClean ? 14 : 0);
+        if (!best || score > best.score) best = { kind: "extend", meld: m, cards: [c], score: score };
+      });
+    });
+    // sequências novas
+    var cands = generateCandidates(hand, { lixoIds: S.lixoTakenIds });
+    var potentialBefore = handPotential(hand);
+    cands.forEach(function (cd) {
+      var after = hand.length - cd.cards.length;
+      if (!leaveOk(player, after, cd.cards.length)) return;
+      if (!aiShouldMeld(player, cd, hand.length)) return;
+      var rest = hand.filter(function (c) { return cd.cards.indexOf(c) < 0; });
+      var broken = Math.max(0, potentialBefore - handPotential(rest) - cd.cards.length * 6);
+      var score = cd.points + cd.cards.length * 9
+        + (cd.cards.length >= 7 ? (cd.wild ? 170 : 250) : 0)
+        - (cd.wild ? (diff === "dificil" ? 95 : diff === "normal" ? 70 : 40) : 0)
+        - broken * 0.7;
+      if (!best || score > best.score) best = { kind: "meld", cards: cd.cards, cand: cd, score: score };
+    });
+    if (!best) break;
+    var r = best.kind === "meld" ? doMeld(player, best.cards) : doExtend(player, best.meld, best.cards);
+    if (!r.ok) break;
+    actions.push(best.kind === "meld" ? "baixou " + describeSeq(best.cards, best.cand) : "encaixou " + cardName(best.cards[0]));
+    if (checkDirectBatida(player)) return actions;
+  }
+  return actions;
+}
+function describeSeq(cards, v) {
+  var ordered = cards.slice().sort(function (a, b) { return (v.assign[a.id] || 0) - (v.assign[b.id] || 0); });
+  return ordered.map(cardName).join(" ");
+}
+function aiWantsLixo(player, elig) {
+  var diff = S.difficulty;
+  if (needsOpening(player)) return true; // só chega aqui se o combo de 75 existe
+  var pileCards = S.lixo.map(function (id) { return S.byId[id]; });
+  var pilePts = pileCards.reduce(function (s, c) { return s + cardPoints(c); }, 0);
+  var wildsInPile = pileCards.filter(isWildCard).length;
+  var best = elig.candidates[0];
+  // valor real da pegada: cartas e pontos que entram + sequência limpa
+  var value = pilePts + S.lixo.length * 7 + wildsInPile * 26
+    + (best.wild === 0 ? 16 : -34) + best.cards.length * 5;
+  // mão já inchada sem canastra: pegar mais carta vira peso
+  if (S.hands[player].length >= 13 && !teamHasCanastra(teamOf(player))) value -= 30;
+  if (isEndgame(player) && !teamHasCanastra(teamOf(player))) value -= 18;
+  if (diff === "facil") return value >= 46 && Math.random() < 0.85;
+  if (diff === "normal") return value >= 52;
+  return value >= 58 || (S.lixo.length >= 4 && best.wild === 0);
+}
+async function aiTurn(player, token) {
+  var think = S.difficulty === "facil" ? 650 : 850;
+  await sleep(think);
+  if (token !== gameToken || S.roundOver) return;
+  var name = PLAYER_NAMES[player];
+  var elig = lixoEligibility(player);
+  var tookLixo = false;
+  if (elig.ok && aiWantsLixo(player, elig)) {
+    var cand = elig.combo ? elig.combo.seqs.filter(function (cd) {
+      return cd.cards.some(function (c) { return c.id === elig.topId; });
+    })[0] : elig.candidates[0];
+    var pileCount = S.lixo.length;
+    executePegada(player, cand.cards, cand);
+    tookLixo = true;
+    setMessage(name + " pegou o lixo (" + pileCount + " cartas) e baixou " + describeSeq(cand.cards, cand) + ".");
+    render();
+    await sleep(950);
+    if (token !== gameToken || S.roundOver) return;
+    if (elig.combo) {
+      // completa a abertura de 75 com o restante do combo
+      elig.combo.seqs.forEach(function (cd) {
+        if (cd === cand) return;
+        var stillHave = cd.cards.every(function (c) { return S.hands[player].indexOf(c.id) >= 0; });
+        if (stillHave) doMeld(player, cd.cards);
+      });
+      if (S.staging.length) {
+        var pts = stagedPoints();
+        if (commitStaging(player).ok)
+          setMessage(name + " pegou o lixo e abriu com " + pts + " pontos!");
+        render();
+        await sleep(800);
+        if (token !== gameToken || S.roundOver) return;
+      }
+    }
+  } else if (S.stock.length) {
+    drawFromStock(player);
+    S.phase = "play";
+    setMessage(name + " comprou do monte.");
+    render();
+    await sleep(620);
+    if (token !== gameToken || S.roundOver) return;
+  } else {
+    setMessage("O monte acabou — fim da rodada.");
+    render();
+    await sleep(900);
+    if (token !== gameToken) return;
+    endRound(null);
+    return;
+  }
+  var actions = aiMeldPhase(player);
+  if (S.roundOver) return;
+  if (actions.length) {
+    setMessage(name + " " + actions.slice(0, 3).join(", ") + (actions.length > 3 ? "…" : "") + ".");
+    render();
+    await sleep(1050);
+    if (token !== gameToken || S.roundOver) return;
+  }
+  if (S.staging.length) {
+    if (!commitStaging(player).ok) cancelStaging(player);
+    render();
+  }
+  if (S.hands[player].length === 0) { checkDirectBatida(player); return; }
+  var discard = aiChooseDiscard(player);
+  setMessage(name + " descartou " + cardName(discard) + ".");
+  render();
+  await sleep(560);
+  if (token !== gameToken || S.roundOver) return;
+  doDiscard(player, discard.id);
+}
+function maybeRunAI() {
+  if (!S || S.roundOver || S.phase === "menu" || S.phase === "over") return;
+  if (S.turn === 0 || S.aiRunning) return;
+  var token = gameToken;
+  var st = S;
+  st.aiRunning = true;
+  (async function () {
+    try {
+      while (token === gameToken && !st.roundOver && st.turn !== 0) {
+        await aiTurn(st.turn, token);
+      }
+    } finally {
+      if (token === gameToken) st.aiRunning = false;
+    }
+  })();
+}
+
+/* ---------- Desenho: avatares e cartas ---------- */
+function avatarSVG(kind) {
+  if (kind === "marina") return '<svg viewBox="0 0 120 120" aria-hidden="true">' +
+    '<path d="M28 118 L34 74 Q60 62 86 74 L92 118 Z" fill="#fdf3e3"/>' +
+    '<circle cx="44" cy="92" r="4" fill="#e2543e"/><circle cx="72" cy="100" r="4" fill="#e2543e"/><circle cx="58" cy="84" r="3.4" fill="#7ab648"/>' +
+    '<path d="M38 78 L82 116 L76 120 L34 84 Z" fill="#d81f2a"/>' +
+    '<path d="M30 30 Q26 84 40 96 L48 70 L46 34 Z" fill="#3a2417"/>' +
+    '<path d="M90 30 Q96 88 80 100 L72 70 L74 34 Z" fill="#3a2417"/>' +
+    '<ellipse cx="60" cy="46" rx="27" ry="30" fill="#f6c79b"/>' +
+    '<path d="M32 42 Q34 12 60 12 Q86 12 88 42 Q74 26 60 27 Q44 26 32 42Z" fill="#3a2417"/>' +
+    '<path d="M42 48 Q47 52 52 48" stroke="#4a2c17" stroke-width="2.6" fill="none" stroke-linecap="round"/>' +
+    '<path d="M68 48 Q73 52 78 48" stroke="#4a2c17" stroke-width="2.6" fill="none" stroke-linecap="round"/>' +
+    '<path d="M40 40 Q47 37 53 40" stroke="#4a2c17" stroke-width="2.4" fill="none" stroke-linecap="round"/>' +
+    '<path d="M67 40 Q73 37 80 40" stroke="#4a2c17" stroke-width="2.4" fill="none" stroke-linecap="round"/>' +
+    '<ellipse cx="60" cy="57" rx="4" ry="5" fill="#eda873"/>' +
+    '<path d="M50 67 Q60 74 70 67" stroke="#b03a48" stroke-width="3.4" fill="none" stroke-linecap="round"/>' +
+    '<circle cx="33" cy="56" r="3" fill="#f5c542"/><circle cx="87" cy="56" r="3" fill="#f5c542"/></svg>';
+  if (kind === "carlos") return '<svg viewBox="0 0 120 120" aria-hidden="true">' +
+    '<path d="M24 118 L32 80 Q60 68 88 80 L96 118 Z" fill="#4a6b8a"/>' +
+    '<path d="M48 78 L60 118 L72 78 Q60 72 48 78Z" fill="#f4f4f4"/>' +
+    '<ellipse cx="60" cy="48" rx="27" ry="31" fill="#e8b088"/>' +
+    '<path d="M36 62 Q38 88 60 90 Q82 88 84 62 Q78 78 60 78 Q42 78 36 62Z" fill="#2b1c11"/>' +
+    '<path d="M31 44 Q28 10 58 9 Q92 8 89 44 Q84 26 66 25 Q44 24 38 34 Q33 40 31 44Z" fill="#241610"/>' +
+    '<rect x="36" y="44" width="20" height="15" rx="5" fill="rgba(200,225,245,.35)" stroke="#d9d9d9" stroke-width="2.4"/>' +
+    '<rect x="64" y="44" width="20" height="15" rx="5" fill="rgba(200,225,245,.35)" stroke="#d9d9d9" stroke-width="2.4"/>' +
+    '<path d="M56 50 L64 50" stroke="#d9d9d9" stroke-width="2.4"/>' +
+    '<circle cx="46" cy="52" r="2.6" fill="#2b1c11"/><circle cx="74" cy="52" r="2.6" fill="#2b1c11"/>' +
+    '<path d="M52 71 Q60 75 68 71" stroke="#8a4b3a" stroke-width="3" fill="none" stroke-linecap="round"/></svg>';
+  return '<svg viewBox="0 0 120 120" aria-hidden="true">' +
+    '<path d="M26 118 L34 82 Q60 72 86 82 L94 118 Z" fill="#f2f2f2"/>' +
+    '<path d="M30 92 L90 92 M28 102 L92 102 M27 112 L93 112" stroke="#2b2b33" stroke-width="5"/>' +
+    '<path d="M44 82 L50 118 L58 118 L54 84 Z M76 82 L70 118 L62 118 L66 84 Z" fill="#2b2b33"/>' +
+    '<path d="M32 78 Q26 18 60 16 Q94 18 88 78 L76 78 Q80 44 60 42 Q40 44 44 78 Z" fill="#1f1f26"/>' +
+    '<ellipse cx="60" cy="50" rx="25" ry="28" fill="#f8d3ae"/>' +
+    '<path d="M35 44 Q38 20 60 20 Q82 20 85 44 Q72 30 60 31 Q46 30 35 44Z" fill="#1f1f26"/>' +
+    '<circle cx="49" cy="50" r="3.4" fill="#2b1c11"/><circle cx="71" cy="50" r="3.4" fill="#2b1c11"/>' +
+    '<path d="M42 41 Q49 38 55 41 M65 41 Q71 38 78 41" stroke="#2b1c11" stroke-width="2.4" fill="none" stroke-linecap="round"/>' +
+    '<ellipse cx="60" cy="68" rx="6" ry="7.5" fill="#8c3b34"/>' +
+    '<ellipse cx="60" cy="71" rx="3.6" ry="3.4" fill="#c96a5e"/></svg>';
+}
+function cardHTML(c, cls, extra) {
+  extra = extra || "";
+  if (c.joker)
+    return '<div class="card joker ' + cls + '" ' + extra + '><span class="wild-star">★</span>' +
+      '<div class="joker-face"><span class="crown">♛</span><span class="jname">CORINGA</span></div></div>';
+  var red = (c.suit === 1 || c.suit === 2) ? " red" : "";
+  var star = c.rank === 2 ? '<span class="wild-star">★</span>' : "";
+  return '<div class="card' + red + " " + cls + '" ' + extra + '>' + star +
+    '<span class="corner"><span class="r">' + rankLabel(c.rank) + '</span><span class="s">' + SUITS[c.suit] + "</span></span>" +
+    '<span class="pip">' + SUITS[c.suit] + "</span></div>";
+}
+function backHTML(small) {
+  return '<div class="back' + (small ? " small" : "") + '"><span class="crown">♛</span>' +
+    '<span class="dots" style="top:12px">• • •</span><span class="dots" style="bottom:10px">• • •</span></div>';
+}
+function seqHTML(meld, opts) {
+  opts = opts || {};
+  var ordered = meld.cardObjs.slice().sort(function (a, b) { return meld.assign[a.id] - meld.assign[b.id]; });
+  var can = canastraInfo(meld);
+  var html = '<div class="seq' + (opts.staged ? " staged" : "") + (opts.clickable ? " clickable" : "") +
+    (opts.justMelded ? " just-melded" : "") + '"' + (opts.dataIdx != null ? ' data-seq="' + opts.dataIdx + '"' : "") + ">";
+  ordered.forEach(function (c) {
+    var pos = meld.assign[c.id];
+    var wildHere = c.joker || (c.rank === 2 && !(c.suit === meld.suit && pos === 2));
+    html += cardHTML(c, "mini" + (wildHere ? " is-wild-in-seq" : ""));
+  });
+  html += '<span class="seq-pts">' + seqPoints(meld.cardObjs) + " pts</span>";
+  if (can) html += '<span class="ribbon ' + can.tipo + '">' + can.tipo.toUpperCase() + " +" + can.bonus + "</span>";
+  html += "</div>";
+  return html;
+}
+
+/* ---------- Renderização ---------- */
+var eligCache = { key: "", value: null };
+function cachedEligibility() {
+  var key = [S.turn, S.hands[0].join("."), S.lixo.join("."), S.opened[0], S.totals.join(".")].join("|");
+  if (eligCache.key !== key) eligCache = { key: key, value: lixoEligibility(0) };
+  return eligCache.value;
+}
+function selectedCards() {
+  return Object.keys(S.selected).filter(function (id) { return S.selected[id]; })
+    .map(function (id) { return S.byId[id]; });
+}
+function fmt(n) { return n.toLocaleString("pt-BR"); }
+
+function render() {
+  if (!S) return;
+  // placar
+  document.getElementById("score-us").textContent = fmt(S.totals[0]);
+  document.getElementById("score-them").textContent = fmt(S.totals[1]);
+  document.getElementById("mesa-us").textContent = "na mesa: " + fmt(meldPoints(0));
+  document.getElementById("mesa-them").textContent = "na mesa: " + fmt(meldPoints(1));
+  document.getElementById("score-round").textContent = "Rodada " + S.round + " · " +
+    ({ facil: "Fácil", normal: "Normal", dificil: "Difícil" })[S.difficulty];
+  document.getElementById("req-badge").className = reqActive() ? "on" : "";
+  document.getElementById("req-badge").id = "req-badge";
+
+  // avatares / vez
+  document.getElementById("partner-zone").className = S.turn === 2 && !S.roundOver ? "playing" : "";
+  document.getElementById("side-1").className = "side-player left" + (S.turn === 1 && !S.roundOver ? " playing" : "");
+  document.getElementById("side-3").className = "side-player right" + (S.turn === 3 && !S.roundOver ? " playing" : "");
+  var meTag = document.getElementById("me-tag");
+  meTag.className = "me" + (S.turn === 0 && !S.roundOver ? " playing" : "");
+  meTag.textContent = S.turn === 0 && !S.roundOver ? "● Sua vez" : "Você";
+  [1, 2, 3].forEach(function (p) {
+    var badge = document.getElementById("count-" + p);
+    if (badge) badge.textContent = S.hands[p].length;
+  });
+  // versos das mãos adversárias/parceira
+  var pb = "";
+  for (var i = 0; i < Math.min(S.hands[2].length, 8); i++) pb += backHTML(true);
+  document.getElementById("partner-backs").innerHTML = pb;
+  [1, 3].forEach(function (p) {
+    var html = "";
+    for (var j = 0; j < Math.min(S.hands[p].length, 7); j++) html += backHTML(true);
+    document.getElementById("backs-" + p).innerHTML = html;
+  });
+
+  // jogos baixados
+  renderMelds(1, "meld-them-row", "meld-them-label", "Jogos deles");
+  renderMelds(0, "meld-us-row", "meld-us-label", "Nossos jogos");
+
+  // monte e lixo
+  var humanBuy = S.turn === 0 && S.phase === "buy" && !S.roundOver;
+  var stockBtn = document.getElementById("stock-pile");
+  stockBtn.innerHTML = (S.stock.length ? backHTML(false) : '<div class="back" style="opacity:.25"><span class="crown">♛</span></div>') +
+    '<span class="pile-count">' + S.stock.length + "</span>";
+  stockBtn.className = "pile" + (humanBuy && S.stock.length && !S.pegadaMode ? " glow" : "");
+  stockBtn.disabled = !(humanBuy && S.stock.length);
+
+  var lixoBtn = document.getElementById("lixo-pile");
+  var elig = humanBuy && S.lixo.length ? cachedEligibility() : null;
+  if (S.lixo.length) {
+    var top = S.byId[S.lixo[S.lixo.length - 1]];
+    lixoBtn.innerHTML =
+      (S.lixo.length > 1 ? '<div class="lixo-stack">' + backHTML(false) + "</div>" : "") +
+      cardHTML(top, "pile-card" + (S.justDiscarded ? " just-discarded" : "")) +
+      '<span class="pile-count">' + S.lixo.length + "</span>";
+  } else {
+    lixoBtn.innerHTML = '<div class="card pile-card" style="background:rgba(255,240,214,.14);border:2px dashed rgba(255,240,214,.5);box-shadow:none"></div>';
+  }
+  lixoBtn.className = "pile" + (humanBuy && elig && elig.ok && !S.pegadaMode ? " glow" : "");
+  lixoBtn.disabled = !humanBuy;
+
+  renderHand();
+  renderButtons(elig);
+
+  // mensagem (com retorno da seleção, quando houver)
+  var msgEl = document.getElementById("message");
+  var feedback = selectionFeedback();
+  msgEl.textContent = feedback ? feedback.text : S.message;
+  msgEl.className = (feedback ? feedback.warn : S.messageWarn) ? "warn" : "";
+  msgEl.id = "message";
+
+  fitMeldAreas();
+
+  if (S.justDiscarded || S.justDrawn >= 0 || S.highlightSeq >= 0) {
+    setTimeout(function () {
+      S.justDiscarded = false; S.justDrawn = -1; S.highlightSeq = -1;
+    }, 650);
+  }
+}
+/* Nenhum jogo arriado escondido: se não couber, as cartas da área
+   encolhem (d1..d4) e a mesa cede espaço até tudo ficar visível. */
+function fitMeldAreas() {
+  var totalSeqs = S.melds[0].length + S.melds[1].length + S.staging.length;
+  var totalCards = S.melds[0].concat(S.melds[1], S.staging)
+    .reduce(function (s, m) { return s + m.cards.length; }, 0);
+  var table = document.getElementById("table");
+  var many = totalSeqs >= 6 || totalCards >= 30;
+  if (table.classList.contains("many-melds") !== many) table.classList.toggle("many-melds", many);
+  ["meld-them", "meld-us"].forEach(function (id) {
+    var area = document.getElementById(id);
+    var row = area.querySelector(".meld-row");
+    area.classList.remove("d1", "d2", "d3", "d4");
+    if (row) { row.style.transform = ""; row.style.width = ""; }
+    for (var level = 1; level <= 4; level++) {
+      if (area.scrollHeight <= area.clientHeight + 2 && area.scrollWidth <= area.clientWidth + 2) break;
+      area.classList.add("d" + level);
+    }
+    /* Caso extremo (muitos jogos longos): escala a área inteira para
+       baixo, sem limite fixo, até TODOS os jogos ficarem visíveis. */
+    if (row && (area.scrollHeight > area.clientHeight + 2 || area.scrollWidth > area.clientWidth + 2)) {
+      var padTop = 14, padSide = 16;
+      var availH = Math.max(30, area.clientHeight - padTop - 4);
+      var availW = Math.max(60, area.clientWidth - padSide);
+      var scale = Math.min(availH / Math.max(1, row.scrollHeight), availW / Math.max(1, row.scrollWidth), 1);
+      row.style.width = (100 / scale) + "%";
+      /* com a largura maior as sequências reorganizam; remede e reajusta */
+      var scale2 = Math.min(availH / Math.max(1, row.scrollHeight), 1);
+      if (scale2 < scale) { scale = scale2; row.style.width = (100 / scale) + "%"; }
+      row.style.transformOrigin = "top left";
+      row.style.transform = "scale(" + scale.toFixed(3) + ")";
+    }
+  });
+}
+function renderMelds(team, rowId, labelId, baseLabel) {
+  var row = document.getElementById(rowId);
+  var label = document.getElementById(labelId);
+  var extra = "";
+  if (reqActive() && !S.opened[team]) extra = ' · <span class="need">precisa abrir com 75</span>';
+  else if (S.opened[team]) extra = ' · <span class="opened">aberta ✓</span>';
+  var cans = S.melds[team].filter(function (m) { return m.cards.length >= 7; }).length;
+  label.innerHTML = baseLabel + " · " + fmt(meldPoints(team)) + " pts" +
+    (cans ? " · " + cans + (cans > 1 ? " canastras" : " canastra") : "") + extra;
+  var html = "";
+  S.melds[team].forEach(function (m, idx) {
+    html += seqHTML(m, {
+      clickable: team === 0 && S.turn === 0 && S.phase === "play",
+      dataIdx: team === 0 ? idx : null,
+      justMelded: team === 0 && idx === S.highlightSeq
+    });
+  });
+  if (team === 0) {
+    S.staging.forEach(function (m, idx) {
+      html += seqHTML(m, { staged: true, clickable: S.turn === 0 && S.phase === "play", dataIdx: 100 + idx });
+    });
+  }
+  row.innerHTML = html || '<div class="meld-empty">Nenhum jogo baixado ainda.</div>';
+  row.querySelectorAll(".seq.clickable").forEach(function (el) {
+    el.addEventListener("click", function () { onSeqClick(parseInt(el.getAttribute("data-seq"), 10)); });
+  });
+}
+function renderHand() {
+  var handEl = document.getElementById("hand");
+  var ids = S.hands[0];
+  var rows = ids.length > 13 ? [ids.slice(0, Math.ceil(ids.length / 2)), ids.slice(Math.ceil(ids.length / 2))] : [ids];
+  var avail = Math.min(window.innerWidth, 600) - 16;
+  handEl.innerHTML = rows.map(function (rowIds) {
+    var cardW = Math.min(76, Math.max(54, window.innerWidth * 0.155));
+    var strip = rowIds.length > 1 ? Math.min(cardW, Math.max(21, (avail - cardW) / (rowIds.length - 1))) : cardW;
+    var overlap = Math.max(0, cardW - strip);
+    return '<div class="hand-row">' + rowIds.map(function (id, i) {
+      var c = S.byId[id];
+      var cls = "hand-card" + (S.selected[id] ? " selected" : "") + (S.hinted[id] ? " hinted" : "") +
+        (id === S.justDrawn ? " just-drawn" : "");
+      var style = i > 0 ? ' style="margin-left:-' + overlap.toFixed(1) + 'px"' : "";
+      var inner = cardHTML(c, cls, style);
+      // transforma em botão acessível mantendo o visual
+      return inner.replace('<div class="card', '<button type="button" data-card="' + id + '" aria-label="Carta ' + cardName(c) + '" class="card')
+                  .replace(/<\/div>$/, "</button>");
+    }).join("") + "</div>";
+  }).join("");
+  handEl.querySelectorAll("[data-card]").forEach(function (el) {
+    el.addEventListener("click", function () { onCardClick(parseInt(el.getAttribute("data-card"), 10)); });
+  });
+}
+function selectionFeedback() {
+  if (S.turn !== 0 || S.roundOver) return null;
+  var sel = selectedCards();
+  if (S.pegadaMode) {
+    var top = S.byId[S.lixo[S.lixo.length - 1]];
+    if (!sel.length) return { text: "Pegando o lixo: escolha cartas da mão para formar sequência nova com o " + cardName(top) + " (sem curinga, exceto A-2-3 / 2-3-4).", warn: false };
+    var v = validateLixoSequence(sel.concat([top]));
+    if (v.ok) return { text: "Sequência do lixo válida: " + describeSeq(sel.concat([top]), v) + " (" + seqPoints(sel.concat([top])) + " pts). Confirme para pegar as " + S.lixo.length + " cartas do lixo.", warn: false };
+    return { text: v.msg, warn: true };
+  }
+  if (S.phase === "play" && sel.length >= 3) {
+    var v2 = validateSequence(sel);
+    if (v2.ok) return { text: "Sequência válida: " + describeSeq(sel, v2) + " — " + seqPoints(sel) + " pontos" + (v2.wild ? " (com curinga)" : " (limpa)") + ".", warn: false };
+    return { text: v2.msg, warn: true };
+  }
+  if (S.phase === "play" && S.staging.length)
+    return { text: "Montando a abertura: " + stagedPoints() + " de " + ABERTURA_PTS + " pontos. Baixe mais sequências para arriar.", warn: stagedPoints() < ABERTURA_PTS };
+  return null;
+}
+function renderButtons(elig) {
+  var box = document.getElementById("buttons");
+  var html = "";
+  var human = S.turn === 0 && !S.roundOver && S.phase !== "menu" && S.phase !== "over";
+  if (!human) { box.innerHTML = ""; return; }
+  var sel = selectedCards();
+  if (S.phase === "buy" && !S.pegadaMode) {
+    if (!S.stock.length && !(elig && elig.ok))
+      html += '<button class="act-btn red" data-act="end-round">Monte acabou — encerrar rodada</button>';
+    html += '<button class="act-btn ghost" data-act="hint">💡 Dica</button>';
+  } else if (S.pegadaMode) {
+    var top = S.byId[S.lixo[S.lixo.length - 1]];
+    var v = sel.length ? validateLixoSequence(sel.concat([top])) : { ok: false };
+    html += '<button class="act-btn green" data-act="confirm-pegada"' + (v.ok ? "" : " disabled") + ">Pegar lixo e baixar</button>";
+    html += '<button class="act-btn" data-act="pegada-suggest">Sugestão</button>';
+    html += '<button class="act-btn ghost" data-act="cancel-pegada">Cancelar</button>';
+  } else if (S.phase === "play") {
+    var vSel = sel.length >= 3 ? validateSequence(sel) : { ok: false };
+    if (S.staging.length) {
+      html += '<button class="act-btn green" data-act="commit-opening"' + (stagedPoints() >= ABERTURA_PTS ? "" : " disabled") +
+        ">Arriar abertura (" + stagedPoints() + "/" + ABERTURA_PTS + ")</button>";
+      html += '<button class="act-btn" data-act="auto-opening">Montar abertura</button>';
+    } else if (needsOpening(0)) {
+      html += '<button class="act-btn" data-act="auto-opening">Montar abertura de 75</button>';
+    }
+    html += '<button class="act-btn" data-act="meld"' + (vSel.ok ? "" : " disabled") + ">" +
+      (S.staging.length || needsOpening(0) ? "Adicionar à abertura" : "Baixar sequência") +
+      (vSel.ok ? " (" + seqPoints(sel) + " pts)" : "") + "</button>";
+    var canExt = sel.length > 0 && S.melds[0].concat(S.staging).some(function (m) {
+      return canExtendMeld(m, sel, S.lixoTakenIds).ok;
+    });
+    html += '<button class="act-btn" data-act="extend"' + (canExt ? "" : " disabled") + ">Encaixar</button>";
+    html += '<button class="act-btn green" data-act="discard"' + (sel.length === 1 && !S.staging.length ? "" : " disabled") + ">Descartar</button>";
+    if (S.pegadaSnapshot && S.staging.length)
+      html += '<button class="act-btn ghost" data-act="undo-pegada">Desfazer pegada</button>';
+    else if (S.staging.length)
+      html += '<button class="act-btn ghost" data-act="cancel-staging">Desfazer montagem</button>';
+    html += '<button class="act-btn ghost" data-act="hint">💡 Dica</button>';
+    if (sel.length) html += '<button class="act-btn ghost" data-act="clear">Limpar</button>';
+  }
+  box.innerHTML = html;
+  box.querySelectorAll("[data-act]").forEach(function (el) {
+    el.addEventListener("click", function () { onAction(el.getAttribute("data-act")); });
+  });
+}
+
+/* ---------- Interações do jogador ---------- */
+function onCardClick(id) {
+  if (S.turn !== 0 || S.roundOver) return;
+  if (S.phase === "buy" && !S.pegadaMode) {
+    setMessage("Primeiro compre do monte ou pegue o lixo.", true);
+    render();
+    return;
+  }
+  if (S.phase !== "play" && !S.pegadaMode) return;
+  S.selected[id] = !S.selected[id];
+  S.hinted = {};
+  beep(S.selected[id] ? 700 : 460, 0.05, "triangle");
+  render();
+}
+function onSeqClick(idx) {
+  if (S.turn !== 0 || S.phase !== "play") return;
+  var sel = selectedCards();
+  if (!sel.length) {
+    setMessage("Selecione cartas da mão e toque num jogo seu para encaixar.", true);
+    render();
+    return;
+  }
+  var meld = idx >= 100 ? S.staging[idx - 100] : S.melds[0][idx];
+  if (!meld) return;
+  var r = doExtend(0, meld, sel);
+  if (!r.ok) { setMessage(r.msg, true); sndBad(); render(); return; }
+  S.selected = {};
+  setMessage("Encaixou! A sequência agora tem " + meld.cards.length + " cartas (" + seqPoints(meld.cardObjs) + " pts)" +
+    (meld.cards.length >= 7 ? " — CANASTRA " + canastraInfo(meld).tipo.toUpperCase() + "!" : "."));
+  if (!checkDirectBatida(0)) render();
+}
+function suggestPegadaSelection(elig) {
+  var cand = elig.combo
+    ? elig.combo.seqs.filter(function (cd) { return cd.cards.some(function (c) { return c.id === elig.topId; }); })[0]
+    : elig.candidates[0];
+  S.selected = {};
+  cand.cards.forEach(function (c) { if (c.id !== elig.topId) S.selected[c.id] = true; });
+}
+function onAction(act) {
+  var sel = selectedCards();
+  if (act === "clear") { S.selected = {}; S.hinted = {}; render(); return; }
+  if (act === "cancel-pegada") {
+    S.pegadaMode = false; S.selected = {};
+    setMessage("Sua vez! Compre do monte ou pegue o lixo.");
+    render(); return;
+  }
+  if (act === "pegada-suggest") {
+    var elig = cachedEligibility();
+    if (elig.ok) suggestPegadaSelection(elig);
+    render(); return;
+  }
+  if (act === "confirm-pegada") {
+    var top = S.byId[S.lixo[S.lixo.length - 1]];
+    var seqCards = sel.concat([top]);
+    var v = validateLixoSequence(seqCards);
+    if (!v.ok) { setMessage(v.msg, true); sndBad(); render(); return; }
+    var after = S.hands[0].length + S.lixo.length - seqCards.length;
+    if (!leaveOk(0, after, seqCards.length)) {
+      setMessage("Para bater precisa ter canastra — essa pegada te deixaria sem carta para descartar.", true);
+      sndBad(); render(); return;
+    }
+    var pileCount = S.lixo.length;
+    S.pegadaMode = false; S.selected = {};
+    executePegada(0, seqCards, v);
+    setMessage(needsOpening(0) || S.staging.length
+      ? "Pegou o lixo (" + pileCount + " cartas)! Agora complete a abertura de 75 para arriar."
+      : "Pegou o lixo (" + pileCount + " cartas) e baixou " + describeSeq(seqCards, v) + ". Baixe mais jogos ou descarte.");
+    if (!checkDirectBatida(0)) render();
+    return;
+  }
+  if (act === "meld") {
+    var r = doMeld(0, sel);
+    if (!r.ok) { setMessage(r.msg, true); sndBad(); render(); return; }
+    S.selected = {};
+    setMessage(S.staging.length
+      ? "Adicionou à abertura: " + stagedPoints() + " de " + ABERTURA_PTS + " pontos."
+      : "Baixou " + describeSeq(sel, validateSequence(sel)) + " (" + seqPoints(sel) + " pts).");
+    if (!checkDirectBatida(0)) render();
+    return;
+  }
+  if (act === "extend") {
+    var targets = S.melds[0].concat(S.staging).filter(function (m) {
+      return canExtendMeld(m, sel, S.lixoTakenIds).ok;
+    });
+    targets.sort(function (a, b) { return b.cards.length - a.cards.length; });
+    if (!targets.length) {
+      var chk = S.melds[0].length ? canExtendMeld(S.melds[0][0], sel, S.lixoTakenIds) : { msg: "Você ainda não tem jogo baixado para encaixar." };
+      setMessage(chk.msg || "Não encaixa em nenhum jogo seu.", true);
+      sndBad(); render(); return;
+    }
+    var r2 = doExtend(0, targets[0], sel);
+    if (!r2.ok) { setMessage(r2.msg, true); sndBad(); render(); return; }
+    S.selected = {};
+    setMessage("Encaixou! Sequência com " + targets[0].cards.length + " cartas" +
+      (targets[0].cards.length >= 7 ? " — CANASTRA " + canastraInfo(targets[0]).tipo.toUpperCase() + "!" : "."));
+    if (!checkDirectBatida(0)) render();
+    return;
+  }
+  if (act === "discard") {
+    if (sel.length !== 1) return;
+    var r3 = doDiscard(0, sel[0].id);
+    if (!r3.ok) { setMessage(r3.msg, true); sndBad(); render(); }
+    return;
+  }
+  if (act === "commit-opening") {
+    var pts = stagedPoints();
+    var r4 = commitStaging(0);
+    if (!r4.ok) { setMessage(r4.msg, true); sndBad(); render(); return; }
+    setMessage("Abertura arriada com " + pts + " pontos! Sua dupla está liberada. Descarte para passar a vez.");
+    if (!checkDirectBatida(0)) render();
+    return;
+  }
+  if (act === "auto-opening") {
+    var target = ABERTURA_PTS - stagedPoints();
+    var combo = findOpeningCombo(handCards(0), {
+      target: target, lixoIds: S.lixoTakenIds, existingCanastra: teamHasCanastra(0)
+    });
+    if (!combo) {
+      setMessage("Sua mão ainda não forma " + target + " pontos em sequências novas. Compre mais cartas nas próximas voltas.", true);
+      sndBad(); render(); return;
+    }
+    combo.seqs.forEach(function (cd) { doMeld(0, cd.cards); });
+    S.selected = {};
+    setMessage("Abertura montada com " + stagedPoints() + " pontos — toque em “Arriar abertura”.");
+    render(); return;
+  }
+  if (act === "cancel-staging") {
+    cancelStaging();
+    setMessage("Montagem desfeita. As cartas voltaram para a sua mão.");
+    render(); return;
+  }
+  if (act === "undo-pegada") { undoPegada(); return; }
+  if (act === "end-round") { endRound(null); return; }
+  if (act === "hint") { giveHint(); return; }
+}
+function giveHint() {
+  S.hinted = {};
+  if (S.phase === "buy" && !S.pegadaMode) {
+    var elig = cachedEligibility();
+    if (elig.ok) {
+      S.pegadaMode = true;
+      suggestPegadaSelection(elig);
+      setMessage("Dica: pegue o lixo! A sequência sugerida já está selecionada — confirme em “Pegar lixo e baixar”.");
+    } else {
+      setMessage("Dica: o lixo está fechado para você agora. Compre do monte.");
+    }
+    render(); return;
+  }
+  if (S.phase === "play") {
+    if (needsOpening(0) || S.staging.length) {
+      var combo = findOpeningCombo(handCards(0), {
+        target: ABERTURA_PTS - stagedPoints(), lixoIds: S.lixoTakenIds,
+        existingCanastra: teamHasCanastra(0)
+      });
+      if (combo) {
+        combo.seqs[0].cards.forEach(function (c) { S.selected[c.id] = true; S.hinted[c.id] = true; });
+        setMessage("Dica: comece a abertura baixando " + describeSeq(combo.seqs[0].cards, combo.seqs[0]) + " — ou toque em “Montar abertura”.");
+        render(); return;
+      }
+      setMessage("Dica: ainda não dá para abrir com 75. Descarte a carta mais solta da mão.", true);
+      var d0 = aiChooseDiscard(0);
+      S.selected = {}; S.selected[d0.id] = true; S.hinted[d0.id] = true;
+      render(); return;
+    }
+    var cands = generateCandidates(handCards(0), { lixoIds: S.lixoTakenIds })
+      .filter(function (cd) { return leaveOk(0, S.hands[0].length - cd.cards.length, cd.cards.length); });
+    if (cands.length) {
+      S.selected = {};
+      cands[0].cards.forEach(function (c) { S.selected[c.id] = true; S.hinted[c.id] = true; });
+      setMessage("Dica: baixe " + describeSeq(cands[0].cards, cands[0]) + " (" + cands[0].points + " pts).");
+      render(); return;
+    }
+    var ext = null;
+    S.melds[0].forEach(function (m) {
+      handCards(0).forEach(function (c) {
+        if (!ext && canExtendMeld(m, [c], S.lixoTakenIds).ok) ext = c;
+      });
+    });
+    if (ext) {
+      S.selected = {}; S.selected[ext.id] = true; S.hinted[ext.id] = true;
+      setMessage("Dica: encaixe o " + cardName(ext) + " no seu jogo baixado.");
+      render(); return;
+    }
+    var d = aiChooseDiscard(0);
+    S.selected = {}; S.selected[d.id] = true; S.hinted[d.id] = true;
+    setMessage("Dica: sem jogo para baixar — descarte o " + cardName(d) + ".");
+    render(); return;
+  }
+  render();
+}
+
+/* ---------- Telas de resultado e menu ---------- */
+function showRoundOverlay(breakdown, baterPlayer, matchOver) {
+  var title = document.getElementById("round-title");
+  var banner = document.getElementById("round-banner");
+  var btn = document.getElementById("next-round-btn");
+  if (matchOver) {
+    var weWon = S.totals[0] > S.totals[1];
+    title.textContent = "Fim da partida";
+    banner.textContent = weWon ? "🏆 Vocês venceram a partida!" : "Carlos e Júlia venceram a partida.";
+    banner.style.color = weWon ? "#1faa59" : "#d81f2a";
+    btn.textContent = "Jogar outra partida";
+  } else {
+    title.textContent = "Fim da rodada " + S.round;
+    banner.style.color = "#1faa59";
+    banner.textContent = baterPlayer == null
+      ? "O monte acabou."
+      : (baterPlayer === 0 ? "Você bateu! 🎉" : PLAYER_NAMES[baterPlayer] + " bateu!");
+    btn.textContent = "Próxima rodada";
+  }
+  function row(label, a, b, cls) {
+    return '<tr class="' + (cls || "") + '"><td>' + label + "</td><td>" + fmt(a) + "</td><td>" + fmt(b) + "</td></tr>";
+  }
+  document.getElementById("round-table").innerHTML =
+    '<table class="score-table"><tr><th></th><th>Você + Marina</th><th>Carlos + Júlia</th></tr>' +
+    row("Cartas baixadas", breakdown[0].mesa, breakdown[1].mesa) +
+    row("Bônus de canastras", breakdown[0].bonus, breakdown[1].bonus) +
+    row("Batida", breakdown[0].batida, breakdown[1].batida) +
+    row("Cartas na mão", -breakdown[0].mao, -breakdown[1].mao) +
+    row("Rodada", breakdown[0].total, breakdown[1].total, "total") +
+    row("Total acumulado", S.totals[0], S.totals[1], "total") +
+    "</table>" +
+    (reqActive() && !matchOver ? '<p style="text-align:center;font-weight:700;color:#8a4b16">Uma dupla passou de 1.000: agora vale a abertura de 75 para as duas duplas!</p>' : "");
+  var token = gameToken;
+  setTimeout(function () {
+    if (token === gameToken) document.getElementById("round-overlay").classList.add("open");
+  }, 900);
+}
+
+var chosenDifficulty = "normal";
+var gameStarted = false;
+var deferredInstallPrompt = null;
+window.addEventListener("beforeinstallprompt", function (e) {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  var note = document.getElementById("install-note");
+  if (note) note.textContent = "Toque em “Instalar no celular” para deixar o jogo na tela inicial.";
+});
+function setupInstallAndLinks() {
+  document.querySelectorAll("[data-link]").forEach(function (a) {
+    var key = a.getAttribute("data-link");
+    if (CONFIG.links[key]) a.href = CONFIG.links[key];
+  });
+  var btn = document.getElementById("install-btn");
+  var note = document.getElementById("install-note");
+  var standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
+  if (standalone) {
+    btn.style.display = "none";
+    note.textContent = "Jogo instalado — bom jogo! 🃏";
+    return;
+  }
+  btn.addEventListener("click", function () {
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt["prompt"](); // prompt de instalação do navegador (não é diálogo)
+      deferredInstallPrompt.userChoice.then(function () { deferredInstallPrompt = null; });
+      return;
+    }
+    var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    note.textContent = ios
+      ? "No iPhone: toque em Compartilhar (quadrado com seta) e depois em “Adicionar à Tela de Início”."
+      : "No Android/Chrome: toque no menu ⋮ do navegador e em “Instalar app” ou “Adicionar à tela inicial”.";
+    beep(600, 0.06, "triangle");
+  });
+  /* Service worker: dentro do Space o escopo é limitado; ao publicar
+     com link público (Vercel/Netlify), o mesmo arquivo na raiz do site
+     deixa o jogo instalável e offline de verdade. */
+  if ("serviceWorker" in navigator) {
+    try { navigator.serviceWorker.register("data:application/javascript;base64,LyogVHJhbmNhIEZlY2hhZGEg4oCUIHNlcnZpY2Ugd29ya2VyIChvZmZsaW5lKS4KICAgQW8gcHVibGljYXIgZm9yYSBkbyBTcGFjZSAoVmVyY2VsL05ldGxpZnkpLCBjb2xvcXVlIGVzdGUgYXJxdWl2byBuYSBSQUlaCiAgIGRvIHNpdGUgY29tbyAvc3cuanMgcGFyYSBvIFBXQSBmaWNhciBpbnN0YWzDoXZlbCBkZSB2ZXJkYWRlLiAqLwp2YXIgQ0FDSEUgPSAidHJhbmNhLWZlY2hhZGEtdjIiOwp2YXIgRklMRVMgPSBbIi4vIiwgIi4vaW5kZXguaHRtbCIsICIuL2Fzc2V0cy9tYW5pZmVzdC5qc29uIiwgIi4vYXNzZXRzL2ljb24tMTkyLnBuZyIsICIuL2Fzc2V0cy9pY29uLTUxMi5wbmciXTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJpbnN0YWxsIiwgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbChjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoYykgeyByZXR1cm4gYy5hZGRBbGwoRklMRVMpLmNhdGNoKGZ1bmN0aW9uICgpIHt9KTsgfSkpOwogIHNlbGYuc2tpcFdhaXRpbmcoKTsKfSk7CnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiYWN0aXZhdGUiLCBmdW5jdGlvbiAoZSkgewogIGUud2FpdFVudGlsKGNhY2hlcy5rZXlzKCkudGhlbihmdW5jdGlvbiAoa2V5cykgewogICAgcmV0dXJuIFByb21pc2UuYWxsKGtleXMuZmlsdGVyKGZ1bmN0aW9uIChrKSB7IHJldHVybiBrICE9PSBDQUNIRTsgfSkubWFwKGZ1bmN0aW9uIChrKSB7IHJldHVybiBjYWNoZXMuZGVsZXRlKGspOyB9KSk7CiAgfSkpOwogIHNlbGYuY2xpZW50cy5jbGFpbSgpOwp9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJmZXRjaCIsIGZ1bmN0aW9uIChlKSB7CiAgaWYgKGUucmVxdWVzdC5tZXRob2QgIT09ICJHRVQiKSByZXR1cm47CiAgZS5yZXNwb25kV2l0aCgKICAgIGZldGNoKGUucmVxdWVzdCkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgIHZhciBjb3B5ID0gcmVzLmNsb25lKCk7CiAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KGUucmVxdWVzdCwgY29weSk7IH0pOwogICAgICByZXR1cm4gcmVzOwogICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgeyByZXR1cm4gY2FjaGVzLm1hdGNoKGUucmVxdWVzdCk7IH0pCiAgKTsKfSk7Cg==").catch(function () {}); } catch (e) { /* sem SW aqui */ }
+  }
+}
+function init() {
+  setupInstallAndLinks();
+  document.getElementById("avatar-2").innerHTML = avatarSVG("marina") +
+    '<span class="count-badge" id="count-2">11</span><span class="turn-pie" id="pie-2"></span><span class="name-tag">Marina (parceira)</span>';
+  document.getElementById("avatar-1").innerHTML = avatarSVG("carlos") +
+    '<span class="count-badge" id="count-1">11</span><span class="turn-pie" id="pie-1"></span><span class="name-tag">Carlos</span>';
+  document.getElementById("avatar-3").innerHTML = avatarSVG("julia") +
+    '<span class="count-badge" id="count-3">11</span><span class="turn-pie" id="pie-3"></span><span class="name-tag">Júlia</span>';
+
+  newMatch("normal");
+  S.phase = "menu";
+  setMessage("Bem-vindo à Tranca Fechada!");
+  render();
+
+  document.querySelectorAll(".diff-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll(".diff-btn").forEach(function (b) { b.classList.remove("sel"); });
+      btn.classList.add("sel");
+      chosenDifficulty = btn.getAttribute("data-diff");
+      beep(600, 0.06, "triangle");
+    });
+  });
+  document.getElementById("play-btn").addEventListener("click", function () {
+    document.getElementById("menu-overlay").classList.remove("open");
+    gameStarted = true;
+    newMatch(chosenDifficulty);
+  });
+  document.getElementById("resume-btn").addEventListener("click", function () {
+    document.getElementById("menu-overlay").classList.remove("open");
+    S.difficulty = chosenDifficulty;
+    if (S.phase === "menu") { S.phase = "buy"; render(); maybeRunAI(); } else render();
+  });
+  document.getElementById("menu-btn").addEventListener("click", function () {
+    document.getElementById("play-btn").textContent = gameStarted ? "▶ Novo jogo" : "▶ Jogar agora";
+    document.getElementById("resume-btn").style.display = gameStarted ? "block" : "none";
+    document.getElementById("menu-overlay").classList.add("open");
+  });
+  document.getElementById("rules-btn").addEventListener("click", function () {
+    document.getElementById("rules-overlay").classList.add("open");
+  });
+  document.getElementById("rules-close").addEventListener("click", function () {
+    document.getElementById("rules-overlay").classList.remove("open");
+  });
+  document.getElementById("next-round-btn").addEventListener("click", function () {
+    document.getElementById("round-overlay").classList.remove("open");
+    if (S.matchOver) {
+      newMatch(S.difficulty);
+    } else {
+      S.round++;
+      S.starter = (S.starter + 1) % 4;
+      startRound();
+    }
+  });
+  document.getElementById("stock-pile").addEventListener("click", function () {
+    if (S.turn !== 0 || S.phase !== "buy" || S.pegadaMode) return;
+    if (!S.stock.length) return;
+    var id = drawFromStock(0);
+    S.phase = "play";
+    setMessage(needsOpening(0)
+      ? "Comprou " + cardName(S.byId[id]) + ". Abertura de 75 valendo: monte sequências somando 75 para arriar."
+      : "Comprou " + cardName(S.byId[id]) + ". Baixe jogos se tiver e descarte 1 carta.");
+    sndCard();
+    render();
+  });
+  document.getElementById("lixo-pile").addEventListener("click", function () {
+    if (S.turn !== 0 || S.phase !== "buy" || S.pegadaMode) return;
+    if (!S.lixo.length) { setMessage("O lixo está vazio — compre do monte.", true); render(); return; }
+    var elig = cachedEligibility();
+    if (!elig.ok) { setMessage(elig.msg, true); sndBad(); render(); return; }
+    S.pegadaMode = true;
+    suggestPegadaSelection(elig);
+    setMessage("Para pegar o lixo, baixe uma sequência nova com o " + cardName(S.byId[elig.topId]) + " do topo. Sugestão selecionada — confirme ou monte a sua.");
+    render();
+  });
+  document.getElementById("sort-btn").addEventListener("click", function () {
+    sortHand(0);
+    render();
+  });
+  document.getElementById("sound-btn").addEventListener("click", function () {
+    soundOn = !soundOn;
+    this.textContent = soundOn ? "🔊" : "🔇";
+    if (soundOn) sndCard();
+  });
+  window.addEventListener("resize", render);
+
+  // relógio da vez (fatia verde junto ao avatar, como na referência)
+  setInterval(function () {
+    if (!S || S.roundOver || S.phase === "menu") return;
+    var elapsed = (Date.now() - S.turnStartedAt) / 1000;
+    var deg = Math.min(360, (elapsed / 45) * 360);
+    [1, 2, 3].forEach(function (p) {
+      var pie = document.getElementById("pie-" + p);
+      if (pie) pie.style.background = "conic-gradient(#37d67a " + deg + "deg, #23402e " + deg + "deg)";
+    });
+  }, 300);
+}
+
+/* ---------- Testes das regras (console) ---------- */
+function runRuleTests() {
+  var idc = 1000;
+  function C(rank, suit) { return { id: idc++, rank: rank, suit: suit, joker: false }; }
+  function J() { return { id: idc++, rank: 0, suit: -1, joker: true }; }
+  var results = [];
+  function t(name, cond) { results.push({ name: name, pass: !!cond }); }
+  // trinca proibida
+  t("trinca 7♠7♥7♦ bloqueada", !validateSequence([C(7, 0), C(7, 1), C(7, 2)]).ok);
+  // naipes misturados
+  t("sequência com naipes misturados bloqueada", !validateSequence([C(8, 0), C(9, 1), C(10, 0)]).ok);
+  // sequência válida
+  t("8♠9♠10♠ válida e limpa", validateSequence([C(8, 0), C(9, 0), C(10, 0)]).wild === 0);
+  // Ás baixo e alto
+  t("A♠2♠3♠ válida (2 natural)", validateSequence([C(1, 0), C(2, 0), C(3, 0)]).wild === 0);
+  t("Q♥K♥A♥ válida", validateSequence([C(12, 1), C(13, 1), C(1, 1)]).ok);
+  // curinga único
+  t("J♥2♥K♥A♥ com 2 de curinga válida", validateSequence([C(11, 1), C(2, 1), C(13, 1), C(1, 1)]).wild === 1);
+  t("dois curingas bloqueados", !validateSequence([C(8, 0), J(), J()]).ok);
+  // lixo: sem curinga
+  t("lixo: 8♠9♠10♠ sem curinga ok", validateLixoSequence([C(8, 0), C(9, 0), C(10, 0)]).ok);
+  t("lixo: 8♠ coringa 10♠ bloqueado", !validateLixoSequence([C(8, 0), J(), C(10, 0)]).ok);
+  t("lixo: 7♠2♥9♠ (2 curinga) bloqueado", !validateLixoSequence([C(7, 0), C(2, 1), C(9, 0)]).ok);
+  // exceção A-2-3 / 2-3-4 com curinga
+  t("lixo: A♥ coringa 3♥ (exceção A-2-3) ok", validateLixoSequence([C(1, 1), J(), C(3, 1)]).ok);
+  t("lixo: 2♣3♣ coringa (exceção 2-3-4) ok", validateLixoSequence([C(2, 3), C(3, 3), J()]).ok);
+  t("lixo: coringa 3♦4♦ (exceção 2-3-4) ok", validateLixoSequence([J(), C(3, 2), C(4, 2)]).ok);
+  t("lixo: A♥2♠3♥ (2 de outro naipe, exceção) ok", validateLixoSequence([C(1, 1), C(2, 0), C(3, 1)]).ok);
+  t("lixo: 3♠ coringa 5♠ bloqueado (não é exceção)", !validateLixoSequence([C(3, 0), J(), C(5, 0)]).ok);
+  // lixo não encaixa em jogo baixado
+  var meldCards = [C(8, 0), C(9, 0), C(10, 0)];
+  var meld = makeMeld(meldCards, validateSequence(meldCards));
+  var lixoCard = C(11, 0);
+  t("carta do lixo não encaixa em jogo baixado", !canExtendMeld(meld, [lixoCard], [lixoCard.id]).ok);
+  t("carta da mão encaixa em jogo baixado", canExtendMeld(meld, [C(11, 0)], []).ok);
+  // abertura de 75
+  t("sem 1.000 não exige abertura", !openingRequired([900, 400]));
+  t("com 1.000 de uma dupla exige abertura", openingRequired([1000, 400]));
+  t("com 1.000 da outra dupla também exige", openingRequired([300, 1250]));
+  var pool75 = [C(11, 0), C(12, 0), C(13, 0), C(1, 0), C(9, 1), C(10, 1), C(11, 1), C(3, 2), C(4, 3), C(6, 2), C(7, 3), C(5, 1)];
+  var combo = findOpeningCombo(pool75, {});
+  t("combo de abertura >= 75 encontrado", combo && combo.points >= 75);
+  var poolWeak = [C(3, 0), C(4, 0), C(5, 0), C(7, 1), C(9, 2), C(11, 3), C(6, 1), C(8, 2), C(10, 3), C(4, 1), C(6, 3)];
+  t("mão fraca não abre com 75", !findOpeningCombo(poolWeak, {}));
+  // canastra
+  var canCards = [C(1, 3), C(2, 3), C(3, 3), C(4, 3), C(5, 3), C(6, 3), C(7, 3)];
+  var canMeld = makeMeld(canCards, validateSequence(canCards));
+  t("canastra limpa A-7 vale 200", canastraInfo(canMeld).bonus === 200 && canastraInfo(canMeld).tipo === "limpa");
+  var sujaCards = [C(8, 1), C(9, 1), C(10, 1), C(11, 1), J(), C(13, 1), C(1, 1)];
+  var sujaMeld = makeMeld(sujaCards, validateSequence(sujaCards));
+  t("canastra suja vale 100", canastraInfo(sujaMeld).bonus === 100);
+  // IA: curinga não é arriado à toa
+  if (S) {
+    var saveDiff = S.difficulty, saveStock = S.stock, saveMelds = S.melds, saveHands = S.hands;
+    S.melds = [[], []]; S.stock = new Array(50).fill(0);
+    S.hands = [[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]];
+    S.difficulty = "dificil";
+    t("IA difícil não arria curinga em sequência de 3", !aiShouldMeld(1, { cards: [C(8, 0), C(9, 0), J()], wild: 1, points: 35 }, 11));
+    t("IA difícil não arria curinga em sequência de 5", !aiShouldMeld(1, { cards: [C(7, 0), C(8, 0), C(9, 0), C(10, 0), J()], wild: 1, points: 55 }, 11));
+    t("IA usa curinga para fechar canastra", aiShouldMeld(1, { cards: [C(7, 0), C(8, 0), C(9, 0), C(10, 0), C(11, 0), J(), C(13, 0)], wild: 1, points: 85 }, 11));
+    t("IA baixa sequência limpa de 4", aiShouldMeld(1, { cards: [C(8, 0), C(9, 0), C(10, 0), C(11, 0)], wild: 0, points: 40 }, 11));
+    S.difficulty = "normal";
+    t("IA normal não arria curinga em sequência de 3", !aiShouldMeld(1, { cards: [C(8, 0), C(9, 0), J()], wild: 1, points: 35 }, 11));
+    S.difficulty = saveDiff; S.stock = saveStock; S.melds = saveMelds; S.hands = saveHands;
+  }
+  var failed = results.filter(function (r) { return !r.pass; });
+  if (window.console) {
+    console.log("[Tranca Fechada] testes de regras: " + (results.length - failed.length) + "/" + results.length + " passaram");
+    failed.forEach(function (r) { console.warn("FALHOU:", r.name); });
+  }
+  return results;
+}
+
+window.TrancaFechada = {
+  validateSequence: validateSequence,
+  validateLixoSequence: validateLixoSequence,
+  canExtendMeld: canExtendMeld,
+  openingRequired: openingRequired,
+  findOpeningCombo: findOpeningCombo,
+  runRuleTests: runRuleTests,
+  getState: function () { return S; }
+};
+document.addEventListener("DOMContentLoaded", function () {
+  init();
+  runRuleTests();
+});
+</script>
+<button id="btn-compartilhar" style="position:fixed;top:10px;right:10px;z-index:99999;background:#1f7a3d;color:#fff;border:none;border-radius:999px;padding:9px 16px;font:600 14px system-ui,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.35);cursor:pointer">Compartilhar</button>
+<script>
+document.getElementById('btn-compartilhar').addEventListener('click',async function(){
+  var data={title:'Tranca Fechada',text:'Joga Tranca Fechada comigo! Cartas em duplas, direto no celular:',url:location.href};
+  try{ if(navigator.share){await navigator.share(data);} else {await navigator.clipboard.writeText(data.url); this.textContent='Link copiado!'; var b=this; setTimeout(function(){b.textContent='Compartilhar'},2000);} }catch(e){}
+});
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
+</script>
+</body>
+</html>
