@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Não Confia! — jogo de pegadinhas</title>
+<meta name="description" content="Não Confia! é um jogo de plataforma cheio de pegadinhas: o chão some, o espinho aparece e a porta foge. Chegue na porta… se conseguir. Grátis no celular.">
+<meta name="theme-color" content="#1b1035">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Não Confia!">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:#1b1035;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overscroll-behavior:none}
+  body{min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
+  header{width:100%;max-width:960px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  h1{font-size:clamp(22px,5vw,34px);margin:2px 0;letter-spacing:.5px}
+  h1 .bang{color:#ffd23f}
+  .pill{background:#2c1b57;border:2px solid #4b2f8f;border-radius:999px;padding:5px 12px;font-weight:700;font-size:15px}
+  .spacer{flex:1}
+  button{font:inherit;font-weight:800;border:0;border-radius:14px;cursor:pointer;color:#1b1035;background:#ffd23f;padding:9px 14px;box-shadow:0 4px 0 #b98f12}
+  button:active{transform:translateY(3px);box-shadow:0 1px 0 #b98f12}
+  button.ghost{background:#2c1b57;color:#fff;box-shadow:0 4px 0 #170d33;border:2px solid #4b2f8f}
+  #wrap{width:100%;max-width:960px;margin-top:8px}
+  canvas{width:100%;height:auto;display:block;border-radius:18px;border:3px solid #4b2f8f;background:#87ceeb;touch-action:none}
+  #msg{min-height:28px;text-align:center;font-size:clamp(16px,4vw,21px);font-weight:800;margin:8px 0 2px;color:#ffd23f}
+  #controls{width:100%;max-width:960px;display:flex;justify-content:space-between;align-items:center;margin-top:6px;gap:12px}
+  .pad{display:flex;gap:12px}
+  .ctl{width:84px;height:84px;border-radius:24px;font-size:36px;background:#2c1b57;color:#fff;border:3px solid #6d4fc2;box-shadow:0 6px 0 #170d33;touch-action:none;user-select:none;-webkit-user-select:none}
+  .ctl.on{background:#ffd23f;color:#1b1035}
+  #btnJump{width:104px;height:104px;border-radius:50%;font-size:42px;background:#ff5d5d;color:#fff;border-color:#ffb3b3;box-shadow:0 6px 0 #8f1d1d}
+  #levels{width:100%;max-width:960px;display:none;flex-wrap:wrap;gap:8px;margin-top:10px}
+  #levels button{min-width:52px;padding:10px 0}
+  #levels button.locked{background:#3a2a66;color:#9b8cc9;box-shadow:none}
+  #levels button.now{outline:3px solid #fff}
+  footer{opacity:.75;font-size:13px;margin-top:12px;text-align:center}
+  @media (min-width:900px){ .ctl{width:72px;height:72px} #btnJump{width:88px;height:88px} }
+</style>
+</head>
+<body>
+<header>
+  <h1>😈 NÃO CONFIA<span class="bang">!</span></h1>
+  <span class="pill" id="pillLevel">Fase 1/12</span>
+  <span class="pill" id="pillDeaths">💀 0</span>
+  <span class="spacer"></span>
+  <button class="ghost" id="btnLevels" type="button">Fases</button>
+  <button class="ghost" id="btnSound" type="button">🔊</button>
+  <button id="btnInstall" type="button" hidden>📲 Baixar App</button>
+</header>
+
+<div id="wrap"><canvas id="game" width="960" height="540" aria-label="Jogo Não Confia"></canvas></div>
+<div id="msg">Chegue na porta. Confia… 😏</div>
+
+<div id="controls">
+  <div class="pad">
+    <button class="ctl" id="btnLeft" type="button" aria-label="Andar para a esquerda">◀</button>
+    <button class="ctl" id="btnRight" type="button" aria-label="Andar para a direita">▶</button>
+  </div>
+  <button class="ctl" id="btnJump" type="button" aria-label="Pular">⬆</button>
+</div>
+
+<div id="levels"></div>
+<footer>Setas ou A/D para andar • Espaço/W/⬆ para pular • R reinicia • O cenário vai te sacanear. Não confia!</footer>
+
+<script>
+'use strict';
+const cv=document.getElementById('game'),ctx=cv.getContext('2d');
+const W=960,H=540,GY=470; // chão principal
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const overlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
+
+// ---------- som leve (WebAudio, sem arquivo) ----------
+let audio=null,soundOn=localStorage.getItem('nc-sound')!=='0';
+function beep(f,d,type='square',v=.06){ if(!soundOn)return; try{
+  audio=audio||new (window.AudioContext||window.webkitAudioContext)();
+  const o=audio.createOscillator(),g=audio.createGain();
+  o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,audio.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d);
+  o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+d);
+}catch(e){} }
+const sJump=()=>beep(520,.12,'square',.05), sDie=()=>{beep(220,.25,'sawtooth',.08);setTimeout(()=>beep(110,.3,'sawtooth',.08),90)},
+      sTrap=()=>beep(880,.08,'square',.05), sWin=()=>{[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.16,'triangle',.09),i*110))};
+
+// ---------- fábrica de peças ----------
+const P=(x,y,w,h,o={})=>Object.assign({x,y,w,h,kind:'solid'},o);
+const ground=(x=0,w=W)=>P(x,GY,w,H-GY);
+const spikes=(x,w,o={})=>Object.assign({x,y:GY,w,h:0,maxH:34,hidden:false,triggerX:null,up:true},o);
+const door=(x,y=GY-66,o={})=>Object.assign({x,y,w:48,h:66,homeX:x},o);
+
+// ---------- fases (originais) ----------
+const LEVELS=[
+ {name:'Confia',sign:'Só andar até a porta. Confia. 😏',hue:205,
+  plats:[ground()],spikes:[spikes(690,90,{hidden:true,triggerX:560})],door:door(862)},
+ {name:'O chão some',sign:'A ponte é firme. Pode ir devagar…',hue:150,
+  plats:[ground(0,330),ground(660,300),P(330,GY,330,22,{kind:'vanish',id:'ponte',delay:1.05})],
+  spikes:[spikes(345,300,{y:H})],door:door(862)},
+ {name:'A porta foge',sign:'A porta tá logo ali. Corre!',hue:280,
+  plats:[ground()],spikes:[spikes(300,70,{hidden:true,triggerX:640})],
+  door:door(560,GY-66,{run:{times:2,dist:150,trigger:110}})},
+ {name:'O teto cai',sign:'Cuidado com a cabeça. Ou não.',hue:25,
+  plats:[ground(0,620),ground(760,200),P(430,-90,150,60,{kind:'ceiling',triggerX:400,landY:GY-60})],
+  spikes:[spikes(620,140)],door:door(862)},
+ {name:'Espinhos surpresa',sign:'Pisa com carinho…',hue:340,
+  plats:[ground()],
+  spikes:[spikes(300,70,{hidden:true,triggerX:210}),spikes(500,70,{hidden:true,triggerX:410}),spikes(700,70,{hidden:true,triggerX:610})],
+  door:door(872)},
+ {name:'Ponte de mentira',sign:'Aquela ponte aguenta. Acredita.',hue:190,
+  plats:[ground(0,300),ground(680,280),P(300,GY-130,380,20,{kind:'fake'}),P(300,H-36,380,36),P(560,H-110,110,18),P(640,GY-70,90,18)],
+  spikes:[spikes(405,115,{y:H-36})],door:door(862)},
+ {name:'Elevador traidor',sign:'Sobe aí, é rapidinho.',hue:95,
+  plats:[ground(0,300),ground(700,260),P(360,GY-16,120,16,{kind:'lift',minY:GY-210,maxY:GY-16,speed:150}),P(540,GY-215,110,16)],
+  spikes:[spikes(300,400)],door:door(862)},
+ {name:'Duas portas',sign:'Uma porta é de verdade. Boa sorte.',hue:260,
+  plats:[ground(),P(700,GY-100,180,18)],
+  spikes:[],door:door(800,GY-166),fakeDoor:door(430)},
+ {name:'Chuva de blocos',sign:'Vai chover. Leva guarda-chuva.',hue:215,
+  plats:[ground()],
+  blocks:[{x:330,y:-80,w:64,h:64,triggerX:250},{x:560,y:-80,w:64,h:64,triggerX:480},{x:740,y:-80,w:64,h:64,triggerX:665}],
+  spikes:[],door:door(872)},
+ {name:'Controles trocados',sign:'Daqui pra frente, esquerda é direita. 🙃',hue:310,invertFrom:330,
+  plats:[ground()],spikes:[spikes(520,80),spikes(720,80)],door:door(872)},
+ {name:'Serra e sumiço',sign:'A serra só quer um abraço.',hue:10,
+  plats:[ground(0,280),ground(430,240),ground(800,160),P(670,GY,130,22,{kind:'vanish',id:'ponte2',delay:.5})],
+  spikes:[spikes(280,150)],
+  saws:[{x:470,y:GY-26,r:26,minX:455,maxX:620,speed:170,dir:1}],door:door(878)},
+ {name:'Tudo junto',sign:'Última fase. Nada vai dar errado. 😈',hue:0,
+  plats:[ground(0,260),ground(560,400),P(260,GY,300,22,{kind:'vanish',id:'ponte3',delay:.95})],
+  spikes:[spikes(275,270,{y:H}),spikes(700,80,{hidden:true,triggerX:620})],
+  door:door(760,GY-66,{run:{times:1,dist:110,trigger:100}})},
+];
+
+// ---------- estado ----------
+let levelIdx=clamp(parseInt(localStorage.getItem('nc-level')||'0',10)||0,0,LEVELS.length-1);
+let unlocked=clamp(parseInt(localStorage.getItem('nc-unlocked')||'0',10)||0,0,LEVELS.length-1);
+let deaths=parseInt(localStorage.getItem('nc-deaths')||'0',10)||0;
+let L=null,player=null,particles=[],shake=0,winTimer=0,deadTimer=0,taunt='';
+const TAUNTS=['Eu avisei! 😈','Não confia!','Pegadinha!','Quase… só que não.','O chão te odeia.','De novo! De novo!','Confia, vai. 😏'];
+const keys={left:false,right:false,jump:false};
+
+function loadLevel(i){
+  levelIdx=i;const src=LEVELS[i];
+  L=JSON.parse(JSON.stringify(src));
+  L.plats=L.plats||[];L.spikes=L.spikes||[];L.blocks=L.blocks||[];L.saws=L.saws||[];
+  L.plats.forEach(p=>{p.ox=p.x;p.oy=p.y;p.state='idle';p.timer=0;p.vy=0;p.dir=1});
+  L.spikes.forEach(s=>{s.h=s.hidden?0:s.maxH;s.state=s.hidden?'hidden':'up'});
+  L.blocks.forEach(b=>{b.state='wait';b.vy=0});
+  if(L.door.run)L.door.run.left=L.door.run.times;
+  player={x:56,y:GY-42,w:34,h:42,vx:0,vy:0,face:1,ground:false,coyote:0,squash:0,dead:false};
+  particles=[];winTimer=0;deadTimer=0;
+  localStorage.setItem('nc-level',String(i));
+  $('pillLevel').textContent=`Fase ${i+1}/${LEVELS.length} — ${src.name}`;
+  $('pillDeaths').textContent=`💀 ${deaths}`;
+  setMsg(src.sign);renderLevelButtons();
+}
+function setMsg(t){$('msg').textContent=t}
+function die(){
+  if(player.dead||winTimer>0)return;
+  player.dead=true;deaths++;localStorage.setItem('nc-deaths',String(deaths));
+  $('pillDeaths').textContent=`💀 ${deaths}`;
+  taunt=TAUNTS[Math.floor(Math.random()*TAUNTS.length)];setMsg(taunt);
+  shake=10;sDie();
+  for(let i=0;i<26;i++)particles.push({x:player.x+17,y:player.y+21,vx:(Math.random()-.5)*420,vy:-Math.random()*380-40,life:.7,c:['#ff8c42','#ffd23f','#ff5d5d','#fff'][i%4]});
+  deadTimer=.65;
+}
+function win(){
+  if(winTimer>0)return;winTimer=1.1;sWin();
+  unlocked=Math.max(unlocked,Math.min(levelIdx+1,LEVELS.length-1));
+  localStorage.setItem('nc-unlocked',String(unlocked));
+  setMsg(levelIdx===LEVELS.length-1?`🏆 VOCÊ VENCEU O JOGO! Mortes: ${deaths}`:'🎉 Passou! Mas não confia na próxima…');
+  for(let i=0;i<60;i++)particles.push({x:L.door.x+24,y:L.door.y+20,vx:(Math.random()-.5)*520,vy:-Math.random()*460-60,life:1,c:['#ffd23f','#6ee7a0','#7dd3fc','#f9a8d4'][i%4]});
+}
+
+// ---------- atualização ----------
+function solids(){return L.plats.filter(p=>p.kind!=='fake'&&p.state!=='gone').concat(L.blocks.filter(b=>b.state==='landed'))}
+function update(dt){
+  particles=particles.filter(p=>(p.life-=dt)>0);
+  particles.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=900*dt});
+  if(shake>0)shake=Math.max(0,shake-dt*26);
+  if(winTimer>0){winTimer-=dt;if(winTimer<=0)loadLevel(levelIdx===LEVELS.length-1?0:levelIdx+1);return}
+  if(deadTimer>0){deadTimer-=dt;if(deadTimer<=0)loadLevel(levelIdx);return}
+  if(!player||player.dead)return;
+
+  const invert=L.invertFrom!=null&&player.x>L.invertFrom;
+  let dir=(keys.right?1:0)-(keys.left?1:0);if(invert)dir=-dir;
+  const SPEED=275;
+  player.vx=dir*SPEED;if(dir)player.face=dir;
+  player.vy=Math.min(player.vy+1500*dt,900);
+  if(player.ground)player.coyote=.1;else player.coyote-=dt;
+  if(keys.jump&&player.coyote>0){player.vy=-625;player.coyote=0;player.ground=false;player.squash=-.25;sJump();keys.jump=false}
+
+  // pegadinhas por posição
+  L.spikes.forEach(s=>{if(s.state==='hidden'&&s.triggerX!=null&&player.x+player.w>s.triggerX){s.state='rising';sTrap()}});
+  L.blocks.forEach(b=>{if(b.state==='wait'&&player.x+player.w>b.triggerX){b.state='falling';sTrap()}});
+  L.plats.forEach(p=>{
+    if(p.kind==='ceiling'&&p.state==='idle'&&player.x+player.w>p.triggerX){p.state='falling';sTrap()}
+    if(p.kind==='lift'){
+      if(overlap(player,{x:p.x,y:p.y-6,w:p.w,h:8})||p.state==='moving'){
+        p.state='moving';p.y+=p.dir*p.speed*dt;
+        if(p.y<=p.minY){p.y=p.minY;p.dir=1} if(p.y>=p.maxY){p.y=p.maxY;p.dir=-1;p.state='idle'}
+        if(player.ground&&Math.abs(player.y+player.h-p.oy)<30)player.y=p.y-player.h;
+      }
+      p.oy=p.y;
+    }
+    if(p.kind==='vanish'&&p.state==='idle'&&player.ground&&Math.abs(player.y+player.h-p.y)<4&&player.x+player.w>p.x&&player.x<p.x+p.w){
+      p.state='shaking';p.timer=p.delay||.5;
+    }
+    if(p.state==='shaking'){p.timer-=dt;if(p.timer<=0){p.state='gone';sTrap()}}
+    if(p.kind==='ceiling'&&p.state==='falling'){
+      p.vy+=2600*dt;p.y+=p.vy*dt;
+      if(p.y>=p.landY){p.y=p.landY;p.state='landed';shake=Math.max(shake,7);beep(90,.18,'triangle',.12)}
+      if(overlap(player,p)&&player.y+player.h>p.y+14)die();
+    }
+  });
+  L.spikes.forEach(s=>{if(s.state==='rising'){s.h=Math.min(s.maxH,s.h+260*dt);if(s.h>=s.maxH)s.state='up'}});
+  L.blocks.forEach(b=>{
+    if(b.state==='falling'){b.vy+=2400*dt;b.y+=b.vy*dt;
+      if(overlap(player,b)&&player.y+player.h>b.y+16)die();
+      if(b.y+b.h>=GY){b.y=GY-b.h;b.state='landed';shake=Math.max(shake,6);beep(90,.15,'triangle',.1)}}
+  });
+  L.saws.forEach(s=>{s.x+=s.dir*s.speed*dt;if(s.x>s.maxX){s.x=s.maxX;s.dir=-1}if(s.x<s.minX){s.x=s.minX;s.dir=1}
+    const cx=clamp(s.x,player.x,player.x+player.w),cy=clamp(s.y,player.y,player.y+player.h);
+    if((cx-s.x)**2+(cy-s.y)**2<(s.r-4)**2)die()});
+
+  // porta que foge
+  const d=L.door;
+  if(d.run&&d.run.left>0&&player.x+player.w>d.x-d.run.trigger&&player.y+player.h>d.y){
+    d.run.left--;d.x=Math.min(d.x+d.run.dist,W-d.w-8);sTrap();setMsg('A porta fugiu! 🏃🚪');
+    for(let i=0;i<10;i++)particles.push({x:d.x,y:d.y+60,vx:-Math.random()*160,vy:-Math.random()*120,life:.45,c:'#fff'});
+  }
+  // porta falsa: volta pro começo (sem morrer, só raiva)
+  if(L.fakeDoor&&overlap(player,L.fakeDoor)){
+    player.x=56;player.y=GY-42;player.vx=player.vy=0;sTrap();setMsg('Porta falsa! De volta pro começo. 😈');return;
+  }
+
+  // movimento + colisão
+  player.x+=player.vx*dt;player.x=clamp(player.x,0,W-player.w);
+  solids().forEach(p=>{if(overlap(player,p)){
+    if(player.vx>0)player.x=p.x-player.w;else if(player.vx<0)player.x=p.x+p.w;
+  }});
+  const wasGround=player.ground;player.ground=false;
+  player.y+=player.vy*dt;
+  solids().forEach(p=>{if(overlap(player,p)){
+    if(player.vy>=0&&player.y+player.h-p.y<34){player.y=p.y-player.h;player.vy=0;player.ground=true}
+    else if(player.vy<0){player.y=p.y+p.h;player.vy=0}
+  }});
+  if(player.ground&&!wasGround)player.squash=.28;
+  player.squash*=Math.pow(.001,dt*3);
+
+  // morte: espinho ou buraco
+  L.spikes.forEach(s=>{if(s.h>10&&overlap(player,{x:s.x+5,y:s.y-s.h+8,w:s.w-10,h:s.h-8}))die()});
+  if(player.y>H+40)die();
+  if(overlap(player,d))win();
+}
+
+// ---------- desenho ----------
+function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r)}
+function drawDoor(d,fake){
+  ctx.save();
+  ctx.fillStyle='#5b3a1e';rr(d.x-5,d.y-8,d.w+10,d.h+8,8);ctx.fill();
+  ctx.fillStyle=fake?'#8b5cf6':'#22c55e';rr(d.x,d.y,d.w,d.h,6);ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,.25)';rr(d.x+6,d.y+8,d.w-12,20,4);ctx.fill();
+  ctx.fillStyle='#ffd23f';ctx.beginPath();ctx.arc(d.x+d.w-11,d.y+d.h/2,5,0,7);ctx.fill();
+  ctx.font='20px system-ui';ctx.textAlign='center';ctx.fillText(fake?'🚪':'⭐',d.x+d.w/2,d.y-14);
+  ctx.restore();
+}
+function draw(){
+  ctx.save();
+  if(shake>0)ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);
+  const hue=L.hue;
+  const g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,`hsl(${hue} 75% 72%)`);g.addColorStop(1,`hsl(${hue} 80% 90%)`);
+  ctx.fillStyle=g;ctx.fillRect(-16,-16,W+32,H+32);
+  ctx.fillStyle='rgba(255,255,255,.85)';
+  [[120,70],[420,48],[760,84],[610,120]].forEach(([x,y],i)=>{
+    const cx=x+Math.sin(Date.now()/2400+i)*10;
+    ctx.beginPath();ctx.ellipse(cx,y,52,20,0,0,7);ctx.ellipse(cx+34,y+6,38,16,0,0,7);ctx.fill();
+  });
+  // placa
+  ctx.fillStyle='#7c4a21';ctx.fillRect(92,GY-58,10,58);
+  ctx.fillStyle='#a16207';rr(28,GY-104,250,52,10);ctx.fill();
+  ctx.fillStyle='#fff7d6';ctx.font='bold 15px system-ui';ctx.textAlign='center';
+  wrapText(L.sign,153,GY-82,232,18);
+  // plataformas
+  L.plats.forEach(p=>{
+    if(p.state==='gone')return;
+    const jx=p.state==='shaking'?(Math.random()-.5)*5:0;
+    if(p.kind==='fake'){ctx.globalAlpha=.92}
+    ctx.fillStyle=p.kind==='ceiling'?'#64748b':'#8a5a2b';
+    rr(p.x+jx,p.y,p.w,p.h,6);ctx.fill();
+    ctx.fillStyle=p.kind==='ceiling'?'#94a3b8':'#3fae4a';
+    rr(p.x+jx,p.y,p.w,Math.min(16,p.h),6);ctx.fill();
+    if(p.kind==='fake'){ctx.globalAlpha=1;ctx.strokeStyle='rgba(255,255,255,.5)';ctx.setLineDash([6,6]);rr(p.x,p.y,p.w,p.h,6);ctx.stroke();ctx.setLineDash([])}
+    if(p.kind==='lift'){ctx.fillStyle='#1b1035';ctx.font='bold 14px system-ui';ctx.textAlign='center';ctx.fillText('⬆⬇',p.x+p.w/2,p.y+13)}
+  });
+  L.blocks.forEach(b=>{ctx.fillStyle='#64748b';rr(b.x,b.y,b.w,b.h,8);ctx.fill();
+    ctx.fillStyle='#94a3b8';rr(b.x+6,b.y+6,b.w-12,14,5);ctx.fill();
+    ctx.font='24px system-ui';ctx.textAlign='center';ctx.fillText('😈',b.x+b.w/2,b.y+b.h/2+12)});
+  // espinhos
+  L.spikes.forEach(s=>{if(s.h<=1)return;ctx.fillStyle='#334155';
+    const n=Math.max(2,Math.round(s.w/22));
+    for(let i=0;i<n;i++){const x=s.x+i*(s.w/n);ctx.beginPath();
+      ctx.moveTo(x,s.y);ctx.lineTo(x+s.w/n/2,s.y-s.h);ctx.lineTo(x+s.w/n,s.y);ctx.closePath();ctx.fill()}});
+  L.saws.forEach(s=>{ctx.save();ctx.translate(s.x,s.y);ctx.rotate(Date.now()/90*s.dir);
+    ctx.fillStyle='#cbd5e1';ctx.beginPath();
+    for(let i=0;i<12;i++){const a=i/12*Math.PI*2;ctx.lineTo(Math.cos(a)*s.r,Math.sin(a)*s.r);
+      const a2=a+.26;ctx.lineTo(Math.cos(a2)*(s.r-9),Math.sin(a2)*(s.r-9))}
+    ctx.closePath();ctx.fill();ctx.fillStyle='#475569';ctx.beginPath();ctx.arc(0,0,7,0,7);ctx.fill();ctx.restore()});
+  if(L.fakeDoor)drawDoor(L.fakeDoor,true);
+  drawDoor(L.door,false);
+  // boneco
+  if(!player.dead){
+    const sq=player.squash,pw=player.w*(1+sq),ph=player.h*(1-sq);
+    const x=player.x+(player.w-pw)/2,y=player.y+player.h-ph;
+    ctx.fillStyle='rgba(0,0,0,.18)';ctx.beginPath();ctx.ellipse(player.x+17,player.y+player.h+4,18,5,0,0,7);ctx.fill();
+    ctx.fillStyle='#ff8c42';rr(x,y,pw,ph,13);ctx.fill();
+    ctx.fillStyle='#ffd23f';rr(x+4,y+ph-15,pw-8,11,5);ctx.fill(); // cinto
+    const ex=player.face*5,blink=(Date.now()%3400)<120;
+    ctx.fillStyle='#fff';
+    ctx.beginPath();ctx.arc(x+pw/2-8+ex,y+15,6.5,0,7);ctx.arc(x+pw/2+8+ex,y+15,6.5,0,7);ctx.fill();
+    if(!blink){ctx.fillStyle='#1b1035';
+      ctx.beginPath();ctx.arc(x+pw/2-8+ex*1.6,y+15,3,0,7);ctx.arc(x+pw/2+8+ex*1.6,y+15,3,0,7);ctx.fill()}
+    ctx.strokeStyle='#1b1035';ctx.lineWidth=2.4;ctx.beginPath();
+    if(player.ground)ctx.arc(x+pw/2+ex,y+24,6,.15*Math.PI,.85*Math.PI);
+    else ctx.arc(x+pw/2+ex,y+27,4,0,7);
+    ctx.stroke();
+  }
+  particles.forEach(p=>{ctx.globalAlpha=clamp(p.life*1.6,0,1);ctx.fillStyle=p.c;
+    ctx.beginPath();ctx.arc(p.x,p.y,5,0,7);ctx.fill()});
+  ctx.globalAlpha=1;ctx.restore();
+}
+function wrapText(t,x,y,maxW,lh){
+  const words=t.split(' ');let line='',yy=y;
+  words.forEach(w=>{const test=line?line+' '+w:w;
+    if(ctx.measureText(test).width>maxW&&line){ctx.fillText(line,x,yy);line=w;yy+=lh}else line=test});
+  ctx.fillText(line,x,yy);
+}
+
+// ---------- controles ----------
+function bindBtn(id,key){
+  const el=$(id);
+  const on=e=>{e.preventDefault();keys[key]=true;el.classList.add('on')};
+  const off=e=>{e.preventDefault();keys[key]=false;el.classList.remove('on')};
+  el.addEventListener('pointerdown',on);el.addEventListener('pointerup',off);
+  el.addEventListener('pointerleave',off);el.addEventListener('pointercancel',off);
+  el.addEventListener('contextmenu',e=>e.preventDefault());
+}
+bindBtn('btnLeft','left');bindBtn('btnRight','right');bindBtn('btnJump','jump');
+addEventListener('keydown',e=>{
+  if(['ArrowLeft','a','A'].includes(e.key))keys.left=true;
+  if(['ArrowRight','d','D'].includes(e.key))keys.right=true;
+  if(['ArrowUp','w','W',' '].includes(e.key)){keys.jump=true;e.preventDefault()}
+  if(['r','R'].includes(e.key))loadLevel(levelIdx);
+});
+addEventListener('keyup',e=>{
+  if(['ArrowLeft','a','A'].includes(e.key))keys.left=false;
+  if(['ArrowRight','d','D'].includes(e.key))keys.right=false;
+  if(['ArrowUp','w','W',' '].includes(e.key))keys.jump=false;
+});
+cv.addEventListener('pointerdown',()=>{keys.jump=true});
+cv.addEventListener('pointerup',()=>{keys.jump=false});
+
+function renderLevelButtons(){
+  const box=$('levels');box.innerHTML='';
+  LEVELS.forEach((lv,i)=>{
+    const b=document.createElement('button');b.type='button';
+    b.textContent=i<=unlocked?String(i+1):'🔒';
+    b.title=lv.name;b.className=(i<=unlocked?'':'locked')+(i===levelIdx?' now':'');
+    b.onclick=()=>{if(i<=unlocked){loadLevel(i);box.style.display='none'}};
+    box.appendChild(b);
+  });
+}
+$('btnLevels').onclick=()=>{const b=$('levels');b.style.display=b.style.display==='flex'?'none':'flex';renderLevelButtons()};
+function soundLabel(){$('btnSound').textContent=soundOn?'🔊':'🔇'}
+$('btnSound').onclick=()=>{soundOn=!soundOn;localStorage.setItem('nc-sound',soundOn?'1':'0');soundLabel()};
+soundLabel();
+
+// PWA
+let installPrompt=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('btnInstall').hidden=false});
+$('btnInstall').onclick=async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('btnInstall').hidden=true}};
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+
+loadLevel(levelIdx);
+let last=performance.now();
+function loop(now){const dt=Math.min((now-last)/1000,.033);last=now;update(dt);draw();requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

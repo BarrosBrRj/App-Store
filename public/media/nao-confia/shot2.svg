@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
+<rect width="960" height="540" fill="#7dd3fc"/>
+<ellipse cx="192.0" cy="86.4" rx="90" ry="30" fill="#fff" opacity=".9"/>
+<ellipse cx="720.0" cy="64.8" rx="110" ry="34" fill="#fff" opacity=".9"/>
+<rect y="450" width="960" height="90" fill="#8a5a2b"/>
+<rect y="450" width="960" height="26" fill="#3fae4a"/>
+
+<rect x="790" y="314" width="86" height="136" rx="10" fill="#22c55e" stroke="#5b3a1e" stroke-width="10"/>
+<circle cx="856" cy="382" r="8" fill="#ffd23f"/>
+<rect x="153.6" y="308" width="104" height="142" rx="38" fill="#ff8c42"/>
+<path d="M161.6 302 L139.6 240 L197.6 278 Z" fill="#ff5d5d"/>
+<path d="M249.6 302 L271.6 240 L213.6 278 Z" fill="#ff5d5d"/>
+<circle cx="189.6" cy="364" r="15" fill="#fff"/><circle cx="223.6" cy="364" r="15" fill="#fff"/>
+<circle cx="194.6" cy="367" r="7" fill="#1b1035"/><circle cx="228.6" cy="367" r="7" fill="#1b1035"/>
+<path d="M187.6 404 Q205.6 422 225.6 404" stroke="#1b1035" stroke-width="7" fill="none" stroke-linecap="round"/>
+<text x="480.0" y="108.0" font-family="Arial,sans-serif" font-size="69" font-weight="900" fill="#1b1035" text-anchor="middle">A porta foge! 🏃🚪</text>
+<text x="480.0" y="160.0" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#334155" text-anchor="middle">Corre atrás dela, se conseguir.</text>
+</svg>

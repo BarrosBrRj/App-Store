@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#7dd3fc"/>
+<ellipse cx="240.0" cy="100.8" rx="90" ry="30" fill="#fff" opacity=".9"/>
+<ellipse cx="900.0" cy="75.6" rx="110" ry="34" fill="#fff" opacity=".9"/>
+<rect y="540" width="1200" height="90" fill="#8a5a2b"/>
+<rect y="540" width="1200" height="26" fill="#3fae4a"/>
+<path d="M600 540 L622 470 L644 540 Z" fill="#334155"/><path d="M644 540 L666 470 L688 540 Z" fill="#334155"/><path d="M688 540 L710 470 L732 540 Z" fill="#334155"/><path d="M732 540 L754 470 L776 540 Z" fill="#334155"/>
+<rect x="1030" y="404" width="86" height="136" rx="10" fill="#22c55e" stroke="#5b3a1e" stroke-width="10"/>
+<circle cx="1096" cy="472" r="8" fill="#ffd23f"/>
+<rect x="192.0" y="398" width="104" height="142" rx="38" fill="#ff8c42"/>
+<path d="M200.0 392 L178.0 330 L236.0 368 Z" fill="#ff5d5d"/>
+<path d="M288.0 392 L310.0 330 L252.0 368 Z" fill="#ff5d5d"/>
+<circle cx="228.0" cy="454" r="15" fill="#fff"/><circle cx="262.0" cy="454" r="15" fill="#fff"/>
+<circle cx="233.0" cy="457" r="7" fill="#1b1035"/><circle cx="267.0" cy="457" r="7" fill="#1b1035"/>
+<path d="M226.0 494 Q244.0 512 264.0 494" stroke="#1b1035" stroke-width="7" fill="none" stroke-linecap="round"/>
+<text x="600.0" y="126.0" font-family="Arial,sans-serif" font-size="86" font-weight="900" fill="#1b1035" text-anchor="middle">NÃO CONFIA! 😈</text>
+<text x="600.0" y="178.0" font-family="Arial,sans-serif" font-size="38" font-weight="700" fill="#334155" text-anchor="middle">O chão some. A porta foge. Boa sorte.</text>
+</svg>
