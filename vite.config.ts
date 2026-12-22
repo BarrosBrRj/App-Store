@@ -27,7 +27,7 @@ export default defineConfig(({ command }) => {
           workbox: {
             // O jogo Tranca Fechada mora em /tranca-fechada/ com SW próprio;
             // o SW da loja não pode sequestrar a navegação dele.
-            navigateFallbackDenylist: [/^\/tranca-fechada/],
+            navigateFallbackDenylist: [/^\/tranca-fechada/, /^\/nao-confia/, /^\/fuga-da-escola/],
           },
           manifest: {
             id: '/',
